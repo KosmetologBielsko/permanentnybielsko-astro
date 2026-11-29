@@ -78,14 +78,14 @@ export const sections = [
     items: mediaLibrary.cien, serviceHref: "/makijaz-permanentny-brwi/", serviceLabel: "Poznaj metodę cienia",
   },
   {
-    id: "galeria-kreski", label: "Oczy · kreski", title: "Kreski. Podkreślenie spojrzenia.",
-    text: "Zbliżenia linii rzęs i powiek. Porównaj subtelne podkreślenie z bardziej widocznym konturem oraz miękkim wykończeniem.",
-    items: mediaLibrary.oczy, serviceHref: "/makijaz-permanentny-oczu/", serviceLabel: "Zobacz ofertę kresek",
-  },
-  {
     id: "galeria-usta", label: "Usta", title: "Usta. Kolor, kontur i proporcje.",
     text: "Zbliżenia ust oraz kompozycje pokazujące kolor w kontekście twarzy. Zobacz różne odcienie i wykończenia — od satynowych po połysk.",
     items: mediaLibrary.usta, serviceHref: "/makijaz-permanentny-ust/", serviceLabel: "Zobacz ofertę ust",
+  },
+  {
+    id: "galeria-kreski", label: "Oczy · kreski", title: "Kreski. Podkreślenie spojrzenia.",
+    text: "Zbliżenia linii rzęs i powiek. Porównaj subtelne podkreślenie z bardziej widocznym konturem oraz miękkim wykończeniem.",
+    items: mediaLibrary.oczy, serviceHref: "/makijaz-permanentny-oczu/", serviceLabel: "Zobacz ofertę kresek",
   },
   {
     id: "galeria-szkolenia", label: "Szkolenia", title: "Praktyka, edukacja i zaplecze eksperckie.",
@@ -97,8 +97,8 @@ export const sections = [
 export const galleryAreas = [
   { label: "Silky", title: "Silky · włos maszynowy", text: "Pigmentowane włoski", href: "#galeria-silky", image: mediaLibrary.silky[2] },
   { label: "Cień", title: "Brwi metodą cienia", text: "Miękki kolor i kształt", href: "#galeria-brwi", image: mediaLibrary.cien[0] },
-  { label: "Oczy", title: "Oczy · kreski", text: "Podkreślenie spojrzenia", href: "#galeria-kreski", image: mediaLibrary.oczy[0] },
   { label: "Usta", title: "Usta", text: "Kolor i kontur", href: "#galeria-usta", image: mediaLibrary.usta[22] },
+  { label: "Oczy", title: "Oczy · kreski", text: "Podkreślenie spojrzenia", href: "#galeria-kreski", image: mediaLibrary.oczy[0] },
 ];
 
 export const faqItems = [
@@ -133,7 +133,7 @@ export const structuredData = [
     name: pageTitle,
     description: pageDescription,
     inLanguage: "pl-PL",
-    dateModified: "2026-11-11",
+    dateModified: "2026-11-29",
     isPartOf: {
       "@id": "https://www.permanentnybielsko.com/#website",
     },
