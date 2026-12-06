@@ -10,7 +10,7 @@ const isActive = (href: string) => (href.replace(/\/+$/, '') || '/') === current
 <header class="site-header bph-header" data-site-header data-compact={compact || undefined}>
   <div class="bph-header-shell">
     <a class="bph-logo" href="/" aria-label="Bogusława Herda — strona główna">
-      <picture><source media="(max-width:640px)" srcset="/images/logo-boguslawa-herda-pmu-mobile.webp" /><img src="/images/logo-boguslawa-herda-pmu-desktop.webp" alt="Bogusława Herda · Makijaż permanentny · Powrót do natury" width="1600" height="334" decoding="async" /></picture>
+      <picture><source media="(max-width:640px), (max-width:1024px) and (orientation:portrait)" srcset="/images/logo-boguslawa-herda-pmu-mobile.webp" /><img src="/images/logo-boguslawa-herda-pmu-desktop.webp" alt="Bogusława Herda · Makijaż permanentny · Powrót do natury" width="1600" height="334" decoding="async" /></picture>
     </a>
     <nav class="bph-desktop" aria-label="Nawigacja główna">
       <details class="bph-services" data-services-menu>
@@ -26,12 +26,13 @@ const isActive = (href: string) => (href.replace(/\/+$/, '') || '/') === current
     <div class="bph-menu-head"><div><p>Bogusława Herda</p><h2 id="bph-menu-title"><span class="bph-header-desktop">W czym możemy pomóc?</span><span class="bph-header-mobile">Menu</span></h2></div><button type="button" data-menu-close autofocus aria-label="Zamknij menu">×</button></div>
     <div class="bph-menu-scroll bph-menu-tablet">
       <nav class="bph-mobile-services" aria-label="Zabiegi">{serviceLinks.map(link => <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}<span aria-hidden="true">→</span></a>)}</nav>
-      <nav class="bph-mobile-explore" aria-label="Poznaj gabinet">{exploreLinks.map(link => <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>)}</nav>
+      <nav class="bph-mobile-explore" aria-label="Poznaj gabinet"><a href="/" aria-current={isActive("/") ? "page" : undefined}>Strona główna</a>{exploreLinks.map(link => <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>)}</nav>
       <div class="bph-menu-contact"><a class="bph-booksy" href={booksyUrl} target="_blank" rel="noopener noreferrer">Sprawdź terminy w Booksy ↗</a><a class="bph-menu-phone" href="tel:+48730900125">Zadzwoń: 730 900 125</a><p>Barlickiego 5/23 · Bielsko-Biała</p></div>
       <div class="bph-menu-social">{socialLinks.map(link => <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label} <span aria-hidden="true">↗</span></a>)}</div>
     </div>
     <div class="bph-phone-content">
     <nav class="bph-phone-nav" aria-label="Nawigacja mobilna">
+      <a href="/" aria-current={isActive("/") ? "page" : undefined}>Strona główna<span class="bph-phone-page-dot" aria-hidden="true"></span></a>
       <details class="bph-phone-treatments" data-phone-treatments>
         <summary class:list={{ 'bph-phone-treatment-active': serviceLinks.some(link => isActive(link.href)) }}>
           <span>Zabiegi PMU</span>
@@ -71,7 +72,7 @@ const isActive = (href: string) => (href.replace(/\/+$/, '') || '/') === current
       </div>
     </div>
   </dialog>
-  <noscript><nav class="bph-fallback" aria-label="Wszystkie strony">{[...serviceLinks,...exploreLinks].map(link => <a href={link.href}>{link.label}</a>)}</nav><style>.bph-menu-toggle{display:none!important}</style></noscript>
+  <noscript><nav class="bph-fallback" aria-label="Wszystkie strony"><a href="/">Strona główna</a>{[...serviceLinks,...exploreLinks].map(link => <a href={link.href}>{link.label}</a>)}</nav><style>.bph-menu-toggle{display:none!important}</style></noscript>
 </header>
 <script>import '../scripts/site-header';</script>
 <style>
