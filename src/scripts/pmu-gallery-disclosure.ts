@@ -1,5 +1,5 @@
 // Only larger screens collapse the extra photos. Without JS the entire gallery is visible.
-const desktop = window.matchMedia("(min-width: 641px)");
+const desktop = window.matchMedia("(min-width: 641px) and (orientation: landscape), (min-width: 1025px)");
 
 document.querySelectorAll<HTMLButtonElement>(".gallery-more-toggle").forEach((button) => {
   const photos = document.getElementById(button.getAttribute("aria-controls")!);

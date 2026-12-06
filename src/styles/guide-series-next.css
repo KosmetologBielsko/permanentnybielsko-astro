@@ -31,7 +31,7 @@
 .pmu-guide-v4 .portrait-cover .guide-media-cover img { object-position:center 30%; }
 .pmu-guide-v4 .portrait-cover .guide-media-cover img[src*="gabinet"] { object-position:center top; }
 .pmu-guide-v4 :is(.guide-media-grid,.guide-media-pair) img { max-width:100%; }
-@media (max-width:640px) {
+@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
  .pmu-guide-v4 :is(.expert-area-grid,.time-grid,.color-grid,.risk-grid,.count-grid,.scenario-grid,.price-compare,.decision-cards,.assessment-list) { grid-template-columns:minmax(0,1fr); }
  .pmu-guide-v4 :is(.decision-grid,.decision-panel,.old-pmu-panel,.new-brows-panel,.decision-bridge,.price-service-bridge,.qualification-strip,.expert-note,.author-note,.expert-article-note,.sources-card) { padding:22px; }
  .pmu-guide-v4 .container.decision-grid { padding:0; }

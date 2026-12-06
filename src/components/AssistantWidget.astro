@@ -590,7 +590,7 @@ const starters = [
   /* ======================================================
      MOBILE V5 — COMPACT AI ASSISTANT
      ====================================================== */
-  @media (max-width: 640px) {
+  @media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
     .pmu-assistant {
       left: auto;
       right: 14px;
@@ -1020,7 +1020,7 @@ const starters = [
 
       /* Na mobile nie otwieramy automatycznie klawiatury.
          Najpierw użytkownik widzi 4 szybkie wybory. */
-      const isCompactMobile = window.matchMedia?.("(max-width: 640px)").matches;
+      const isCompactMobile = window.matchMedia?.("(max-width:640px), (max-width:1024px) and (orientation:portrait)").matches;
 
       if (isCompactMobile && inlineLaunchers.length) closeButton?.focus({ preventScroll: true });
 

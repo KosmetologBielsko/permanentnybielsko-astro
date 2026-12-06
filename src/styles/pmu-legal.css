@@ -36,7 +36,7 @@
   .pmu-legal .pmu-legal-meta,
   .pmu-legal .pmu-legal-highlights { grid-template-columns:minmax(0,1fr); gap:18px; }
 }
-@media (max-width:640px) {
+@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
   .pmu-legal .pmu-legal-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
   .pmu-legal .pmu-legal-toc ol { grid-template-columns:minmax(0,1fr); }
   .pmu-legal .pmu-legal-content { margin-top:32px; }

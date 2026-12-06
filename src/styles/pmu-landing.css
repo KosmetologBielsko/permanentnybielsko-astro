@@ -67,7 +67,7 @@ main.pmu-landing h1 { max-width:none; margin:0 0 20px; font-size:clamp(2.2rem,4.
   .pmu-landing .pmu-landing-intro { grid-template-columns:minmax(0,1fr); gap:26px; }
   .pmu-landing .pmu-landing-booking { grid-template-columns:minmax(0,1fr); gap:24px; }
 }
-@media (max-width:640px) {
+@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
   main.pmu-landing { padding-top:90px; padding-bottom:42px; }
   .pmu-landing .pmu-landing-shell { width:calc(100% - 36px); }
   .pmu-landing .pmu-landing-breadcrumbs { display:none; }
@@ -146,7 +146,7 @@ main.pmu-landing h1 { max-width:none; margin:0 0 20px; font-size:clamp(2.2rem,4.
   .pmu-landing .pmu-landing-expert,.pmu-landing .pmu-landing-qualification { grid-template-columns:minmax(0,1fr); gap:28px; }
   .pmu-landing .pmu-landing-expert-photo { max-width:280px; }
 }
-@media(max-width:640px) {
+@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
   .pmu-landing .pmu-landing-overview li a { grid-template-columns:44px minmax(0,1fr) auto; gap:10px; }
   .pmu-landing .pmu-landing-overview img { width:44px; height:44px; border-radius:12px; }
   .pmu-landing .pmu-landing-overview-amount { font-size:1rem; }
@@ -225,7 +225,7 @@ main.pmu-landing h1 { max-width:none; margin:0 0 20px; font-size:clamp(2.2rem,4.
   white-space:nowrap;
 }
 
-@media(max-width:640px) {
+@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
 
   .pmu-landing .pmu-landing-stance .pmu-landing-review-inline {
     display:grid;

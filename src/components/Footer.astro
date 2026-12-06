@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
   .bph-footer-social-icon,.bph-footer-mobile-label{display:none}
   @media(max-width:1024px){.bph-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bph-footer-brand{order:0}.bph-footer-contact{order:1}.bph-footer-nav{order:2}}
   /* Shared mobile footer: branding, social profiles, contact and open navigation. */
-  @media(max-width:640px){
+  @media (max-width:640px), (max-width:1024px) and (orientation:portrait){
     .bph-footer{padding:48px 0 max(24px,env(safe-area-inset-bottom));scroll-margin-top:94px;border-color:#dce2db;background:#f7f6f2;letter-spacing:-.015em;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
     .bph-footer-shell{width:calc(100% - 48px)}
     .bph-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}

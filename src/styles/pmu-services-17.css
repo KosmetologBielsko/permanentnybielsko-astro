@@ -16,4 +16,4 @@
 .pmu-service17 .pmu-service17-prices h3{font-size:1.15rem}.pmu-service17 .pmu-service17-prices p{font-size:.85rem}
 .pmu-service17 .pmu-service17-prices strong{display:block;margin:18px 0 4px;color:var(--landing-teal);font-size:1.3rem}
 @media(max-width:900px){.pmu-service17 :is(.pmu-service17-split,.pmu-service17-prices){grid-template-columns:minmax(0,1fr)}.pmu-service17.pmu-training .pmu-brows-hero-photo{max-width:340px}}
-@media(max-width:640px){.pmu-service17.pmu-training .pmu-brows-hero-photo{max-width:280px}.pmu-service17 .pmu-service17-photos{grid-template-columns:minmax(0,1fr);max-width:340px;margin-inline:auto}.pmu-service17 .pmu-service17-prices article{padding:22px 20px}}
+@media (max-width:640px), (max-width:1024px) and (orientation:portrait){.pmu-service17.pmu-training .pmu-brows-hero-photo{max-width:280px}.pmu-service17 .pmu-service17-photos{grid-template-columns:minmax(0,1fr);max-width:340px;margin-inline:auto}.pmu-service17 .pmu-service17-prices article{padding:22px 20px}}

@@ -56,7 +56,7 @@ main.pmu-contact h1 { max-width:none; margin:0 0 20px; font-size:clamp(2.2rem,4.
 @media (max-width:900px) {
   .pmu-contact .pmu-contact-intro { grid-template-columns:minmax(0,1fr); gap:26px; }
 }
-@media (max-width:640px) {
+@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
   main.pmu-contact { padding-top:90px; padding-bottom:42px; }
   .pmu-contact .pmu-contact-shell { width:calc(100% - 36px); }
   .pmu-contact .pmu-contact-breadcrumbs { display:none; }
@@ -127,7 +127,7 @@ main.pmu-contact h1 { max-width:none; margin:0 0 20px; font-size:clamp(2.2rem,4.
 .pmu-contact :is(.pmu-contact-intro,.pmu-contact-location,.pmu-contact-message){grid-template-columns:minmax(0,1fr);gap:26px}
 .pmu-contact .pmu-contact-explore-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
 }
-@media(max-width:640px){
+@media (max-width:640px), (max-width:1024px) and (orientation:portrait){
 .pmu-contact .pmu-contact-kicker{font-size:.7rem}
 .pmu-contact .pmu-contact-address-strip{flex-wrap:wrap;gap:4px 16px;margin-top:26px;padding:18px 0}
 .pmu-contact .pmu-contact-location{padding-top:32px}

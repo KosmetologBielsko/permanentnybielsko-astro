@@ -151,7 +151,7 @@ main.pmu-guide-v3 h1 { max-width:none; margin:18px 0 22px; font-size:clamp(2.1re
   .pmu-guide-v3 .container { width:calc(100% - 36px); }
   .pmu-guide-v3 :is(.scenario-scroll,.expert-timeline) { grid-template-columns:1fr; }
 }
-@media (max-width:640px) {
+@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
   .pmu-guide-v3 { font-size:16px; padding-bottom:44px; }
   .pmu-guide-v3 :is([id],details) { scroll-margin-top:88px; }
   .pmu-guide-v3 :is(.expert-article-hero,.price-hero,.hero,.eye-guide-hero) { padding:98px 0 26px; }

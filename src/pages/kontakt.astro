@@ -114,7 +114,7 @@ const structuredData = [
       <section class="pmu-contact-intro" id="kontakt-rezerwacja" tabindex="-1" aria-labelledby="kontakt-tytul">
         <div class="pmu-contact-copy">
           <picture class="contact-mobile contact-hero-photo">
-            <source media="(max-width: 640px)" srcset={heroImages.map((image, index) => `${image.src} ${[480, 800][index]}w`).join(", ")} sizes="100vw" />
+            <source media="(max-width:640px), (max-width:1024px) and (orientation:portrait)" srcset={heroImages.map((image, index) => `${image.src} ${[480, 800][index]}w`).join(", ")} sizes="100vw" />
             <img src={transparentPixel} alt="Bogusława Herda przy stoliku — zapraszam do rozmowy o makijażu permanentnym" width={contactPortrait.width} height={contactPortrait.height} fetchpriority="high" decoding="async" />
           </picture>
           <p class="pmu-contact-kicker">Kontakt · Bielsko-Biała</p>

@@ -437,7 +437,7 @@ const summaryPrices = [
       <section class="pmu-price-intro" aria-labelledby="cennik-tytul">
         <div class="price-hero">
           <picture class="price-mobile price-hero-photo">
-            <source media="(max-width: 640px)" srcset={heroImages.map((image, index) => `${image.src} ${[480, 800][index]}w`).join(", ")} sizes="100vw" />
+            <source media="(max-width:640px), (max-width:1024px) and (orientation:portrait)" srcset={heroImages.map((image, index) => `${image.src} ${[480, 800][index]}w`).join(", ")} sizes="100vw" />
             <img src={transparentPixel} alt="Bogusława Herda — gabinet makijażu permanentnego w Bielsku-Białej" width={priceHero.width} height={priceHero.height} fetchpriority="high" decoding="async" />
           </picture>
           <p class="pmu-price-kicker">Ceny zabiegów · Bielsko-Biała</p>
@@ -485,7 +485,7 @@ const summaryPrices = [
           return (
             <>
             {mobilePhoto && <picture class="price-mobile price-category-photo">
-              <source media="(max-width: 640px)" srcset={mobilePhoto.srcset} sizes="100vw" />
+              <source media="(max-width:640px), (max-width:1024px) and (orientation:portrait)" srcset={mobilePhoto.srcset} sizes="100vw" />
               <img src={transparentPixel} alt={mobilePhoto.alt} width={mobilePhoto.width} height={mobilePhoto.height} loading="lazy" decoding="async" />
             </picture>}
             <section class="pmu-price-group" id={`price-group-${index}`} data-analytics-price={`price-group-${index}`} data-service-key={index === 1 ? "brows" : index === 2 ? "eyes" : index === 3 ? "lips" : index === 5 ? "removal" : "pmu"} aria-labelledby={`pmu-price-heading-${index}`}>

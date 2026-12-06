@@ -3,7 +3,7 @@ main.pmu-landing.pmu-removal .removal-mobile { display:none; }
 main.pmu-landing.pmu-removal h1 > .removal-desktop { color:inherit; }
 main.pmu-landing.pmu-removal h1 .bph-title-accent { color:var(--landing-teal); }
 
-@media (max-width:640px) {
+@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
   main.pmu-landing.pmu-removal { --removal-gutter:24px; padding:0; background:#fff; }
   main.pmu-landing.pmu-removal .pmu-landing-shell { width:100%; }
   main.pmu-landing.pmu-removal .removal-mobile { display:block; }

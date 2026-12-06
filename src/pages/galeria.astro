@@ -31,7 +31,7 @@ const photoSizes = (large: boolean) => `(max-width: 640px) ${large ? "calc(100vw
       </nav>
       <section class="pmu-gallery-intro" aria-labelledby="galeria-tytul">
         <picture class="gallery-mobile gallery-hero-photo">
-          <source media="(max-width: 640px)" srcset={heroPhoto.srcset} sizes="100vw" />
+          <source media="(max-width:640px), (max-width:1024px) and (orientation:portrait)" srcset={heroPhoto.srcset} sizes="100vw" />
           <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" width={heroPhoto.width} height={heroPhoto.height} alt="Brwi Silky — detal w kontekście twarzy" loading="eager" fetchpriority="high" decoding="async" />
         </picture>
         <div class="pmu-gallery-intro-copy">

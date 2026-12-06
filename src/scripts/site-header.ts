@@ -7,6 +7,7 @@ const services = header?.querySelector<HTMLDetailsElement>('[data-services-menu]
 if (header && button && dialog && closeButton && !header.dataset.ready) {
   header.dataset.ready = 'true';
   const desktop = window.matchMedia('(min-width: 1180px)');
+  const mobile = window.matchMedia('(max-width:640px), (max-width:1024px) and (orientation:portrait)');
   let htmlOverflow = '';
   let bodyOverflow = '';
   const closeMenu = () => { if (dialog.open) dialog.close(); };
@@ -37,6 +38,7 @@ if (header && button && dialog && closeButton && !header.dataset.ready) {
   });
   dialog.querySelectorAll('a[href]').forEach(link => link.addEventListener('click', closeMenu));
   desktop.addEventListener('change', () => { closeMenu(); if (services) services.open = false; });
+  mobile.addEventListener('change', () => { closeMenu(); if (services) services.open = false; });
   document.addEventListener('click', event => {
     if (services && event.target instanceof Node && !services.contains(event.target)) services.open = false;
   });

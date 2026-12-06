@@ -178,7 +178,7 @@ const structuredData = [
         <div class="hub-intro-grid">
           <div class="hub-intro-copy">
             <picture class="hub-mobile hub-hero-photo">
-              <source media="(max-width:640px)" srcset={heroImages.map((image, index) => `${image.src} ${heroWidths[index]}w`).join(", ")} sizes="100vw" />
+              <source media="(max-width:640px), (max-width:1024px) and (orientation:portrait)" srcset={heroImages.map((image, index) => `${image.src} ${heroWidths[index]}w`).join(", ")} sizes="100vw" />
               <img src={transparentPixel} alt="Bogusława Herda w białej koszuli — autorka poradnika makijażu permanentnego" width={guidePortrait.width} height={guidePortrait.height} loading="eager" fetchpriority="high" decoding="async" />
             </picture>
             <p class="hub-kicker"><span class="hub-desktop">Wiedza i praktyka · Bielsko-Biała</span><span class="hub-mobile">Bogusława Herda · Poradnik PMU</span></p>
