@@ -61,8 +61,7 @@
 
   .pmu-home .pmu-home-expert { display:block; padding:0; border:0; }
   .pmu-home .pmu-home-expert > :not(.pmu-editorial-expert) { display:none; }
-  .pmu-home .regional-visit,
-  .pmu-home .pmu-home-cosmetology { display:none; }
+  .pmu-home .regional-visit { display:none; }
   .pmu-home .pmu-editorial-panel { position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:flex-end; min-height:660px; padding:320px var(--home-gutter) 32px; background:#14201e; color:#fff; }
   .pmu-home .pmu-editorial-image { position:absolute; z-index:-2; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
   .pmu-home .pmu-editorial-panel::before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(180deg,transparent 38%,#10252430 48%,#0b1c1bf5 100%); pointer-events:none; }
@@ -99,8 +98,6 @@
   .pmu-home .pmu-home-education { display:block; margin-top:0; padding-top:0; border:0; }
   .pmu-home .pmu-home-education > :not(.pmu-editorial-education) { display:none; }
   .pmu-home .pmu-editorial-education { background:#fff; }
-  .pmu-home .pmu-home-mobile-cosmetology { padding-top:18px; margin-top:20px; border-top:1px solid var(--home-line); }
-  .pmu-home .pmu-home-mobile-cosmetology a { display:inline-flex; align-items:center; gap:10px; min-height:44px; font-size:.85rem; }
   .pmu-home .pmu-editorial-panel :is(a,button):focus-visible,
   .pmu-home .pmu-home-hero :is(a,button):focus-visible { outline:3px solid #fff; outline-offset:4px; }
 }
