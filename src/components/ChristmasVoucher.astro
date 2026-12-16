@@ -1,0 +1,301 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/voucher-swieta-2026.webp';
+import { socialLinks } from '../data/site-navigation';
+---
+
+<div class="gift-campaign" data-voucher-until="2026-12-27T00:00:00+01:00" data-pagefind-ignore hidden>
+  <div class="gift-notice">
+    <button class="gift-show" type="button" aria-controls="voucher" aria-haspopup="dialog">
+      <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7.9" width="20" height="4.6" rx="1.2"/><path d="M4 12.5v7.4c0 .9.4 1.6 1.5 1.6h13c1.1 0 1.5-.7 1.5-1.6v-7.4M12 8v13.5M12 7.9C11 4.4 9.5 2.5 7.6 2.5a2.7 2.7 0 0 0 0 5.4M12 7.9c1-3.5 2.5-5.4 4.4-5.4a2.7 2.7 0 0 1 0 5.4"/></svg>
+      <span>Vouchery świąteczne <span class="gift-ready">od&nbsp;ręki</span></span>
+      <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+    </button>
+  </div>
+  <dialog id="voucher" class="gift-dialog" aria-labelledby="gift-headline" aria-describedby="gift-description gift-details">
+    <article class="gift-sheet">
+      <div class="gift-exit">
+        <button type="button" class="gift-x" aria-label="Zamknij ofertę" autofocus>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <div class="gift-visual"><Image src={photo} width={960} widths={[480,720,960]} sizes="(max-width:470px) 94vw, 438px" format="webp" quality={86} loading="lazy" alt="Jasny voucher ze złotym napisem i czerwoną kokardą wśród świątecznych gałązek" decoding="async" /></div>
+      <div class="gift-copy">
+        <p class="gift-label">Świąteczny voucher</p>
+        <h2 id="gift-headline">Dla tej, która zawsze<br class="gift-break" /> ma czas dla innych</h2>
+        <p id="gift-description">Teraz czas na nią. Podaruj jej makijaż permanentny lub pielęgnację twarzy i&nbsp;ciała.</p>
+        <ul class="gift-details" id="gift-details">
+          <li><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7.9" width="20" height="4.6" rx="1.2"/><path d="M4 12.5v7.4c0 .9.4 1.6 1.5 1.6h13c1.1 0 1.5-.7 1.5-1.6v-7.4M12 8v13.5M12 7.9C11 4.4 9.5 2.5 7.6 2.5a2.7 2.7 0 0 0 0 5.4M12 7.9c1-3.5 2.5-5.4 4.4-5.4a2.7 2.7 0 0 1 0 5.4"/></svg><span>Pięknie zapakowany, dostępny od&nbsp;ręki</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3 10h18m-12 5.2 2 2.1 4.1-4.1"/></svg><span>Ważny przez 12 miesięcy</span></li>
+        </ul>
+        <a class="gift-call" href="tel:+48730900125" aria-label="Zapytaj o voucher, zadzwoń pod numer 730 900 125">
+          <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 2 4.6c.3.8 0 1.4-.5 1.9l-1.6 1.4c1.3 2.5 2.7 3.9 5.2 5.2l1.4-1.6c.5-.5 1.1-.8 1.9-.5l4.6 2c.6.3.8.8.8 1.5l-.4 2.7c-.2 1.1-.9 1.7-2 1.6C10 21 3 14 2.2 4.6c-.1-1.1.5-1.8 1.6-2l2.7-.4c.7 0 1.2.2 1.5.8Z"/></svg>
+          <span>Zadzwoń</span><strong>730 900 125</strong>
+        </a>
+        <nav class="gift-social" aria-label="Profile gabinetu">
+          <a href={socialLinks[0].href} target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.6"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.8" cy="6.4" r="1.25" fill="currentColor" stroke="none"/></svg>
+            Instagram
+          </a>
+          <a href={socialLinks[1].href} target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.8 12.1a10.8 10.8 0 1 0-12.5 10.66V15.2H7.55v-3.1h2.75V9.72c0-2.68 1.6-4.17 4.05-4.17 1.17 0 2.4.22 2.4.22v2.65H15.4c-1.32 0-1.72.82-1.72 1.66v2.02h2.96l-.47 3.1h-2.49v7.56A10.8 10.8 0 0 0 22.8 12.1Z"/></svg>
+            Facebook
+          </a>
+        </nav>
+      </div>
+    </article>
+  </dialog>
+</div>
+
+<script>
+  // The sites are statically built. Check the end date in the browser as well.
+  function setUpGiftOffer() {
+    const root = document.querySelector<HTMLElement>('[data-voucher-until]');
+    const dialog = root?.querySelector<HTMLDialogElement>('.gift-dialog');
+    const trigger = root?.querySelector<HTMLButtonElement>('.gift-show');
+    const close = root?.querySelector<HTMLButtonElement>('.gift-x');
+    if (!root || !dialog || !trigger || !close || !dialog.showModal) return;
+
+    const ends = Date.parse(root.dataset.voucherUntil || '');
+    if (!Number.isFinite(ends) || Date.now() >= ends) return;
+
+    const key = 'bph:voucher:swieta-2026:shown';
+    const consent = document.querySelector<HTMLElement>('[data-cookie-consent], [data-cookie-banner]');
+    const explicit = () => window.location.hash === '#voucher';
+    const expired = () => Date.now() >= ends;
+    const signalController = new AbortController();
+    const { signal } = signalController;
+    let timer = 0;
+    let endTimer = 0;
+    let pending = true;
+    let direct = explicit();
+    let pointerOutside = false;
+    let restoreFocus: HTMLElement | null = null;
+    try { pending = sessionStorage.getItem(key) !== '1'; } catch { /* Storage is optional. */ }
+
+    function cancelAuto() {
+      window.clearTimeout(timer);
+      pending = direct = false;
+    }
+    function openOffer(automatic: boolean) {
+      if (expired() || !root!.isConnected || dialog!.open) return;
+      if (document.querySelector('dialog[open], [data-menu-button][aria-expanded="true"], [data-services-menu][open], [data-services-dropdown][open], [data-mobile-menu]:not([hidden])')) return;
+      cancelAuto();
+      const active = document.activeElement;
+      restoreFocus = active instanceof HTMLElement && active !== document.body && !active.closest('[hidden]') ? active : trigger!;
+      if (automatic) dialog!.dataset.initial = 'true';
+      dialog!.showModal();
+      dialog!.scrollTop = 0;
+      close!.focus({ preventScroll: true });
+      try { sessionStorage.setItem(key, '1'); } catch { /* The in-memory guard still applies. */ }
+    }
+    function schedule() {
+      window.clearTimeout(timer);
+      if ((!direct && !pending) || expired() || document.hidden || (consent && !consent.hidden)) return;
+      if (window.location.hash && !direct) return;
+      const artwork = root!.querySelector('img');
+      if (artwork) artwork.loading = 'eager';
+      timer = window.setTimeout(() => {
+        if (document.hidden || (consent && !consent.hidden)) return;
+        if (!direct && (!pending || window.scrollY > 50 || window.location.hash ||
+            document.querySelector('input:focus, textarea:focus, select:focus, [contenteditable="true"]:focus, video:fullscreen'))) return;
+        openOffer(true);
+      }, direct ? 100 : 1700);
+    }
+    const observer = new MutationObserver(schedule);
+    function watchExpiry() {
+      window.clearTimeout(endTimer);
+      if (!expired()) {
+        endTimer = window.setTimeout(watchExpiry, Math.min(2147483647, ends - Date.now()));
+        return;
+      }
+      cancelAuto();
+      observer.disconnect();
+      signalController.abort();
+      if (dialog!.open) dialog!.close();
+      root!.hidden = true;
+    }
+
+    root.hidden = false;
+    trigger.addEventListener('click', () => openOffer(false));
+    close.addEventListener('click', () => dialog.close());
+    const isOutside = (event: MouseEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return event.target === dialog && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom);
+    };
+    dialog.addEventListener('pointerdown', event => { pointerOutside = isOutside(event); });
+    dialog.addEventListener('click', event => {
+      if (pointerOutside && isOutside(event)) dialog.close();
+      pointerOutside = false;
+    });
+    dialog.addEventListener('close', () => {
+      delete dialog.dataset.initial;
+      if (explicit()) window.history.replaceState(window.history.state, '', location.pathname + location.search);
+      if (restoreFocus?.isConnected && !expired()) restoreFocus.focus({ preventScroll: true });
+    });
+    document.addEventListener('keydown', event => {
+      delete dialog.dataset.initial;
+      if (!dialog.open && event.key === 'Tab' && !(event.target instanceof Node && consent?.contains(event.target))) cancelAuto();
+    }, { signal });
+    document.addEventListener('pointerdown', event => {
+      if (!dialog.open && !(event.target instanceof Node && consent?.contains(event.target))) cancelAuto();
+    }, { passive: true, signal });
+    window.addEventListener('hashchange', () => {
+      cancelAuto();
+      direct = explicit();
+      if (direct) schedule();
+    }, { signal });
+    window.addEventListener('pagehide', () => {
+      cancelAuto();
+      if (dialog.open) dialog.close();
+    }, { signal });
+    window.addEventListener('pageshow', () => { watchExpiry(); schedule(); }, { signal });
+    document.addEventListener('visibilitychange', () => { watchExpiry(); schedule(); }, { signal });
+    if (consent) observer.observe(consent, { attributes: true, attributeFilter: ['hidden'] });
+    watchExpiry();
+    schedule();
+  }
+
+  setUpGiftOffer();
+</script>
+
+<style is:global>
+/* Vouchery świąteczne */
+.gift-campaign[hidden]{display:none!important}
+.gift-dialog,.gift-notice{
+  --gift-ink:#282322;--gift-teal:#116861;--gift-red:#832838;--gift-space:clamp(20px,6vw,32px);
+  color:var(--gift-ink);font-family:Inter,system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;text-align:left;letter-spacing:-.014em;line-height:1.45;
+}
+.gift-dialog *,.gift-notice *{box-sizing:border-box}
+.gift-notice{
+  position:absolute;inset:86px 0 auto;z-index:5;height:44px;
+  background:#fbf2ee;box-shadow:0 1px 0 #6535280d
+}
+.gift-show{
+  margin:0 auto;width:100%;height:44px;display:flex;align-items:center;justify-content:center;gap:11px;
+  font:inherit;font-weight:650;font-size:.885rem;line-height:1.24;letter-spacing:-.015em;cursor:pointer;
+  padding:0 7px;color:var(--gift-red);background:transparent;border:0;border-radius:0
+}
+.gift-show svg:last-child{transition:transform .18s ease}
+.gift-show:hover svg:last-child{transform:translateX(3px)}
+.gift-show .gift-ready{font-weight:500}
+@media(min-width:641px) and (orientation:landscape),(min-width:1025px){
+  .gift-campaign:not([hidden]) ~ main.pmu-home{padding-top:160px}
+}
+@media(max-width:640px),(max-width:1024px) and (orientation:portrait){
+  .gift-notice{top:65px}
+  .gift-campaign:not([hidden]) ~ .pmu-home .pmu-home-hero{padding-top:max(120px,env(safe-area-inset-top))}
+  .gift-campaign:not([hidden]) ~ main.pmu-home{padding-top:0}
+}
+html:has(.gift-dialog[open]),body:has(.gift-dialog[open]){overflow:hidden;overscroll-behavior:none}
+dialog.gift-dialog{
+  --safe-pad:max(12px,env(safe-area-inset-top),env(safe-area-inset-bottom));
+  position:fixed;inset:0;padding:0;border:0;margin:auto;width:min(438px,calc(100vw - 32px));
+  height:fit-content;max-width:none;max-height:calc(100vh - 28px);max-height:calc(100dvh - var(--safe-pad) * 2);
+  background:#fffefc;border-radius:22px;overscroll-behavior:contain;
+  box-shadow:0 24px 90px #160e1038,0 6px 26px #160e101a;overflow:auto;scrollbar-width:thin;
+}
+.gift-dialog:not([open]){display:none}
+.gift-dialog::backdrop{background:rgba(21,19,17,.47);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.gift-dialog .gift-sheet{display:block;position:relative;background:#fffefc;padding:0;margin:0}
+.gift-exit{height:0;position:sticky;top:0;z-index:2;margin:0;padding:0}
+.gift-dialog .gift-x{
+  position:absolute;right:7px;top:7px;display:grid;place-items:center;
+  height:46px;width:46px;color:#242222;background:transparent;
+  padding:0;margin:0;border:0;border-radius:50%;cursor:pointer;line-height:1
+}
+.gift-x::before{content:"";position:absolute;inset:4px;background:#fffefcf7;border:1px solid #fff9;border-radius:50%;box-shadow:0 2px 6px #140b0b1c}
+.gift-x svg{position:relative}
+.gift-x:hover::before{background:white}
+.gift-dialog :is(a,button):focus-visible,.gift-show:focus-visible{outline:3px solid #1b8981;outline-offset:-3px}
+.gift-visual{display:block;width:100%;aspect-ratio:1.85;max-height:30svh;background:#e6d9cd}
+.gift-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.gift-copy{padding:24px var(--gift-space) 9px}
+.gift-copy p,.gift-copy ul,.gift-copy h2{margin:0;padding:0}
+.gift-dialog .gift-label{
+  color:var(--gift-red);font:inherit;line-height:1.4;font-size:.705rem;
+  font-weight:740;text-transform:uppercase;letter-spacing:.13em;display:flex;align-items:center;gap:9px
+}
+.gift-dialog .gift-label::before{content:"";display:inline-block;width:24px;height:1px;background:currentColor}
+.gift-copy #gift-headline{
+  margin:10px 0 12px;color:var(--gift-ink);font-family:inherit;
+  font-size:clamp(24px,7vw,32px);line-height:1.1;letter-spacing:-.049em;
+  font-weight:740;text-wrap:balance
+}
+.gift-copy #gift-description{
+  color:#524a48;font:inherit;font-size:clamp(.95rem,3.98vw,1.04rem);
+  line-height:1.5;letter-spacing:-.012em;font-weight:420;text-wrap:pretty
+}
+.gift-copy .gift-details{
+  list-style:none;display:grid;gap:9px;padding:0;
+  margin:18px 0 21px;color:#352e2c;
+}
+.gift-details li{
+  font-size:clamp(.84rem,3.6vw,.935rem);line-height:1.45;font-weight:530;letter-spacing:-.012em;
+  display:flex;align-items:flex-start;gap:10px;margin:0;padding:0
+}
+.gift-details svg{color:var(--gift-teal);height:19px;width:19px;flex-shrink:0;margin-top:1px}
+.gift-dialog a,.gift-dialog a:visited,.gift-dialog a:hover{text-decoration:none}
+.gift-dialog .gift-call,.gift-dialog .gift-call:visited{
+  display:flex;align-items:center;justify-content:center;min-height:51px;gap:10px;
+  border-radius:14px;color:#fff;background:var(--gift-teal);font-size:.95rem;font-weight:640;letter-spacing:-.012em;
+  text-align:center;line-height:1.3;flex-wrap:wrap;padding:9px 10px;
+  transition:background .16s ease
+}
+.gift-dialog .gift-call:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+.gift-dialog .gift-call:hover{background:#0b554f}
+.gift-call strong{font-weight:680;letter-spacing:.005em;padding-left:13px;border-left:1px solid #ffffff73;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gift-social{display:flex;align-items:center;justify-content:center;margin:5px auto 0;gap:3px}
+.gift-social a,.gift-social a:visited{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;
+  font:inherit;font-size:.84rem;font-weight:540;min-height:44px;border-radius:9px;color:#494340
+}
+.gift-social a:hover{color:var(--gift-teal);background:#f3f6f4}
+.gift-social::before{content:"";height:14px;width:1px;background:#ded7d4;order:1}
+.gift-social a:last-child{order:2}
+@media(max-width:359px){
+  dialog.gift-dialog{width:calc(100vw - 22px);--gift-space:17px;border-radius:18px}
+  .gift-copy #gift-headline{font-size:clamp(21px,7.3vw,25px)}
+  .gift-copy .gift-details li{font-size:.8rem;gap:7px}
+  .gift-show{font-size:.81rem;gap:8px}
+  .gift-social a{padding:0 10px}
+  .gift-call{gap:7px}
+}
+@media(max-height:710px) {
+  .gift-copy{padding-top:17px;padding-bottom:5px}
+  .gift-copy #gift-headline{margin:7px 0 9px;font-size:clamp(22px,6.8vw,28px)}
+  .gift-copy #gift-description{font-size:.916rem;line-height:1.44}
+  .gift-visual{max-height:min(28svh,200px)}
+  .gift-copy .gift-details{margin:13px 0 16px;gap:7px}
+  .gift-social{margin-top:2px}
+  .gift-dialog .gift-call{min-height:47px}
+}
+@media(max-height:600px){
+  .gift-visual{max-height:25svh}
+  .gift-copy #gift-description{font-size:.87rem}
+  .gift-dialog .gift-label{font-size:.655rem}
+  .gift-dialog .gift-copy{padding-top:15px}
+  .gift-copy .gift-details{margin-block:12px}
+  .gift-copy .gift-details li{font-size:.79rem}
+}
+@media(max-height:490px) and (min-width:560px){
+  dialog.gift-dialog{width:min(720px,calc(100vw - 30px));overflow:auto}
+  .gift-dialog .gift-sheet{display:grid;grid-template-columns:42% 58%;position:relative}
+  .gift-sheet .gift-visual{grid-area:1/1;aspect-ratio:auto;max-height:none;align-self:stretch;background:#f3e7e1;position:relative}
+  .gift-sheet .gift-visual img{position:absolute;height:auto;top:50%;transform:translateY(-50%)}
+  .gift-dialog .gift-exit{grid-area:1/1;z-index:5}
+  .gift-dialog .gift-exit button{left:6px;right:auto}
+  .gift-dialog .gift-copy{grid-area:1/2;padding:15px 20px 2px}
+  .gift-copy #gift-headline{font-size:1.35rem}
+  .gift-social a{padding-inline:7px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .gift-dialog[open]{animation:gift-enter .32s cubic-bezier(.15,.82,.22,1)}
+  .gift-dialog[open]::backdrop{animation:gift-dim .25s ease-out}
+  @keyframes gift-enter{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+  @keyframes gift-dim{from{opacity:0}to{opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){.gift-show:hover svg:last-child{transform:none}}
+.gift-dialog[data-initial] .gift-x:focus-visible {outline:0}
+</style>

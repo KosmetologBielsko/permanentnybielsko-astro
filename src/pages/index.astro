@@ -1,4 +1,5 @@
 ---
+import ChristmasVoucher from '../components/ChristmasVoucher.astro';
 import IndonesiaFeature from "../components/IndonesiaFeature.astro";
 import HomeEditorialExpert from "../components/HomeEditorialExpert.astro";
 import HomeEditorialFestival from "../components/HomeEditorialFestival.astro";
@@ -157,6 +158,7 @@ const destinations = [
 ---
 <Layout title={pageTitle} description={pageDescription} canonicalPath="/" structuredData={structuredData} inlineGuideAssistant>
   <Header />
+    <ChristmasVoucher />
   <a class="pmu-home-skip" href="#makijaz-permanentny">Przejdź do oferty makijażu permanentnego</a>
   <main class="pmu-home">
     <div class="pmu-home-shell">
