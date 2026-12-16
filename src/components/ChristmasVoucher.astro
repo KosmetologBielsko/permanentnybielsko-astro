@@ -65,6 +65,8 @@ import { socialLinks } from '../data/site-navigation';
     const expired = () => Date.now() >= ends;
     const signalController = new AbortController();
     const { signal } = signalController;
+    // The consent module further down the page can load after this module.
+    let ready = document.readyState === 'complete';
     let timer = 0;
     let endTimer = 0;
     let pending = true;
@@ -91,7 +93,7 @@ import { socialLinks } from '../data/site-navigation';
     }
     function schedule() {
       window.clearTimeout(timer);
-      if ((!direct && !pending) || expired() || document.hidden || (consent && !consent.hidden)) return;
+      if (!ready || (!direct && !pending) || expired() || document.hidden || (consent && !consent.hidden)) return;
       if (window.location.hash && !direct) return;
       const artwork = root!.querySelector('img');
       if (artwork) artwork.loading = 'eager';
@@ -149,7 +151,15 @@ import { socialLinks } from '../data/site-navigation';
       cancelAuto();
       if (dialog.open) dialog.close();
     }, { signal });
-    window.addEventListener('pageshow', () => { watchExpiry(); schedule(); }, { signal });
+    document.addEventListener('DOMContentLoaded', () => {
+      ready = true;
+      schedule();
+    }, { once: true, signal });
+    window.addEventListener('pageshow', () => {
+      ready = true;
+      watchExpiry();
+      schedule();
+    }, { signal });
     document.addEventListener('visibilitychange', () => { watchExpiry(); schedule(); }, { signal });
     if (consent) observer.observe(consent, { attributes: true, attributeFilter: ['hidden'] });
     watchExpiry();
