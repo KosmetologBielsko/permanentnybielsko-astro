@@ -44,7 +44,7 @@ function initGuideHub() {
     if (input!.value.trim()) params.set("q",input!.value.trim());
     if (limit > batch) params.set("ile",String(limit));
     const hash = params.size ? `#biblioteka-pmu?${params}` : "#biblioteka-pmu";
-    history.replaceState(history.state,"",`${location.pathname}${location.search}${hash}`);
+    window.history.replaceState(window.history.state,"",`${location.pathname}${location.search}${hash}`);
   }
   function render(save = true) {
     const query = input!.value.trim();

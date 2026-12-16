@@ -1,4 +1,7 @@
 ---
+import GuideReading from "../../components/GuideReading.astro";
+import GuideLocations from "../../components/GuideLocations.astro";
+import GuidePhoto from "../../components/GuidePhoto.astro";
 import "../../styles/guide-article.css";
 import { getImage } from "astro:assets";
 import GuideArticleByline from "../../components/GuideArticleByline.astro";
@@ -247,8 +250,10 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
   <div class="eye-guide-page">
     <Header compact />
 
-    <main class="pmu-guide-v3">
+    <main class="pmu-guide-v3 guide-reader">
+      <GuideReading />
       <section class="eye-guide-hero">
+        <GuidePhoto cover="oczy-03" />
         <div class="eye-guide-glow eye-guide-glow-one" aria-hidden="true"></div>
         <div class="eye-guide-glow eye-guide-glow-two" aria-hidden="true"></div>
 
@@ -517,6 +522,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
       </section>
 
       <section class="eye-guide-section" id="praktyka">
+        <GuidePhoto portrait="portrait" />
         <div class="container author-panel">
           <div>
             <p class="section-kicker">Praktyka gabinetowa</p>
@@ -660,6 +666,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
             wyślij formularz PMU. Jeżeli jesteś zdecydowana, możesz od razu sprawdzić terminy.
           </p>
 
+          <GuideLocations />
           <div class="final-actions">
             <a class="final-form" href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">
               Formularz PMU <span aria-hidden="true">→</span>

@@ -1,4 +1,7 @@
 ---
+import GuideReading from "../../components/GuideReading.astro";
+import GuideLocations from "../../components/GuideLocations.astro";
+import GuidePhoto from "../../components/GuidePhoto.astro";
 import { getImage } from "astro:assets";
 import GuideSeriesByline from "../../components/GuideSeriesByline.astro";
 import { guidePhotoUpdates } from "../../data/guide-photo-updates";
@@ -123,7 +126,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
   inlineGuideAssistant>
   <div class="price-guide-page">
     <Header compact />
-    <main data-guide-photos="19" class="pmu-guide-v3 pmu-guide-v4">
+    <main data-guide-photos="19" class="pmu-guide-v3 pmu-guide-v4 guide-reader">
+      <GuideReading />
       <section class="price-hero">
         <div class="price-glow price-glow-one" aria-hidden="true"></div>
         <div class="price-glow price-glow-two" aria-hidden="true"></div>
@@ -240,7 +244,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
         </div>
       </div></section>
 
-      <section class="price-section"><div class="container expert-card">
+      <section class="price-section"><GuidePhoto portrait="seated" />
+        <div class="container expert-card">
         <div><p class="section-kicker">Praktyka gabinetowa</p><h2>Jak podchodzę do niekorzystnego koloru starego PMU?</h2><p>Najpierw oceniam ilość pigmentu. Jeśli stary kolor jest lekki i skóra ma przestrzeń na nową pracę, można rozważać korektę kolorystyczną. Jeśli pigment jest ciężki i nasycony, dokładanie kolejnego koloru często tylko pogłębia problem. Wtedy wolę zacząć od rozjaśnienia.</p></div>
         <aside><span>Bogusława Herda</span><strong>Trenerka Long-Time-Liner®</strong><strong>Autorka Silky Hairstroke Brows</strong><a href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">Przejdź do kwalifikacji PMU →</a></aside>
       </div></section>
@@ -287,6 +292,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
           <p class="signature cta-signature">Powrót do natury</p>
           <h2>Stary PMU zmienił kolor?</h2>
           <p>Nie dokładaj kolejnej warstwy pigmentu w ciemno. Najpierw warto ocenić kolor, nasycenie, kształt i ilość starego pigmentu, a dopiero potem zdecydować o korekcie, odświeżeniu lub rozjaśnianiu.</p>
+          <GuideLocations />
           <div class="final-actions">
             <a class="final-form" href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">Formularz PMU →</a>
             <a class="final-phone" href="tel:+48730900125">Zadzwoń</a>

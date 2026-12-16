@@ -1,4 +1,7 @@
 ---
+import GuideReading from "../../components/GuideReading.astro";
+import GuideLocations from "../../components/GuideLocations.astro";
+import GuidePhoto from "../../components/GuidePhoto.astro";
 import { getImage } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
@@ -74,7 +77,8 @@ const structuredData = [
   ogType="article" ogImage={socialCover.src} ogImageAlt={coverAlt}
   showGuideSocial={false} inlineGuideAssistant structuredData={structuredData}>
   <Header compact />
-  <main class="pmu-guide" id="poradnik-kreska-cena">
+  <main class="pmu-guide guide-reader" id="poradnik-kreska-cena">
+      <GuideReading />
     <div class="guide-shell">
       <header class="guide-hero">
         <nav class="guide-breadcrumbs" aria-label="Ścieżka strony">
@@ -183,6 +187,7 @@ const structuredData = [
       </section>
 
       <section class="guide-section" id="praktyka">
+        <GuidePhoto portrait="portrait" />
         <p class="guide-kicker">Stanowisko Bogusławy Herda</p>
         <h2>Jak przekładam tę wiedzę na realny zabieg?</h2>
         <blockquote><p>Nie stosuję jednej odpowiedzi dla każdej skóry i każdej klientki. Najpierw oceniam aktualny stan skóry, wcześniejszy makijaż permanentny, naturalną anatomię oraz oczekiwany efekt. Dopiero potem wybieramy metodę i plan postępowania.</p><footer>Bogusława Herda · praktyka gabinetowa</footer></blockquote>
@@ -207,6 +212,7 @@ const structuredData = [
 
       <section class="guide-booking" aria-labelledby="guide-booking-title">
         <p class="guide-kicker">Twój następny krok</p><h2 id="guide-booking-title">Wybierz kreskę dopasowaną do siebie.</h2><p>Sprawdź terminy albo porozmawiaj z gabinetem o swojej powiece i oczekiwanym efekcie.</p>
+        <GuideLocations />
         <div class="guide-actions">
           <a class="guide-button" href={booksyUrl} target="_blank" rel="noopener noreferrer" data-guide-action="booksy">Sprawdź terminy w Booksy ↗</a>
           <a class="guide-button guide-button-light" href="tel:+48730900125" data-guide-action="phone">Zadzwoń: 730 900 125</a>

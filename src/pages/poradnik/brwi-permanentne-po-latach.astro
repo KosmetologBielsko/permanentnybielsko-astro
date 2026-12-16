@@ -1,4 +1,7 @@
 ---
+import GuideReading from "../../components/GuideReading.astro";
+import GuideLocations from "../../components/GuideLocations.astro";
+import GuidePhoto from "../../components/GuidePhoto.astro";
 import { getImage } from "astro:assets";
 import GuideSeriesByline from "../../components/GuideSeriesByline.astro";
 import GuideArticleMedia from "../../components/GuideArticleMedia.astro";
@@ -239,8 +242,10 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
   <div class="old-brows-page">
     <Header compact />
 
-    <main class="pmu-guide-v3 pmu-guide-v4">
+    <main class="pmu-guide-v3 pmu-guide-v4 guide-reader">
+      <GuideReading />
       <section class="expert-article-hero">
+        <GuidePhoto cover="cien-02" />
         <div class="expert-article-glow hero-glow-one" aria-hidden="true"></div>
         <div class="expert-article-glow hero-glow-two" aria-hidden="true"></div>
 
@@ -302,7 +307,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
           </div>
 
           <div class="top-bridge">
-            <a href="/makijaz-permanentny-brwi/#efekty-brwi">
+            <a href="/galeria/#galeria-silky">
               <span>Efekty</span>
               <strong>Zobacz aktualne brwi →</strong>
             </a>
@@ -473,6 +478,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
       </section>
 
       <section class="expert-article-section" id="praktyka">
+        <GuidePhoto portrait="portrait" />
         <div class="container author-panel">
           <div>
             <p class="section-kicker">Praktyka gabinetowa</p>
@@ -564,7 +570,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
               <strong>Czytaj →</strong>
             </a>
 
-            <a href="/makijaz-permanentny-brwi/#efekty-brwi">
+            <a href="/galeria/#galeria-silky">
               <span>Nowe efekty</span>
               <h3>Zobacz brwi permanentne</h3>
               <p>Efekty i możliwości współczesnej pigmentacji brwi na stronie usługi.</p>
@@ -605,6 +611,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
             Na tej podstawie można zaplanować najrozsądniejszy kolejny krok.
           </p>
 
+          <GuideLocations />
           <div class="final-actions">
             <a class="final-form" href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">
               Formularz PMU <span aria-hidden="true">→</span>
@@ -618,7 +625,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
           </div>
 
           <div class="final-secondary">
-            <a href="/makijaz-permanentny-brwi/#efekty-brwi">Efekty brwi</a>
+            <a href="/galeria/#galeria-silky">Efekty brwi</a>
             <a href="/usuwanie-makijazu-permanentnego/">Usuwanie PMU</a>
             <a href="/cennik-makijaz-permanentny/#price-group-1">Cennik brwi</a>
           </div>

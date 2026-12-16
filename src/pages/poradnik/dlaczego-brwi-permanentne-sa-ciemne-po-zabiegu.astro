@@ -1,4 +1,7 @@
 ---
+import GuideReading from "../../components/GuideReading.astro";
+import GuideLocations from "../../components/GuideLocations.astro";
+import GuidePhoto from "../../components/GuidePhoto.astro";
 import { getImage } from "astro:assets";
 import GuideSeriesByline from "../../components/GuideSeriesByline.astro";
 import GuideArticleMedia from "../../components/GuideArticleMedia.astro";
@@ -121,7 +124,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
   inlineGuideAssistant>
   <div class="price-guide-page">
     <Header compact />
-    <main class="pmu-guide-v3 pmu-guide-v4">
+    <main class="pmu-guide-v3 pmu-guide-v4 guide-reader">
+      <GuideReading />
       <section class="price-hero">
         <div class="price-glow price-glow-one" aria-hidden="true"></div>
         <div class="price-glow price-glow-two" aria-hidden="true"></div>
@@ -139,7 +143,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
 
             <div class="price-hero-actions">
               <a class="price-primary" href="#pierwsze-dni">Zobacz etapy gojenia <span aria-hidden="true">→</span></a>
-              <a class="price-secondary" href="/makijaz-permanentny-brwi/#efekty-brwi">Efekty wygojonych brwi</a>
+              <a class="price-secondary" href="/galeria/#galeria-silky">Efekty wygojonych brwi</a>
             </div>
           </div>
           <aside class="price-answer" aria-label="Odpowiedź w skrócie">
@@ -238,7 +242,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
         </div>
       </div></section>
 
-      <section class="price-section"><div class="container expert-card">
+      <section class="price-section"><GuidePhoto portrait="portrait" />
+        <div class="container expert-card">
         <div><p class="section-kicker">Praktyka gabinetowa</p><h2>Co mówię klientce, która dzień po zabiegu uważa, że brwi są za mocne?</h2><p>Najpierw proszę, żeby nie porównywała świeżych brwi z wygojonymi zdjęciami z internetu. To dwa różne etapy. Jeśli skóra goi się prawidłowo, dajemy jej czas i nie próbujemy na siłę zmieniać koloru w domu. Prawdziwą decyzję podejmujemy dopiero po stabilizacji efektu.</p></div>
         <aside><span>Bogusława Herda</span><strong>Trenerka Long-Time-Liner®</strong><strong>Autorka Silky Hairstroke Brows</strong><a href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">Przejdź do kwalifikacji PMU →</a></aside>
       </div></section>
@@ -285,6 +290,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
           <p class="signature cta-signature">Powrót do natury</p>
           <h2>Świeże brwi wydają Ci się za ciemne?</h2>
           <p>Jeśli zabieg jest świeży, najpierw pozwól skórze przejść proces gojenia. Jeśli po wygojeniu nadal masz wątpliwości dotyczące koloru lub równomierności, możesz przesłać swój przypadek do kwalifikacji.</p>
+          <GuideLocations />
           <div class="final-actions">
             <a class="final-form" href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">Formularz PMU →</a>
             <a class="final-phone" href="tel:+48730900125">Zadzwoń</a>

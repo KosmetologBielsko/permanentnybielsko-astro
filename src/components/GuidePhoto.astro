@@ -1,0 +1,43 @@
+---
+import { getImage } from "astro:assets";
+import portrait from "../assets/poradnik/seria-05/gabinet16.webp";
+import studio from "../assets/poradnik/seria-04/gabinet04.webp";
+import seated from "../assets/poradnik/seria-04/gabinet31.webp";
+import award from "../assets/poradnik/seria-05/gabinet23.webp";
+import summer from "../assets/poradnik/seria-04/gabinet18.webp";
+import brows from "../assets/poradnik/seria-05/brwi15.webp";
+import removal from "../assets/poradnik/seria-04/gabinet28.webp";
+
+const portraits = {
+  portrait: { src: portrait, alt: "Bogusława Herda", focus: "30%" },
+  studio: { src: studio, alt: "Bogusława Herda w gabinecie", focus: "19%" },
+  seated: { src: seated, alt: "Bogusława Herda w gabinecie", focus: "17%" },
+  award: { src: award, alt: "Bogusława Herda z wyróżnieniem Elite Top Linergist", focus: "10%" },
+  summer: { src: summer, alt: "Bogusława Herda w letnim kapeluszu", focus: "24%" },
+  brows: { src: brows, alt: "Bogusława Herda podczas pracy nad brwiami", focus: "31%" },
+  removal: { src: removal, alt: "Bogusława Herda podczas zabiegu w gabinecie", focus: "35%" },
+};
+const gallery = {
+  silky: "Brwi Silky — włos maszynowy",
+  cien: "Brwi permanentne wykonane metodą cieniowania",
+  usta: "Makijaż permanentny ust",
+  oczy: "Kreska permanentna na powiece",
+};
+
+type Props = { cover: `${keyof typeof gallery}-${number}`; portrait?: never }
+  | { portrait: keyof typeof portraits; cover?: never };
+const { cover, portrait: name } = Astro.props;
+const author = name && portraits[name];
+const image = author && await getImage({ src: author.src, width: 900, format: "webp", quality: 84 });
+const group = cover?.split("-")[0] as keyof typeof gallery;
+const path = `/images/galeria-10/${group}/${cover}`;
+const srcset = image ? image.src : `${path}-480.webp 480w, ${path}-800.webp 800w`;
+const alt = author ? author.alt : `${gallery[group]} — praca gabinetu Bogusława Herda`;
+---
+<picture class={cover ? "reader-cover" : "reader-portrait"} style={author ? `--focus:${author.focus}` : undefined}>
+  <source media="(max-width:640px), (max-width:1024px) and (orientation:portrait)"
+    srcset={srcset} sizes={cover ? "100vw" : undefined} />
+  <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt={alt}
+    width={image ? image.attributes.width : 800} height={image ? image.attributes.height : 800}
+    decoding="async" loading={cover ? "eager" : "lazy"} fetchpriority={cover ? "high" : "auto"} />
+</picture>

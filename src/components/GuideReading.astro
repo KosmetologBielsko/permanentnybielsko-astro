@@ -1,0 +1,46 @@
+---
+import "../styles/guide-reading.css";
+---
+<span class="reader-reading" aria-hidden="true"></span>
+
+<script>
+const readingBar = document.querySelector<HTMLElement>('.reader-reading');
+const guide = document.querySelector<HTMLElement>('.guide-reader');
+if (readingBar && guide) {
+  let frame = 0;
+  const refreshProgress = () => {
+    frame = 0;
+    const rect = guide.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height - window.innerHeight)));
+    readingBar.style.transform = "scaleX(" + progress + ")";
+  };
+  const requestProgress = () => {
+    if (!frame) frame = requestAnimationFrame(refreshProgress);
+  };
+  window.addEventListener('scroll', requestProgress, {passive:true});
+  window.addEventListener('resize', requestProgress);
+  window.addEventListener('pageshow', requestProgress);
+  if ('ResizeObserver' in window) new ResizeObserver(requestProgress).observe(guide);
+  refreshProgress();
+}
+const articleIndex = document.querySelector<HTMLDetailsElement>('.guide-reader .guide-toc');
+if(articleIndex) {
+  const matchMobile = window.matchMedia('(max-width:640px), (max-width:1024px) and (orientation:portrait)');
+  const desktopOpen = articleIndex.open;
+  const syncIndex = () => { articleIndex.open = !matchMobile.matches && desktopOpen; };
+  syncIndex();
+  matchMobile.addEventListener('change', syncIndex);
+  articleIndex.addEventListener('click', event => {
+    if (matchMobile.matches && event.target instanceof Element && event.target.closest('a[href^="#"]')) articleIndex.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (matchMobile.matches && event.key === 'Escape' && articleIndex.open) {
+      articleIndex.open = false;
+      articleIndex.querySelector('summary')?.focus({preventScroll:true});
+    }
+  });
+  document.addEventListener('click', event => {
+    if (matchMobile.matches && articleIndex.open && event.target instanceof Node && !articleIndex.contains(event.target)) articleIndex.open = false;
+  });
+}
+</script>

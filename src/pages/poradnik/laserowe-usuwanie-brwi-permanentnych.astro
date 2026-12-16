@@ -1,4 +1,7 @@
 ---
+import GuideReading from "../../components/GuideReading.astro";
+import GuideLocations from "../../components/GuideLocations.astro";
+import GuidePhoto from "../../components/GuidePhoto.astro";
 import { getImage } from "astro:assets";
 import GuideSeriesByline from "../../components/GuideSeriesByline.astro";
 import { guidePhotoUpdates } from "../../data/guide-photo-updates";
@@ -263,7 +266,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
   <div class="laser-guide-page">
     <Header compact />
 
-    <main data-guide-photos="19" class="pmu-guide-v3 pmu-guide-v4">
+    <main data-guide-photos="19" class="pmu-guide-v3 pmu-guide-v4 guide-reader">
+      <GuideReading />
       <section class="expert-article-hero">
         <div class="expert-article-glow hero-glow-one" aria-hidden="true"></div>
         <div class="expert-article-glow hero-glow-two" aria-hidden="true"></div>
@@ -593,6 +597,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
       </section>
 
       <section class="expert-article-section" id="praktyka">
+        <GuidePhoto portrait="studio" />
         <div class="container author-panel">
           <div>
             <p class="section-kicker">Praktyka gabinetowa</p>
@@ -696,7 +701,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
               <strong>Zobacz →</strong>
             </a>
 
-            <a href="/makijaz-permanentny-brwi/#efekty-brwi">
+            <a href="/galeria/#galeria-silky">
               <span>Po rozjaśnieniu</span>
               <h3>Zobacz nowe brwi permanentne</h3>
               <p>Efekty i metody współczesnej pigmentacji brwi po prawidłowym przygotowaniu skóry.</p>
@@ -737,6 +742,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
             Na tej podstawie można zdecydować, czy potrzebne jest rozjaśnienie i jaki powinien być następny krok.
           </p>
 
+          <GuideLocations />
           <div class="final-actions">
             <a class="final-form" href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">
               Formularz PMU <span aria-hidden="true">→</span>

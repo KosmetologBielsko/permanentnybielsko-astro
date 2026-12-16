@@ -1,0 +1,39 @@
+<aside class="guide-locations" data-guide-locations aria-label="Miejsca przyjęć">
+  <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z" />
+    <circle cx="12" cy="10" r="2.8" />
+  </svg>
+  <span>Przyjmujemy w Radomsku, w Warszawie i w Bielsku-Białej.</span>
+</aside>
+<style>
+  aside.guide-locations[data-guide-locations] {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 100%;
+    margin: 20px 0;
+    padding: 14px 0;
+    background: transparent;
+    border: 0;
+    border-block: 1px solid currentColor;
+    border-block-color: color-mix(in srgb, currentColor 20%, transparent);
+    border-radius: 0;
+    box-shadow: none;
+    color: inherit;
+    text-align: left;
+    line-height: 1.5;
+    grid-column: 1 / -1;
+  }
+  .guide-locations svg { flex: 0 0 21px; margin-top: 1px; }
+  .guide-locations[data-guide-locations] span {
+    display: block;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: inherit;
+    text-wrap: balance;
+    letter-spacing: -.012em;
+    text-transform: none;
+  }
+</style>

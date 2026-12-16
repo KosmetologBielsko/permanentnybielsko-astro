@@ -1,4 +1,7 @@
 ---
+import GuideReading from "../../components/GuideReading.astro";
+import GuideLocations from "../../components/GuideLocations.astro";
+import GuidePhoto from "../../components/GuidePhoto.astro";
 import { getImage } from "astro:assets";
 import GuideSeriesByline from "../../components/GuideSeriesByline.astro";
 import { guidePhotoUpdates } from "../../data/guide-photo-updates";
@@ -161,7 +164,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
   <div class="brow-price-guide">
     <Header compact />
 
-    <main data-guide-photos="19" class="pmu-guide-v3 pmu-guide-v4">
+    <main data-guide-photos="19" class="pmu-guide-v3 pmu-guide-v4 guide-reader">
+      <GuideReading />
       <section class="expert-article-hero">
         <div class="expert-article-glow guide-glow-one" aria-hidden="true"></div>
         <div class="expert-article-glow guide-glow-two" aria-hidden="true"></div>
@@ -530,6 +534,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
       </section>
 
       <section class="expert-article-section" id="praktyka">
+        <GuidePhoto portrait="brows" />
         <div class="container author-note">
           <div>
             <p class="section-kicker">Praktyka gabinetowa</p>
@@ -660,6 +665,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
             Jeśli wiesz, czego potrzebujesz — sprawdź terminy. Jeśli masz stare PMU albo nie wiesz, czy lepszy będzie włos czy cieniowanie, zacznij od kwalifikacji.
           </p>
 
+          <GuideLocations />
           <div class="final-actions">
             <a class="final-form" href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">
               Formularz PMU <span aria-hidden="true">→</span>

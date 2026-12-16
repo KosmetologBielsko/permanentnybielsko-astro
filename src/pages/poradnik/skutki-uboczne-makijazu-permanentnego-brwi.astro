@@ -1,4 +1,7 @@
 ---
+import GuideReading from "../../components/GuideReading.astro";
+import GuideLocations from "../../components/GuideLocations.astro";
+import GuidePhoto from "../../components/GuidePhoto.astro";
 import "../../styles/guide-article.css";
 import { getImage } from "astro:assets";
 import GuideArticleByline from "../../components/GuideArticleByline.astro";
@@ -92,7 +95,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
 <Layout title={`${article.title} | Poradnik PMU Bogusławy Herda`} description={article.description} canonicalPath={article.canonicalPath} structuredData={articleWithImages} ogImage={socialImage.src} ogImageAlt={media.cover.alt} ogType="article" showGuideSocial={false} inlineGuideAssistant>
   <div class="price-guide-page">
     <Header compact />
-    <main class="pmu-guide-v3">
+    <main class="pmu-guide-v3 guide-reader">
+      <GuideReading />
       <section class="price-hero">
         <div class="container price-hero-grid">
           <div class="price-hero-copy">
@@ -170,7 +174,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
       </div></section>
 <GuideArticleMedia photos={media.photos} label={media.label} />
 
-      <section class="price-section" id="praktyka"><div class="container expert-card">
+      <section class="price-section" id="praktyka"><GuidePhoto portrait="studio" />
+        <div class="container expert-card">
         <div><p class="section-kicker">Praktyka gabinetowa</p><h2>W gabinecie oceniam przebieg gojenia, ale nie zastępuję diagnostyki lekarskiej.</h2><p>Mogę powiedzieć, czy wygląd skóry przypomina typowe gojenie po zabiegu i przypomnieć zalecenia. Jeżeli jednak objawy są nasilone, rozchodzą się poza obszar pigmentacji, pojawia się gorączka, ropienie albo silny świąd i wysypka, nie „ratujemy pigmentu” — kieruję klientkę do lekarza.</p></div>
         <aside><span>Bogusława Herda</span><strong>Trenerka Long-Time-Liner®</strong><strong>Autorka Silky Hairstroke Brows</strong><a href="/makijaz-permanentny-bielsko/#boguslawa-herda">Poznaj moje doświadczenie i podejście →</a></aside>
       </div></section>
@@ -221,6 +226,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
           <p class="signature cta-signature">Powrót do natury</p>
           <h2>Masz pytanie o kwalifikację lub prawidłowe gojenie brwi?</h2>
           <p>W przypadku typowych pytań po zabiegu możesz skontaktować się z gabinetem. Przy narastającym bólu, gorączce, ropieniu, rozległej wysypce lub innych objawach alarmowych potrzebna jest konsultacja medyczna.</p>
+          <GuideLocations />
           <div class="final-actions">
             <a class="final-form" href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">Formularz PMU →</a>
             <a class="final-phone" href="tel:+48730900125">Zadzwoń</a>

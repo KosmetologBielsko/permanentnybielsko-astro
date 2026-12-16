@@ -1,4 +1,7 @@
 ---
+import GuideReading from "../../components/GuideReading.astro";
+import GuideLocations from "../../components/GuideLocations.astro";
+import GuidePhoto from "../../components/GuidePhoto.astro";
 import { getImage } from "astro:assets";
 import GuideSeriesByline from "../../components/GuideSeriesByline.astro";
 import GuideArticleMedia from "../../components/GuideArticleMedia.astro";
@@ -98,8 +101,10 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
   inlineGuideAssistant>
   <div class="expert-article-page">
     <Header compact />
-    <main class="pmu-guide-v3 pmu-guide-v4">
+    <main class="pmu-guide-v3 pmu-guide-v4 guide-reader">
+      <GuideReading />
       <section class="expert-article-hero">
+        <GuidePhoto cover="oczy-09" />
         <div class="container expert-article-hero-grid">
           <div class="expert-article-hero-copy">
             <p class="section-kicker">Poradnik PMU</p>
@@ -171,7 +176,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
 <GuideArticleMedia photos={media.photos} label={media.label} />
 
 
-      <section class="expert-article-section" id="praktyka"><div class="container expert-author-note">
+      <section class="expert-article-section" id="praktyka"><GuidePhoto portrait="studio" />
+        <div class="container expert-author-note">
         <div><p class="section-kicker">Praktyka gabinetowa</p><h2>To jedna z tych technik, w których dyskrecja jest zaletą, nie brakiem efektu.</h2><p>Jeżeli klientka mówi, że chce „coś przy oczach, ale żeby nie było widać kreski”, bardzo często właśnie zagęszczenie linii rzęs jest dobrym kierunkiem. Szczególnie lubię tę opcję przy delikatnej oprawie oka i tam, gdzie większy eyeliner mógłby po kilku latach wyglądać zbyt ciężko.</p></div>
         <aside><span>Bogusława Herda</span><strong>Trenerka Long-Time-Liner®</strong><strong>Autorka Silky Hairstroke Brows</strong><a href="/makijaz-permanentny-bielsko/#boguslawa-herda">Poznaj moje doświadczenie i podejście →</a></aside>
       </div></section>
@@ -217,7 +223,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
       <section class="expert-article-section"><div class="container expert-final-card">
         <p class="signature cta-signature">Powrót do natury</p><h2>Potrzebujesz indywidualnej oceny przed PMU?</h2>
         <p>Jeśli wiesz, jaki zabieg chcesz wykonać — sprawdź terminy. Jeśli masz stare PMU, wcześniejsze zabiegi albo wątpliwości, zacznij od formularza kwalifikacji.</p>
-        <div class="expert-final-actions">
+        <GuideLocations />
+          <div class="expert-final-actions">
           <a class="expert-booksy" href={booksyUrl} target="_blank" rel="noopener noreferrer">Booksy <span aria-hidden="true">→</span></a>
           <a class="button-primary" href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">Formularz PMU <span aria-hidden="true">→</span></a>
           <a class="button-secondary" href="/cennik-makijaz-permanentny/">Cennik</a>

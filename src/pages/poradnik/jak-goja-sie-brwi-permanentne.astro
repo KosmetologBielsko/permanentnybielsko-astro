@@ -1,4 +1,7 @@
 ---
+import GuideReading from "../../components/GuideReading.astro";
+import GuideLocations from "../../components/GuideLocations.astro";
+import GuidePhoto from "../../components/GuidePhoto.astro";
 import "../../styles/guide-article.css";
 import { getImage } from "astro:assets";
 import GuideArticleByline from "../../components/GuideArticleByline.astro";
@@ -53,7 +56,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
 <Layout title="Jak goją się brwi permanentne i czego nie robić po zabiegu? | Poradnik PMU Bogusławy Herda" description="Jak goją się brwi permanentne? Etapy gojenia, strupki, łuszczenie, ciemny kolor, brwi po odpadnięciu strupków, pielęgnacja i moment oceny pigmentu." canonicalPath={canonicalPath} structuredData={articleWithImages} ogImage={socialImage.src} ogImageAlt={media.cover.alt} ogType="article" showGuideSocial={false} inlineGuideAssistant>
   <div class="heal-page">
     <Header compact />
-    <main class="pmu-guide-v3">
+    <main class="pmu-guide-v3 guide-reader">
+      <GuideReading />
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy card">
@@ -80,7 +84,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
             {stages.map(s => <article class="timeline-card card"><div class="card-top"><span>{s.no}</span><em>{s.label}</em></div><h3>{s.title}</h3><p>{s.text}</p><a href={s.href}>{s.link}</a></article>)}
           </div>
           <p class="note">To schemat orientacyjny, nie kalendarz dla każdej skóry. Szczegółową oś czasu zostawiamy w osobnym poradniku, żeby nie tworzyć dwóch stron o identycznej treści.</p>
-          <div class="bridge"><a href="/poradnik/brwi-permanentne-dzien-po-dniu/"><span>Szczegółowo</span><strong>Brwi dzień po dniu →</strong></a><a href="/poradnik/czego-nie-wolno-po-makijazu-permanentnym-brwi/"><span>Pielęgnacja</span><strong>Czego nie robić →</strong></a><a href="/makijaz-permanentny-brwi/#efekty-brwi"><span>Efekty</span><strong>Zobacz brwi →</strong></a></div>
+          <div class="bridge"><a href="/poradnik/brwi-permanentne-dzien-po-dniu/"><span>Szczegółowo</span><strong>Brwi dzień po dniu →</strong></a><a href="/poradnik/czego-nie-wolno-po-makijazu-permanentnym-brwi/"><span>Pielęgnacja</span><strong>Czego nie robić →</strong></a><a href="/galeria/#galeria-silky"><span>Efekty</span><strong>Zobacz brwi →</strong></a></div>
         </div>
       </section>
 
@@ -138,6 +142,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
       </section>
 
       <section class="section soft" id="praktyka">
+        <GuidePhoto portrait="studio" />
         <div class="container split card author">
           <div><p class="kicker">Praktyka gabinetowa</p><h2>Najczęstszy problem? Ocenianie brwi w najgorszym możliwym momencie.</h2><p>Najwięcej niepokoju pojawia się zwykle wtedy, gdy brwi już nie wyglądają jak świeżo po zabiegu, ale jeszcze nie są ustabilizowane. Dlatego cały proces omawiam z wyprzedzeniem, a ocenę jakości pigmentacji zostawiamy na moment, kiedy skóra rzeczywiście pozwala ją ocenić.</p></div>
           <aside class="rule"><span>Bogusława Herda</span><strong>8× mistrzyni PMU</strong><strong>Wicemistrzyni świata</strong><strong>Europejski trener Long-Time-Liner®</strong><a href="/makijaz-permanentny-bielsko/#boguslawa-herda">Poznaj doświadczenie →</a></aside>
@@ -155,7 +160,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
       <section class="section soft">
         <div class="container">
           <div class="section-head"><p class="kicker">Powiązane odpowiedzi</p><h2>Przejdź do pytania, które masz teraz.</h2></div>
-          <div class="related-grid"><a class="card" href="/poradnik/brwi-permanentne-dzien-po-dniu/"><span>Oś czasu</span><h3>Brwi dzień po dniu</h3><p>Szczegółowy przebieg zmian.</p><strong>Czytaj →</strong></a><a class="card" href="/poradnik/kiedy-mozna-myc-brwi-po-makijazu-permanentnym/"><span>Higiena</span><h3>Kiedy można myć brwi?</h3><p>Delikatne mycie i osuszanie.</p><strong>Czytaj →</strong></a><a class="card" href="/poradnik/dlaczego-pigment-po-wygojeniu-miejscami-znika/"><span>Kolor</span><h3>Dlaczego pigment „znika”?</h3><p>Jaśniejszy i nierówny etap.</p><strong>Czytaj →</strong></a><a class="card" href="/makijaz-permanentny-brwi/#efekty-brwi"><span>Efekty</span><h3>Zobacz brwi permanentne</h3><p>Galeria zostaje na stronie usługi.</p><strong>Zobacz →</strong></a></div>
+          <div class="related-grid"><a class="card" href="/poradnik/brwi-permanentne-dzien-po-dniu/"><span>Oś czasu</span><h3>Brwi dzień po dniu</h3><p>Szczegółowy przebieg zmian.</p><strong>Czytaj →</strong></a><a class="card" href="/poradnik/kiedy-mozna-myc-brwi-po-makijazu-permanentnym/"><span>Higiena</span><h3>Kiedy można myć brwi?</h3><p>Delikatne mycie i osuszanie.</p><strong>Czytaj →</strong></a><a class="card" href="/poradnik/dlaczego-pigment-po-wygojeniu-miejscami-znika/"><span>Kolor</span><h3>Dlaczego pigment „znika”?</h3><p>Jaśniejszy i nierówny etap.</p><strong>Czytaj →</strong></a><a class="card" href="/makijaz-permanentny-brwi/#metody-brwi"><span>Efekty</span><h3>Zobacz brwi permanentne</h3><p>Galeria zostaje na stronie usługi.</p><strong>Zobacz →</strong></a></div>
         </div>
       </section>
 
@@ -167,7 +172,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
         </div>
       </section>
 
-      <section class="section"><div class="container final card"><p class="signature cta-signature">Powrót do natury</p><h2>Masz świeże brwi i coś Cię niepokoi?</h2><p>Jeśli jesteś naszą klientką — skontaktuj się z gabinetem. Jeśli dopiero rozważasz zabieg, zobacz efekty, metody albo wyślij formularz PMU.</p><div class="final-actions"><a class="green" href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">Formularz PMU →</a><a class="white" href="tel:+48730900125">Zadzwoń</a><a class="green" href={booksyUrl} target="_blank" rel="noopener noreferrer">Booksy →</a></div><div class="final-secondary"><a href="/makijaz-permanentny-brwi/#efekty-brwi">Efekty brwi</a><a href="/makijaz-permanentny-brwi/#metody-brwi">Metody brwi</a><a href="/cennik-makijaz-permanentny/#price-group-1">Cennik brwi</a></div><a class="back" href="/poradnik/">← Wróć do poradnika PMU</a></div></section>
+      <section class="section"><div class="container final card"><p class="signature cta-signature">Powrót do natury</p><h2>Masz świeże brwi i coś Cię niepokoi?</h2><p>Jeśli jesteś naszą klientką — skontaktuj się z gabinetem. Jeśli dopiero rozważasz zabieg, zobacz efekty, metody albo wyślij formularz PMU.</p><GuideLocations />
+          <div class="final-actions"><a class="green" href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">Formularz PMU →</a><a class="white" href="tel:+48730900125">Zadzwoń</a><a class="green" href={booksyUrl} target="_blank" rel="noopener noreferrer">Booksy →</a></div><div class="final-secondary"><a href="/galeria/#galeria-silky">Efekty brwi</a><a href="/makijaz-permanentny-brwi/#metody-brwi">Metody brwi</a><a href="/cennik-makijaz-permanentny/#price-group-1">Cennik brwi</a></div><a class="back" href="/poradnik/">← Wróć do poradnika PMU</a></div></section>
     <div class="container guide-help"><GuideAssistant /></div>
 </main>
     <Footer />

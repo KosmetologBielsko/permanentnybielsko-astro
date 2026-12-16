@@ -1,4 +1,7 @@
 ---
+import GuideReading from "../../components/GuideReading.astro";
+import GuideLocations from "../../components/GuideLocations.astro";
+import GuidePhoto from "../../components/GuidePhoto.astro";
 import { getImage } from "astro:assets";
 import GuideSeriesByline from "../../components/GuideSeriesByline.astro";
 import GuideArticleMedia from "../../components/GuideArticleMedia.astro";
@@ -121,7 +124,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
   inlineGuideAssistant>
   <div class="expert-article-page">
     <Header compact />
-    <main class="pmu-guide-v3 pmu-guide-v4">
+    <main class="pmu-guide-v3 pmu-guide-v4 guide-reader">
+      <GuideReading />
       <section class="expert-article-hero">
         <div class="expert-article-glow expert-article-glow-one" aria-hidden="true"></div>
         <div class="expert-article-glow expert-article-glow-two" aria-hidden="true"></div>
@@ -229,7 +233,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
         </div>
       </div></section>
 
-      <section class="expert-article-section"><div class="container expert-author-note">
+      <section class="expert-article-section"><GuidePhoto portrait="portrait" />
+        <div class="container expert-author-note">
         <div><p class="section-kicker">Praktyka gabinetowa</p><h2>Jak projektuję usta u klientki, która korzysta z wypełniaczy?</h2><p>Nie próbuję wyrównywać pigmentem obrzęku ani chwilowej asymetrii po iniekcji. Projektuję dopiero wtedy, gdy usta mają stabilną objętość i wyraźną granicę czerwieni wargowej. Jeśli klientka planuje kolejne modelowanie ust, wolę wiedzieć o tym przed rysunkiem, bo PMU i filler powinny się uzupełniać, a nie wzajemnie korygować.</p></div>
         <aside><span>Bogusława Herda</span><strong>Trenerka Long-Time-Liner®</strong><strong>Autorka Silky Hairstroke Brows</strong><a href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">Przejdź do kwalifikacji PMU →</a></aside>
       </div></section>
@@ -274,7 +279,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
       <section class="expert-article-section"><div class="container expert-final-card">
         <p class="signature cta-signature">Powrót do natury</p><h2>Potrzebujesz indywidualnej oceny przed PMU?</h2>
         <p>Jeśli wiesz, jaki zabieg chcesz wykonać — sprawdź terminy. Jeśli masz stare PMU, wcześniejsze zabiegi albo wątpliwości, zacznij od formularza kwalifikacji.</p>
-        <div class="expert-final-actions">
+        <GuideLocations />
+          <div class="expert-final-actions">
           <a class="expert-booksy" href={booksyUrl} target="_blank" rel="noopener noreferrer">Booksy <span aria-hidden="true">→</span></a>
           <a class="button-primary" href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">Formularz PMU <span aria-hidden="true">→</span></a>
           <a class="button-secondary" href="/cennik-makijaz-permanentny/">Cennik</a>

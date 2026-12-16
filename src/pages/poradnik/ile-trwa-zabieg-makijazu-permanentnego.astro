@@ -1,4 +1,7 @@
 ---
+import GuideReading from "../../components/GuideReading.astro";
+import GuideLocations from "../../components/GuideLocations.astro";
+import GuidePhoto from "../../components/GuidePhoto.astro";
 import "../../styles/guide-article.css";
 import { getImage } from "astro:assets";
 import GuideArticleByline from "../../components/GuideArticleByline.astro";
@@ -89,7 +92,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
 <Layout title={`${article.title} | Bogusława Herda`} description={article.description} canonicalPath={article.canonicalPath} structuredData={articleWithImages} ogImage={socialImage.src} ogImageAlt={media.cover.alt} ogType="article" showGuideSocial={false} inlineGuideAssistant>
   <div class="expert-article-page">
     <Header compact />
-    <main class="pmu-guide-v3">
+    <main class="pmu-guide-v3 guide-reader">
+      <GuideReading />
       <section class="expert-article-hero">
         <div class="container expert-article-hero-grid">
           <div class="expert-article-hero-copy">
@@ -158,7 +162,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
         </div>
       </div></section>
 
-      <section class="expert-article-section" id="praktyka"><div class="container expert-author-note">
+      <section class="expert-article-section" id="praktyka"><GuidePhoto portrait="seated" />
+        <div class="container expert-author-note">
         <div><p class="section-kicker">Praktyka gabinetowa</p><h2>Najwięcej czasu chcę mieć na decyzję, której nie da się „cofnąć gumką”.</h2><p>Nie skracam rysunku wstępnego tylko po to, żeby szybciej przejść do pigmentacji. Jeżeli potrzebujemy więcej czasu na proporcje, wybór intensywności albo ocenę starego PMU, poświęcamy go przed zabiegiem. Dla mnie sprawna wizyta to taka, w której klientka rozumie plan, a nie taka, która kończy się jak najszybciej.</p></div>
         <aside><span>Bogusława Herda</span><strong>Trenerka Long-Time-Liner®</strong><strong>Autorka Silky Hairstroke Brows</strong><a href="/makijaz-permanentny-bielsko/#boguslawa-herda">Poznaj moje doświadczenie i podejście →</a></aside>
       </div></section>
@@ -201,7 +206,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
       <section class="expert-article-section"><div class="container expert-final-card">
         <p class="signature cta-signature">Powrót do natury</p><h2>Potrzebujesz indywidualnej oceny przed PMU?</h2>
         <p>Jeśli wiesz, jaki zabieg chcesz wykonać — sprawdź terminy. Jeśli masz stare PMU, wcześniejsze zabiegi albo wątpliwości, zacznij od formularza kwalifikacji.</p>
-        <div class="expert-final-actions">
+        <GuideLocations />
+          <div class="expert-final-actions">
           <a class="expert-booksy" href={booksyUrl} target="_blank" rel="noopener noreferrer">Booksy <span aria-hidden="true">→</span></a>
           <a class="button-primary" href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">Formularz PMU <span aria-hidden="true">→</span></a>
           <a class="button-secondary" href="/cennik-makijaz-permanentny/">Cennik</a>

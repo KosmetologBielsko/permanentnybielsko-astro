@@ -7,7 +7,10 @@ export function normalizeGuideText(value: string): string {
 
 function terms(value: string): string[] {
   return normalizeGuideText(value).split(" ").filter(Boolean).map(word => {
-    if (/^(cen[ayie]|cene|cenach|koszt\w*)$/.test(word)) return "cena";
+    if (/^(cen[ayie]|cene|cenach|cennik\w*|koszt\w*)$/.test(word)) return "cena";
+    if (/^odswiez\w*$/.test(word)) return "odswiez";
+    if (/^korekt\w*$/.test(word)) return "korekt";
+    if (/^(szkolen\w*|kurs\w*)$/.test(word)) return "kurs";
     if (/^(gojen\w*|goj[ai]|goic)$/.test(word)) return "goj";
     if (/^(kresk\w*|eyeliner\w*)$/.test(word)) return "kresk";
     if (/^(ust|usta|ustach|ustami|ustom|usty)$/.test(word)) return "usta";

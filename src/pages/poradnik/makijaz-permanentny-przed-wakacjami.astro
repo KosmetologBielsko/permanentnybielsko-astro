@@ -1,4 +1,7 @@
 ---
+import GuideReading from "../../components/GuideReading.astro";
+import GuideLocations from "../../components/GuideLocations.astro";
+import GuidePhoto from "../../components/GuidePhoto.astro";
 import { getImage } from "astro:assets";
 import GuideSeriesByline from "../../components/GuideSeriesByline.astro";
 import GuideArticleMedia from "../../components/GuideArticleMedia.astro";
@@ -240,7 +243,8 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
   <div class="expert-article-page">
     <Header compact />
 
-    <main class="pmu-guide-v3 pmu-guide-v4">
+    <main class="pmu-guide-v3 pmu-guide-v4 guide-reader">
+      <GuideReading />
       <section class="expert-article-hero">
         <div class="container expert-article-hero-grid">
           <div class="expert-article-hero-copy">
@@ -395,6 +399,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
       </section>
 
       <section class="expert-article-section">
+        <GuidePhoto portrait="summer" />
         <div class="container expert-author-note">
           <div>
             <p class="section-kicker">Praktyka gabinetowa</p>
@@ -503,6 +508,7 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
             blisko albo nie wiesz, czy wybrać brwi, usta czy kreski, zacznij od kwalifikacji.
           </p>
 
+          <GuideLocations />
           <div class="expert-final-actions">
             <a class="expert-booksy" href={booksyUrl} target="_blank" rel="noopener noreferrer">Booksy →</a>
             <a class="button-primary" href="/makijaz-permanentny-bielsko/#kwalifikacja-pmu">Formularz PMU →</a>
