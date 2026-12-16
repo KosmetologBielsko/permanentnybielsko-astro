@@ -497,6 +497,25 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
     <div class="container guide-help"><GuideAssistant /></div>
     </main>
     <script>
+const readingBar = document.querySelector<HTMLElement>('.silky-reading');
+const guide = document.querySelector<HTMLElement>('.silky-guide');
+if (readingBar && guide) {
+  let frame = 0;
+  const refreshProgress = () => {
+    frame = 0;
+    const rect = guide.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height - window.innerHeight)));
+    readingBar.style.transform = "scaleX(" + progress + ")";
+  };
+  const requestProgress = () => {
+    if (!frame) frame = requestAnimationFrame(refreshProgress);
+  };
+  window.addEventListener('scroll', requestProgress, {passive:true});
+  window.addEventListener('resize', requestProgress);
+  window.addEventListener('pageshow', requestProgress);
+  if ('ResizeObserver' in window) new ResizeObserver(requestProgress).observe(guide);
+  refreshProgress();
+}
 const articleIndex = document.querySelector('.silky-guide .guide-toc');
 if(articleIndex) {
   const matchMobile = window.matchMedia('(max-width:640px), (max-width:1024px) and (orientation:portrait)');
@@ -573,10 +592,7 @@ if(articleIndex) {
  .silky-guide.pmu-guide-v3 .expert-author-note aside {padding:0;background:none;color:var(--guide-ink);box-shadow:none;border:0;border-radius:0}
  .silky-guide .silky-portrait {display:block;width:100%;margin:0 auto 28px}
  .silky-guide .silky-portrait img {width:100%;height:auto;max-height:65svh;aspect-ratio:5/4;object-fit:cover;object-position:50% 30%;display:block}
- @supports (animation-timeline:scroll()) {
-   .silky-guide .silky-reading {display:block;position:fixed;inset:calc(var(--header-h) - 1px) 0 auto;z-index:16;height:3px;background:var(--guide-teal);transform-origin:left;pointer-events:none;animation:silkyRead auto linear both;animation-timeline:scroll(root)}
-   @keyframes silkyRead {from {transform:scaleX(0)} to {transform:scaleX(1)}}
- }
+ .silky-guide .silky-reading {display:block;position:fixed;inset:var(--header-h) 0 auto;z-index:16;height:2px;background:var(--guide-teal);transform-origin:left;transform:scaleX(0);pointer-events:none}
 }
     </style>
 
