@@ -13,7 +13,7 @@ const searchTopics = [
 const isEvent = article.groups.includes("wydarzenia");
 ---
 <article class="hub-entry" data-hub-entry={article.slug}
-  data-title={article.title} data-groups={article.groups.join(" ")}
+  data-title={`${article.title} ${searchTopics}`} data-groups={article.groups.join(" ")}
   data-search={`${article.cardTitle} ${article.title} ${article.description} ${article.category} ${searchTopics}`}>
   <a class="hub-entry-link" href={article.href} aria-label={article.title}>
     <div class:list={["hub-entry-photo", { "hub-event-poster": isEvent }]}>

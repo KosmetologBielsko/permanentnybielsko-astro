@@ -59,12 +59,24 @@
  main.guide-reader.pmu-guide {padding-top:calc(var(--header-h) + 24px)}
  main.guide-reader .guide-shell {overflow:visible;width:calc(100% - var(--edge) * 2)}
  main.guide-reader .guide-shell>.guide-toc {margin-block:0 24px}
+ main.guide-reader.pmu-guide .guide-shell .guide-toc > summary {padding:10px 12px 10px 0;gap:8px}
+ main.guide-reader.pmu-guide .guide-booking a.guide-button {padding-inline:10px}
+ main.guide-reader.pmu-guide .guide-toc summary > span {line-height:1}
  main.guide-reader.pmu-guide-v3 .hero-copy.card {background:none;border:0;padding:0;box-shadow:none}
  main.guide-reader .guide-toc :is(a,summary):focus-visible {outline:2px solid var(--guide-teal);outline-offset:-2px}
  main.guide-reader .guide-toc a {overflow-wrap:anywhere;line-height:1.35}
  main.guide-reader .reader-portrait {max-width:760px}
  main.guide-reader .reader-portrait img {border-radius:0}
  main.guide-reader .guide-locations {margin-block:18px}
+ main.guide-reader.pmu-guide-v3 .final-card .final-actions :is(.final-booksy,.final-form) {
+   color:#fff!important;background:var(--guide-teal)!important;border-color:var(--guide-teal)!important;box-shadow:none!important
+ }
+ main.guide-reader.pmu-guide-v3 .final-card .final-actions .final-phone {
+   color:var(--guide-teal);background:#fff;box-shadow:none
+ }
+ main.guide-reader.pmu-guide-v3 .price-section > .expert-card {
+   padding:0;background:transparent;border:0;border-radius:0;box-shadow:none
+ }
  main.guide-reader .guide-locations span {overflow-wrap:anywhere}
  main.guide-reader :is(.price-section,.eye-guide-section,.guide-section,.event-reading,.section) p:not([class]) {
    font-size:1.02rem;line-height:1.64;text-wrap:pretty
@@ -73,6 +85,6 @@
    font-size:clamp(1.48rem,6.75vw,2.3rem);line-height:1.17;letter-spacing:-.038em;text-wrap:pretty
  }
  @media (max-width:420px) {
-   main.guide-reader .guide-toc nav {grid-template-columns:1fr}
+   main.guide-reader:is(.pmu-guide-v3,.pmu-guide) .guide-toc nav {grid-template-columns:1fr;gap:0}
  }
 }
