@@ -4,11 +4,12 @@ import photo from '../assets/voucher-swieta-2026.webp';
 import { socialLinks } from '../data/site-navigation';
 ---
 
-<div class="gift-campaign" data-voucher-until="2026-12-27T00:00:00+01:00" data-pagefind-ignore hidden>
+<div class="gift-campaign" data-voucher-home={Astro.url.pathname === "/" ? "yes" : "no"} data-voucher-until="2026-12-24T00:00:00+01:00" data-pagefind-ignore hidden>
   <div class="gift-notice">
     <button class="gift-show" type="button" aria-controls="voucher" aria-haspopup="dialog">
       <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7.9" width="20" height="4.6" rx="1.2"/><path d="M4 12.5v7.4c0 .9.4 1.6 1.5 1.6h13c1.1 0 1.5-.7 1.5-1.6v-7.4M12 8v13.5M12 7.9C11 4.4 9.5 2.5 7.6 2.5a2.7 2.7 0 0 0 0 5.4M12 7.9c1-3.5 2.5-5.4 4.4-5.4a2.7 2.7 0 0 1 0 5.4"/></svg>
       <span>Vouchery świąteczne <span class="gift-ready">od&nbsp;ręki</span></span>
+      <span class="gift-action">Kliknij</span>
       <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
     </button>
   </div>
@@ -69,11 +70,13 @@ import { socialLinks } from '../data/site-navigation';
     let ready = document.readyState === 'complete';
     let timer = 0;
     let endTimer = 0;
-    let pending = true;
+    // Only the homepage opens the dialog on arrival. The strip and #voucher work everywhere.
+    const homepage = root.dataset.voucherHome === 'yes';
+    let pending = homepage;
     let direct = explicit();
     let pointerOutside = false;
     let restoreFocus: HTMLElement | null = null;
-    try { pending = sessionStorage.getItem(key) !== '1'; } catch { /* Storage is optional. */ }
+    try { pending = homepage && sessionStorage.getItem(key) !== '1'; } catch { /* Storage is optional. */ }
 
     function cancelAuto() {
       window.clearTimeout(timer);
@@ -105,6 +108,14 @@ import { socialLinks } from '../data/site-navigation';
       }, direct ? 100 : 1700);
     }
     const observer = new MutationObserver(schedule);
+    const header = document.querySelector<HTMLElement>('[data-site-header]');
+    const measureHeader = () => {
+      if (!header) return;
+      const style = getComputedStyle(header);
+      const offset = parseFloat(style.top) || 0;
+      root.style.setProperty('--voucher-top', Math.round(offset + header.getBoundingClientRect().height) + 'px');
+    };
+    const headerSize = window.ResizeObserver ? new ResizeObserver(measureHeader) : null;
     function watchExpiry() {
       window.clearTimeout(endTimer);
       if (!expired()) {
@@ -113,11 +124,15 @@ import { socialLinks } from '../data/site-navigation';
       }
       cancelAuto();
       observer.disconnect();
+      headerSize?.disconnect();
       signalController.abort();
       if (dialog!.open) dialog!.close();
       root!.hidden = true;
     }
 
+    measureHeader();
+    if (header) headerSize?.observe(header);
+    window.addEventListener('resize', measureHeader, { passive: true, signal });
     root.hidden = false;
     trigger.addEventListener('click', () => openOffer(false));
     close.addEventListener('click', () => dialog.close());
@@ -179,7 +194,7 @@ import { socialLinks } from '../data/site-navigation';
 }
 .gift-dialog *,.gift-notice *{box-sizing:border-box}
 .gift-notice{
-  position:absolute;inset:86px 0 auto;z-index:5;height:44px;
+  position:fixed;inset:var(--voucher-top,65px) 0 auto;z-index:85;height:44px;
   background:#fbf2ee;box-shadow:0 1px 0 #6535280d
 }
 .gift-show{
@@ -187,14 +202,33 @@ import { socialLinks } from '../data/site-navigation';
   font:inherit;font-weight:650;font-size:.885rem;line-height:1.24;letter-spacing:-.015em;cursor:pointer;
   padding:0 7px;color:var(--gift-red);background:transparent;border:0;border-radius:0
 }
-.gift-show svg:last-child{transition:transform .18s ease}
+.gift-show svg{flex:none}
+.gift-show .gift-action{display:inline-flex;align-items:center;gap:12px;font-weight:730}
+.gift-show .gift-action::before{content:"";height:15px;width:1px;background:currentColor;opacity:.32}
+.gift-show svg:last-child{margin-left:-7px;transition:transform .18s ease}
+@media (max-width:380px) {
+  .gift-notice .gift-show{gap:7px;font-size:clamp(.765rem,3.54vw,.84rem)}
+  .gift-show .gift-action{gap:7px}
+  .gift-show svg:last-child{margin-left:-4px;width:16px}
+}
+@media (max-width:335px){.gift-show .gift-ready{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  .gift-show svg:first-child{transform-origin:50% 70%;animation:gift-pulse 3.5s ease-in-out infinite}
+  @keyframes gift-pulse{
+    0%,32%,100%{transform:scale(1)}
+    10%{transform:scale(1.16)}
+    19%{transform:scale(1.02)}
+    25%{transform:scale(1.1)}
+  }
+}
+html:has(.gift-campaign:not([hidden])) {scroll-padding-top:44px}
+.gift-dialog[open] .gift-visual img {max-height:100%}
 .gift-show:hover svg:last-child{transform:translateX(3px)}
 .gift-show .gift-ready{font-weight:500}
 @media(min-width:641px) and (orientation:landscape),(min-width:1025px){
   .gift-campaign:not([hidden]) ~ main.pmu-home{padding-top:160px}
 }
 @media(max-width:640px),(max-width:1024px) and (orientation:portrait){
-  .gift-notice{top:65px}
   .gift-campaign:not([hidden]) ~ .pmu-home .pmu-home-hero{padding-top:max(120px,env(safe-area-inset-top))}
   .gift-campaign:not([hidden]) ~ main.pmu-home{padding-top:0}
 }
@@ -307,5 +341,15 @@ dialog.gift-dialog{
   @keyframes gift-dim{from{opacity:0}to{opacity:1}}
 }
 @media (prefers-reduced-motion:reduce){.gift-show:hover svg:last-child{transform:none}}
+/* This space belongs to the fixed bar. The home hero has its own full-height treatment. */
+.gift-campaign[data-voucher-home="no"]:not([hidden]){height:44px}
+@media (max-width:640px), (max-width:1024px) and (orientation:portrait){
+  body:has(.gift-campaign:not([hidden])) main.guide-reader .reader-reading{top:109px}
+  body:has(.gift-campaign:not([hidden])) main.guide-reader:is(.pmu-guide-v3,.pmu-guide) :is(.expert-article-nav-section,.price-nav-section,.guide-navigation,.guide-shell>.guide-toc){top:111px}
+  body:has(.gift-campaign:not([hidden])) main.guide-reader:is(.pmu-guide-v3,.pmu-guide) .guide-toc{max-height:calc(100svh - 121px)}
+}
+@media(min-width:1025px){
+  body:has(.gift-campaign:not([hidden])) .bphm-career-intro{top:160px}
+}
 .gift-dialog[data-initial] .gift-x:focus-visible {outline:0}
 </style>

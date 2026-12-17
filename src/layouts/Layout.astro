@@ -1,4 +1,5 @@
 ---
+import ChristmasVoucher from "../components/ChristmasVoucher.astro";
 import "../styles/global.css";
 import { siteConfig, getCanonicalUrl, getOgImageUrl } from "../config/site";
 import AssistantWidget from "../components/AssistantWidget.astro";
@@ -155,6 +156,7 @@ const structuredDataJson = JSON.stringify(allStructuredData).replace(/</g, "\\u0
   </head>
 
   <body>
+    <ChristmasVoucher />
     <slot />
 
     {isPoradnikArticle && showGuideSocial && <PoradnikSocialBridge />}
