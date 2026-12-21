@@ -27,6 +27,8 @@
   const button = document.querySelector<HTMLButtonElement>('.pmu-search-open');
   const dialog = document.querySelector<HTMLDialogElement>('#pmu-search');
   if (button && dialog?.showModal) {
+    const lang = document.documentElement.lang.split('-')[0];
+    const label = (pl:string,en:string,cs:string)=>lang==='en'?en:lang==='cs'?cs:pl;
     const field = dialog.querySelector('input')!;
     const status = dialog.querySelector<HTMLElement>('[role=status]')!;
     const results = dialog.querySelector<HTMLElement>('#pmu-search-list')!;
@@ -38,24 +40,24 @@
       results.replaceChildren();
       results.scrollTop = 0;
       if (phrase.length < 2) {
-        status.textContent = 'Wpisz co najmniej 2 znaki lub wybierz temat.';
+        status.textContent = label('Wpisz co najmniej 2 znaki lub wybierz temat.','Enter at least 2 characters or choose a topic.','Napište alespoň 2 znaky nebo vyberte téma.');
         return;
       }
       if (!entries.length) {
-        status.textContent = loading ? 'Szukam…' : 'Nie udało się wczytać listy stron. Spróbuj ponownie.';
+        status.textContent = loading ? label('Szukam…','Searching…','Hledám…') : label('Nie udało się wczytać listy stron. Spróbuj ponownie.','Could not load pages. Please try again.','Stránky se nepodařilo načíst. Zkuste to znovu.');
         return;
       }
       const matches = entries.map(item => {
         const {title, keywords, kind} = item;
         let score = guideMatchScore(title + ' ' + keywords, title, query);
         if (score >= 0) {
-          if (kind === 'Strona') score += 1;
+          if (kind === label('Strona','Page','Stránka')) score += 1;
           if (normalizeGuideText(title) === phrase) score += 8;
           if (normalizeGuideText(title).startsWith(phrase)) score += 1;
         }
         return { item, score };
       }).filter(hit => hit.score >= 0).sort((a,b) => b.score - a.score);
-      status.textContent = matches.length ? 'Liczba wyników: ' + matches.length : 'Brak wyników. Spróbuj innego hasła.';
+      status.textContent = matches.length ? label('Liczba wyników: ','Results: ','Počet výsledků: ') + matches.length : label('Brak wyników. Spróbuj innego hasła.','No results. Try a different term.','Žádné výsledky. Zkuste jiný výraz.');
       for (const { item } of matches) {
         const link = document.createElement('a');
         const kind = document.createElement('span');
@@ -68,7 +70,7 @@
     }
     function load() {
       if (entries.length || loading) return loading;
-      loading = fetch('/szukaj.json')
+      loading = fetch(label('/szukaj.json','/en/szukaj.json','/cs/szukaj.json'))
         .then(async response => {
           if (response.ok) entries = await response.json();
         })

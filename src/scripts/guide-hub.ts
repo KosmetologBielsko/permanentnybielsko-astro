@@ -1,3 +1,5 @@
+const lang = document.documentElement.lang.split('-')[0];
+const txt=(pl:string,en:string,cs:string)=>lang==='en'?en:lang==='cs'?cs:pl;
 import { guideMatchScore } from "../utils/guide-search";
 
 function initGuideHub() {
@@ -59,16 +61,16 @@ function initGuideHub() {
     }
     const filtering = active !== "all" || Boolean(query);
     const label = filterNames.get(active) || "Wszystkie";
-    heading!.textContent = query ? "Wyniki wyszukiwania" : active === "all" ? "Wszystkie poradniki" : label;
-    status!.textContent = `Poradniki: ${shown.length} z ${current.length}${active !== "all" ? ` · ${label}` : ""}${query ? ` · „${query}”` : ""}`;
-    submit!.textContent = query ? `Zobacz wyniki (${current.length}) ↓` : "Znajdź poradnik ↓";
+    heading!.textContent = query ? txt('Wyniki wyszukiwania','Search results','Výsledky hledání') : active === "all" ? txt('Wszystkie poradniki','All guides','Všechny články') : label;
+    status!.textContent = `${txt('Poradniki','Guides','Články')}: ${shown.length} ${txt('z','of','z')} ${current.length}${active !== "all" ? ` · ${label}` : ""}${query ? ` · „${query}”` : ""}`;
+    submit!.textContent = query ? `${txt('Zobacz wyniki','View results','Výsledky')} (${current.length}) ↓` : txt('Znajdź poradnik ↓','Find a guide ↓','Najít článek ↓');
     clear!.hidden = !query;
     reset!.hidden = !filtering;
     empty!.hidden = current.length !== 0;
     allTopics!.hidden = active === "all" || !query;
     pagination!.hidden = current.length <= limit;
     const nextCount = Math.min(batch,Math.max(0,current.length-limit));
-    more!.textContent = nextCount === 1 ? "Pokaż ostatni poradnik ↓" : `Pokaż kolejne (${nextCount}) ↓`;
+    more!.textContent = nextCount === 1 ? txt('Pokaż ostatni poradnik ↓','Show last guide ↓','Zobrazit poslední článek ↓') : `${txt('Pokaż kolejne','Show more','Zobrazit další')} (${nextCount}) ↓`;
     filters.forEach(button => button.setAttribute("aria-pressed",String(button.dataset.hubFilter === active)));
     discoveries.forEach(section => { section.hidden = filtering; });
     const extra = root!.querySelector<HTMLDetailsElement>(".hub-more-topics");
