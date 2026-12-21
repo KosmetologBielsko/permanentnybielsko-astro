@@ -4,7 +4,8 @@ import {parse,parseFragment,serialize} from 'parse5';
 import fs from 'node:fs';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {booksy,locales,wording,booking,regional} from './travel.mjs';
+import {makeViews} from './views/views.mjs';
+import {booksy,locales,wording,booking,regional,routes} from './travel.mjs';
 import {guides} from './region.mjs';
 import {esc,title,hubCard,story} from './article.mjs';
 import {edits} from './corrections.mjs';
@@ -202,6 +203,7 @@ function illustrate(main,path,lang){
   after(anchor,`<div class="bh-photos">${title}<div class="bh-pair">${group.photos.map(figure).join('')}</div></div>`);
  }
 }
+const views=await makeViews(save);
 function render(path,lang,a){
  const {t,panel,beauty,hub}=wording(lang);
  const doc=parse(pages.get(a?'/poradnik/metoda-piorkowa-brwi/':path));
@@ -303,6 +305,8 @@ function render(path,lang,a){
  let marker=resource('switch.html').replaceAll('{{LANG}}',lang);
  for(const l of locales)marker=marker.replaceAll('{{'+l.toUpperCase()+'}}',addr(path,l));
  before(byClass(body,'pmu-search-open'),marker);
+ views[path]?.({doc,main,path,lang,t,booksy,url:p=>addr(p,lang),routes,esc,
+   get,set,has,cls,children,tree,first,tag,byClass,flat,inner,append,before,after,replace});
  save(addr(path,lang)+'index.html',serialize(doc));
 }
 for(const [i,lang] of locales.entries()){
