@@ -6,7 +6,7 @@ const services = header?.querySelector<HTMLDetailsElement>('[data-services-menu]
 
 if (header && button && dialog && closeButton && !header.dataset.ready) {
   header.dataset.ready = 'true';
-  const desktop = window.matchMedia('(min-width: 1180px)');
+  const desktop = window.matchMedia('(min-width:900px) and (orientation:landscape), (min-width:1025px)');
   const mobile = window.matchMedia('(max-width:640px), (max-width:1024px) and (orientation:portrait)');
   let htmlOverflow = '';
   let bodyOverflow = '';

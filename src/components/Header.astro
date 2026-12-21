@@ -110,7 +110,20 @@ const isActive = (href: string) => (href.replace(/\/+$/, '') || '/') === current
   .bph-fallback{display:flex;flex-wrap:wrap;gap:6px 16px;max-height:180px;overflow:auto;background:#fff;pointer-events:auto;padding:12px}.bph-fallback a{min-height:44px;display:flex;align-items:center}
   .bph-header-mobile,.bph-menu-social-icon{display:none}
   .bph-phone-content,.bph-phone-actions{display:none}
-  @media(max-width:1179px){.bph-header-shell{grid-template-columns:minmax(0,1fr) auto auto;gap:12px}.bph-desktop{display:none}.bph-menu-toggle{display:inline-flex}}
+  /* Keep the horizontal site navigation on compact laptops. */
+  @media (min-width:900px) and (max-width:1179px) and (orientation:landscape),
+         (min-width:1025px) and (max-width:1179px) {
+    .bph-header-shell {
+      grid-template-columns:minmax(0,17vw) minmax(0,1fr) auto;
+      gap:1.2vw; padding-inline:1.4vw;
+    }
+    .bph-desktop { gap:0; }
+    .bph-desktop>a,.bph-services summary {
+      font-size:clamp(.78rem,1.22vw,.85rem); padding-inline:clamp(6px,.83vw,10px);
+    }
+    .bph-header .bph-booksy { padding-inline:12px; }
+  }
+  @media(max-width:899.98px),(max-width:1024px) and (orientation:portrait){.bph-header-shell{grid-template-columns:minmax(0,1fr) auto auto;gap:12px}.bph-desktop{display:none}.bph-menu-toggle{display:inline-flex}}
   @media (max-width:640px), (max-width:1024px) and (orientation:portrait){
     .bph-header{top:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.015em}
     .bph-header .bph-header-mobile{display:block}

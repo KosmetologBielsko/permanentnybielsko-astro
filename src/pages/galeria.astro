@@ -10,6 +10,7 @@ import { booksyUrl, pageTitle, pageDescription, sections, galleryAreas, videoGal
 import thumbnails from "../data/pmu-gallery-thumbnails.json";
 import "../styles/pmu-gallery.css";
 import "../styles/pmu-gallery-mobile.css";
+import "../styles/pmu-about-wide.css";
 const desktopPreviewCount = 6;
 const heroPhoto = thumbnails["/images/galeria-10/silky/silky-12.webp"];
 const mobileCategories: Record<string, { title: string; text: string; price?: string; cover?: string }> = {
@@ -32,7 +33,7 @@ const photoSizes = (large: boolean) => `(max-width: 640px) ${large ? "calc(100vw
       <section class="pmu-gallery-intro" aria-labelledby="galeria-tytul">
         <picture class="gallery-mobile gallery-hero-photo">
           <source media="(max-width:640px), (max-width:1024px) and (orientation:portrait)" srcset={heroPhoto.srcset} sizes="100vw" />
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" width={heroPhoto.width} height={heroPhoto.height} alt="Brwi Silky — detal w kontekście twarzy" loading="eager" fetchpriority="high" decoding="async" />
+          <img src="/images/galeria-10/silky/silky-12.webp" width={heroPhoto.width} height={heroPhoto.height} alt="Brwi Silky — detal w kontekście twarzy" loading="eager" fetchpriority="high" decoding="async" />
         </picture>
         <div class="pmu-gallery-intro-copy">
           <p class="pmu-gallery-kicker">Galeria PMU · Bielsko-Biała</p>

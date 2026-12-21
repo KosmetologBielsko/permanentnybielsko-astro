@@ -3,7 +3,7 @@
 .pmu-home h1 > .pmu-hero-desktop-title { color:var(--home-ink); }
 .pmu-home .pmu-hero-desktop-title > span { color:var(--home-teal); }
 
-@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
+@media all {
   main.pmu-home { --home-gutter:24px; padding-top:0; background:#fff; }
   .pmu-home .pmu-home-shell { width:calc(100% - 2 * var(--home-gutter)); }
   .pmu-home .pmu-mobile-only { display:block; }

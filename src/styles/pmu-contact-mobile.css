@@ -1,7 +1,5 @@
-/* Contact essentials and photographic hero for phones only. */
-main.pmu-contact .contact-mobile { display:none; }
-
-@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
+/* Shared photographic layout. Wide-screen adjustments are loaded separately. */
+@media all {
   main.pmu-contact { --contact-gutter:24px; padding:0 0 36px; background:#fff; }
   main.pmu-contact .pmu-contact-shell { display:flex; flex-direction:column; width:100%; }
   main.pmu-contact .contact-mobile { display:block; }

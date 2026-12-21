@@ -2,7 +2,7 @@
 .pmu-hub[data-guide-hub] .hub-mobile { display:none; }
 main.pmu-hub[data-guide-hub] h1 > .hub-desktop > .bph-title-accent { color:#126b65; }
 
-@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
+@media all {
   main.pmu-hub[data-guide-hub] {
     --hub-gutter:24px; --hub-line:#dce2db; --hub-rose:#f7f6f2;
     padding:0 0 36px; background:#fff; font-size:16px; line-height:1.55; letter-spacing:-.015em;

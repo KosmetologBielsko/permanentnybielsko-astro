@@ -9,7 +9,7 @@ const photos = [
   { image:media.oczy[3], label:'Kreski permanentne', detail:'Podkreślenie spojrzenia', href:'/galeria/#galeria-kreski' },
 ];
 ---
-<div class="pmu-mobile-only pmu-mobile-discover">
+<div class="pmu-mobile-only pmu-mobile-discover" id="efekty">
   <section class="pmu-mobile-guide" aria-labelledby="home-mobile-guide-title">
     <p class="pmu-home-kicker">Poradnik PMU</p>
     <h2 id="home-mobile-guide-title">Dobre pytania.<br />Konkretne odpowiedzi.</h2>
@@ -30,8 +30,8 @@ const photos = [
     <div class="pmu-mobile-gallery-footer"><a class="pmu-mobile-text-action" href="/galeria/">Cała galeria <span aria-hidden="true">→</span></a><div class="pmu-gallery-controls" hidden data-home-gallery-controls><button type="button" data-gallery-prev aria-label="Poprzednie zdjęcie">←</button><span data-gallery-position aria-live="polite">1 / 4</span><button type="button" data-gallery-next aria-label="Następne zdjęcie">→</button></div></div>
   </section>
 
-  <section class="pmu-mobile-mission" aria-labelledby="home-mobile-mission-title">
-    <Image src={missionPortrait} alt="Bogusława Herda z wyróżnieniem Ambasador Serca w projekcie SercemMalowane" width={900} widths={[360,540,900]} sizes="(max-width:1024px) 100vw, 1px" format="webp" quality={85} loading="lazy" decoding="async" />
+  <section class="pmu-mobile-mission" id="sercem-malowane" aria-labelledby="home-mobile-mission-title">
+    <Image src={missionPortrait} alt="Bogusława Herda z wyróżnieniem Ambasador Serca w projekcie SercemMalowane" width={900} widths={[360,540,900]} sizes="(max-width:1024px) 100vw, 50vw" format="webp" quality={85} loading="lazy" decoding="async" />
     <div class="pmu-mobile-mission-copy"><p class="pmu-home-kicker">#SercemMalowane · Ambasador Serca</p><h2 id="home-mobile-mission-title">Czasem chodzi<br />o coś więcej<br />niż makijaż.</h2><p>Utrata brwi, zmiany po leczeniu czy rozszczep wargi mogą wpływać na to, jak czujemy się ze swoją twarzą. W projekcie #SercemMalowane łączę doświadczenie z historią drugiej osoby.</p><a class="pmu-home-primary pmu-editorial-action" href="/sercemmalowane/">Poznaj Sercem Malowane <span aria-hidden="true">→</span></a></div>
   </section>
 </div>
@@ -49,13 +49,12 @@ const photos = [
       return [...new Set(slides.map(slide => Math.min(max, slide.offsetLeft - slides[0].offsetLeft)))];
     };
     const current = (points: number[]) => points.reduce((best, left, i) => Math.abs(left - track.scrollLeft) < Math.abs(points[best] - track.scrollLeft) ? i : best, 0);
-    const update = () => { const points = stops(); const i = current(points); prev.disabled = i === 0; next.disabled = i === points.length - 1; position.textContent = `${next.disabled ? slides.length : i + 1} / ${slides.length}`; };
+    const update = () => { const points = stops(); controls.hidden = points.length < 2; const i = current(points); prev.disabled = i === 0; next.disabled = i === points.length - 1; position.textContent = `${next.disabled ? slides.length : i + 1} / ${slides.length}`; };
     const move = (delta: number) => {
       const points = stops();
       const i = Math.max(0, Math.min(points.length - 1, current(points) + delta));
       track.scrollTo({ left: points[i], behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
-    controls.hidden = false;
     prev.addEventListener('click', () => move(-1)); next.addEventListener('click', () => move(1));
     track.addEventListener('scroll', update, { passive:true });
     new ResizeObserver(update).observe(track);

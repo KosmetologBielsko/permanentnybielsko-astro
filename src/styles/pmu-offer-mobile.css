@@ -2,7 +2,7 @@
 main.pmu-landing.pmu-offer-editorial .pmu-offer-mobile { display: none !important; }
 main.pmu-landing.pmu-offer-editorial h1 > .pmu-offer-original-title { color: inherit; }
 main.pmu-landing.pmu-offer-editorial .pmu-offer-original-title > span { color: var(--landing-teal); }
-@media (max-width: 640px), (max-width: 1024px) and (orientation: portrait) {
+@media all {
   main.pmu-landing.pmu-offer-editorial { --offer-gutter: 24px; padding: 0 0 40px; background: #fff; }
   main.pmu-landing.pmu-offer-editorial .pmu-landing-shell { width: 100%; }
   main.pmu-landing.pmu-offer-editorial .pmu-offer-mobile { display: block !important; }

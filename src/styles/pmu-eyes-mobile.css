@@ -2,7 +2,7 @@
    against shared landing styles extracted later in the production build. */
 main.pmu-landing.pmu-eyes .eyes-mobile { display:none; }
 main.pmu-landing.pmu-eyes h1 > .eyes-desktop { color:inherit; }
-@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
+@media all {
  main.pmu-landing.pmu-eyes { --eye-space:24px; padding:0; background:white; }
  main.pmu-landing.pmu-eyes .pmu-landing-shell { width:100%; }
  main.pmu-landing.pmu-eyes .eyes-mobile { display:block; }
@@ -88,7 +88,7 @@ main.pmu-landing.pmu-eyes h1 > .eyes-desktop { color:inherit; }
 }
 
 
-@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
+@media all {
  main.pmu-landing.pmu-eyes #cena-kresek { display:none; }
  main.pmu-landing.pmu-eyes .eyes-options { padding:0 var(--eye-space) 20px; }
  main.pmu-landing.pmu-eyes .eyes-option { padding:26px 0; border-bottom:1px solid #e4e9e6; }

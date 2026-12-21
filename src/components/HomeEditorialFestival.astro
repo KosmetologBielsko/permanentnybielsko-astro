@@ -50,7 +50,5 @@ const poster = '/images/pmu-indonesia-2026/boguslawa-herda-prezentacja-jury.jpg'
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) close();
     });
     video.addEventListener('error', () => { status.hidden = false; });
-    const mobile = window.matchMedia('(max-width: 640px), (max-width: 1024px) and (orientation: portrait)');
-    mobile.addEventListener('change', () => { if (!mobile.matches && dialog.open) close(); });
   }
 </script>

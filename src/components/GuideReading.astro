@@ -1,5 +1,6 @@
 ---
 import "../styles/guide-reading.css";
+import "../styles/pmu-guides-wide.css";
 ---
 <span class="reader-reading" aria-hidden="true"></span>
 
@@ -25,22 +26,18 @@ if (readingBar && guide) {
 }
 const articleIndex = document.querySelector<HTMLDetailsElement>('.guide-reader .guide-toc');
 if(articleIndex) {
-  const matchMobile = window.matchMedia('(max-width:640px), (max-width:1024px) and (orientation:portrait)');
-  const desktopOpen = articleIndex.open;
-  const syncIndex = () => { articleIndex.open = !matchMobile.matches && desktopOpen; };
-  syncIndex();
-  matchMobile.addEventListener('change', syncIndex);
+  articleIndex.open = false;
   articleIndex.addEventListener('click', event => {
-    if (matchMobile.matches && event.target instanceof Element && event.target.closest('a[href^="#"]')) articleIndex.open = false;
+    if (event.target instanceof Element && event.target.closest('a[href^="#"]')) articleIndex.open = false;
   });
   document.addEventListener('keydown', event => {
-    if (matchMobile.matches && event.key === 'Escape' && articleIndex.open) {
+    if (event.key === 'Escape' && articleIndex.open) {
       articleIndex.open = false;
       articleIndex.querySelector('summary')?.focus({preventScroll:true});
     }
   });
   document.addEventListener('click', event => {
-    if (matchMobile.matches && articleIndex.open && event.target instanceof Node && !articleIndex.contains(event.target)) articleIndex.open = false;
+    if (articleIndex.open && event.target instanceof Node && !articleIndex.contains(event.target)) articleIndex.open = false;
   });
 }
 </script>

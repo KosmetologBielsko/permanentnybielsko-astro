@@ -11,6 +11,7 @@ import { siteConfig } from "../config/site";
 import { googleMapsUrl, googleDirectionsUrl } from "../config/maps";
 import "../styles/pmu-contact.css";
 import "../styles/pmu-contact-mobile.css";
+import "../styles/pmu-price-wide.css";
 const { booksyUrl, phone, email, address } = siteConfig;
 const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
 const emailHref = `mailto:${email}`;
@@ -18,7 +19,7 @@ const formUrl = "/makijaz-permanentny-bielsko/#kwalifikacja-pmu";
 const pageUrl = "https://www.permanentnybielsko.com/kontakt/";
 const pageTitle = "Kontakt | Bogusława Herda Makijaż Permanentny Bielsko-Biała";
 const pageDescription = "Kontakt do gabinetu Bogusława Herda w Bielsku-Białej: tel. 730 900 125, Booksy, formularz PMU, e-mail i dojazd na ul. Barlickiego 5/23.";
-const heroImages = await Promise.all([480, 800].map(width => getImage({ src: contactPortrait, width, format: "webp", quality: 85 })));
+const heroImages = await Promise.all([480, 800, 1122].map(width => getImage({ src: contactPortrait, width, format: "webp", quality: 85 })));
 const transparentPixel = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
 const days: Record<string, string> = { Monday: "Poniedziałek", Tuesday: "Wtorek", Wednesday: "Środa", Thursday: "Czwartek", Friday: "Piątek", Saturday: "Sobota", Sunday: "Niedziela" };
 const hours = siteConfig.openingHoursSpecification.map(item => ({
@@ -114,7 +115,7 @@ const structuredData = [
       <section class="pmu-contact-intro" id="kontakt-rezerwacja" tabindex="-1" aria-labelledby="kontakt-tytul">
         <div class="pmu-contact-copy">
           <picture class="contact-mobile contact-hero-photo">
-            <source media="(max-width:640px), (max-width:1024px) and (orientation:portrait)" srcset={heroImages.map((image, index) => `${image.src} ${[480, 800][index]}w`).join(", ")} sizes="100vw" />
+            <source srcset={heroImages.map((image, index) => `${image.src} ${[480, 800, 1122][index]}w`).join(", ")} sizes="(max-width:640px) 100vw, (max-width:1024px) and (orientation:portrait) 100vw, 62vw" />
             <img src={transparentPixel} alt="Bogusława Herda przy stoliku — zapraszam do rozmowy o makijażu permanentnym" width={contactPortrait.width} height={contactPortrait.height} fetchpriority="high" decoding="async" />
           </picture>
           <p class="pmu-contact-kicker">Kontakt · Bielsko-Biała</p>

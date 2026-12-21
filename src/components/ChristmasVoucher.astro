@@ -225,10 +225,7 @@ html:has(.gift-campaign:not([hidden])) {scroll-padding-top:44px}
 .gift-dialog[open] .gift-visual img {max-height:100%}
 .gift-show:hover svg:last-child{transform:translateX(3px)}
 .gift-show .gift-ready{font-weight:500}
-@media(min-width:641px) and (orientation:landscape),(min-width:1025px){
-  .gift-campaign:not([hidden]) ~ main.pmu-home{padding-top:160px}
-}
-@media(max-width:640px),(max-width:1024px) and (orientation:portrait){
+@media all {
   .gift-campaign:not([hidden]) ~ .pmu-home .pmu-home-hero{padding-top:max(120px,env(safe-area-inset-top))}
   .gift-campaign:not([hidden]) ~ main.pmu-home{padding-top:0}
 }
@@ -343,10 +340,10 @@ dialog.gift-dialog{
 @media (prefers-reduced-motion:reduce){.gift-show:hover svg:last-child{transform:none}}
 /* This space belongs to the fixed bar. The home hero has its own full-height treatment. */
 .gift-campaign[data-voucher-home="no"]:not([hidden]){height:44px}
-@media (max-width:640px), (max-width:1024px) and (orientation:portrait){
-  body:has(.gift-campaign:not([hidden])) main.guide-reader .reader-reading{top:109px}
-  body:has(.gift-campaign:not([hidden])) main.guide-reader:is(.pmu-guide-v3,.pmu-guide) :is(.expert-article-nav-section,.price-nav-section,.guide-navigation,.guide-shell>.guide-toc){top:111px}
-  body:has(.gift-campaign:not([hidden])) main.guide-reader:is(.pmu-guide-v3,.pmu-guide) .guide-toc{max-height:calc(100svh - 121px)}
+@media all{
+  body:has(.gift-campaign:not([hidden])) main.guide-reader .reader-reading{top:calc(var(--header-h) + 44px)}
+  body:has(.gift-campaign:not([hidden])) main.guide-reader:is(.pmu-guide-v3,.pmu-guide) :is(.expert-article-nav-section,.price-nav-section,.guide-navigation,.guide-shell>.guide-toc){top:calc(var(--header-h) + 46px)}
+  body:has(.gift-campaign:not([hidden])) main.guide-reader:is(.pmu-guide-v3,.pmu-guide) .guide-toc{max-height:calc(100svh - var(--header-h) - 56px)}
 }
 @media(min-width:1025px){
   body:has(.gift-campaign:not([hidden])) .bphm-career-intro{top:160px}
