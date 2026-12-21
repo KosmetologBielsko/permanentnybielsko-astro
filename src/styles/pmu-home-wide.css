@@ -9,10 +9,10 @@
   body main.pmu-home .pmu-home-shell { width:calc(100% - 2 * var(--home-gutter)); }
   .pmu-home .pmu-home-hero {
     justify-content:center;
-    padding-block:calc(86px + 6svh) max(32px,6svh);
+    padding-block:calc(74px + 6svh) max(32px,6svh);
     gap:clamp(18px,2.8svh,32px); background:#12221f;
   }
-  body .gift-campaign:not([hidden]) ~ .pmu-home .pmu-home-hero { padding-top:calc(130px + clamp(16px,3svh,42px)); }
+  body .gift-campaign:not([hidden]) ~ .pmu-home .pmu-home-hero { padding-top:calc(118px + clamp(16px,3svh,42px)); }
   body main.pmu-home .pmu-home-hero-photo {
     inset:0 0 0 auto; width:clamp(64%,108svh,84%); max-width:none; height:auto;
   }

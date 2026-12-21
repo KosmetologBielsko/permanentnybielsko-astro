@@ -1,0 +1,169 @@
+<button type="button" class="pmu-search-open" aria-label="Szukaj na stronie" aria-haspopup="dialog" aria-controls="pmu-search" hidden>
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+    <circle cx="10.6" cy="10.6" r="7.1"/><path d="m16 16 5 5"/>
+  </svg>
+  <span>Szukaj</span>
+</button>
+<dialog id="pmu-search" aria-labelledby="pmu-search-title" data-pagefind-ignore>
+  <div class="pmu-search-head">
+    <div><p>Szukaj na stronie</p><h2 id="pmu-search-title">Znajdź zabieg lub poradnik</h2></div>
+    <button class="pmu-search-close" type="button" aria-label="Zamknij wyszukiwarkę">×</button>
+  </div>
+  <form role="search">
+    <input autofocus type="search" enterkeyhint="search" autocomplete="off" maxlength="140"
+      aria-label="Czego szukasz?" aria-controls="pmu-search-list" placeholder="Wpisz temat, np. gojenie brwi" />
+    <button type="submit">Szukaj</button>
+  </form>
+  <div class="pmu-search-topics" role="group" aria-label="Popularne tematy">
+    {['Brwi', 'Usta', 'Kreski', 'Usuwanie PMU', 'Cennik'].map(topic => <button type="button">{topic}</button>)}
+  </div>
+  <p role="status"></p>
+  <div id="pmu-search-list"></div>
+</dialog>
+
+<script>
+  import { guideMatchScore, normalizeGuideText } from '../utils/guide-search';
+  type Entry = { href:string; title:string; kind:string; keywords:string };
+  const button = document.querySelector<HTMLButtonElement>('.pmu-search-open');
+  const dialog = document.querySelector<HTMLDialogElement>('#pmu-search');
+  if (button && dialog?.showModal) {
+    const field = dialog.querySelector('input')!;
+    const status = dialog.querySelector<HTMLElement>('[role=status]')!;
+    const results = dialog.querySelector<HTMLElement>('#pmu-search-list')!;
+    let entries: Entry[] = [];
+    let loading: Promise<void> | undefined;
+    function render() {
+      const query = field.value.trim();
+      const phrase = normalizeGuideText(query);
+      results.replaceChildren();
+      results.scrollTop = 0;
+      if (phrase.length < 2) {
+        status.textContent = 'Wpisz co najmniej 2 znaki lub wybierz temat.';
+        return;
+      }
+      if (!entries.length) {
+        status.textContent = loading ? 'Szukam…' : 'Nie udało się wczytać listy stron. Spróbuj ponownie.';
+        return;
+      }
+      const matches = entries.map(item => {
+        const {title, keywords, kind} = item;
+        let score = guideMatchScore(title + ' ' + keywords, title, query);
+        if (score >= 0) {
+          if (kind === 'Strona') score += 1;
+          if (normalizeGuideText(title) === phrase) score += 8;
+          if (normalizeGuideText(title).startsWith(phrase)) score += 1;
+        }
+        return { item, score };
+      }).filter(hit => hit.score >= 0).sort((a,b) => b.score - a.score);
+      status.textContent = matches.length ? 'Liczba wyników: ' + matches.length : 'Brak wyników. Spróbuj innego hasła.';
+      for (const { item } of matches) {
+        const link = document.createElement('a');
+        const kind = document.createElement('span');
+        link.href = item.href;
+        link.textContent = item.title;
+        kind.textContent = item.kind;
+        link.append(kind);
+        results.append(link);
+      }
+    }
+    function load() {
+      if (entries.length || loading) return loading;
+      loading = fetch('/szukaj.json')
+        .then(async response => {
+          if (response.ok) entries = await response.json();
+        })
+        .catch(() => { /* The next search will retry. */ })
+        .finally(() => { loading = undefined; render(); });
+      render();
+      return loading;
+    }
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      dialog.showModal();
+      field.focus();
+      field.select();
+      render();
+      void load();
+    });
+    dialog.querySelector('.pmu-search-close')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+    });
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        dialog.close();
+      }
+    });
+    field.addEventListener('input', render);
+    dialog.querySelectorAll<HTMLButtonElement>('.pmu-search-topics button').forEach(topic => {
+      topic.addEventListener('click', () => {
+        field.value = topic.textContent || '';
+        field.focus();
+        render();
+        void load();
+      });
+    });
+    dialog.querySelector('form')!.addEventListener('submit', async event => {
+      event.preventDefault();
+      await load();
+      if (!dialog.open) return;
+      const first = results.querySelector('a');
+      if (results.childElementCount === 1) first?.click();
+      else (first || field).focus();
+    });
+    results.addEventListener('click', event => {
+      if (event.target instanceof Element && event.target.closest('a')) dialog.close();
+    });
+    window.addEventListener('pagehide', () => dialog.close());
+    window.matchMedia('(min-width:900px) and (orientation:landscape), (min-width:1025px)')
+      .addEventListener('change', event => { if (!event.matches && dialog.open) dialog.close(); });
+  }
+</script>
+
+<style is:global>
+  .pmu-search-open { display:none; }
+  @media (min-width:900px) and (orientation:landscape), (min-width:1025px) {
+    .pmu-search-open:not([hidden]) {
+      display:inline-flex; align-items:center; justify-content:center; gap:9px; height:48px;
+      min-width:118px; border:1px solid #163b2c24; background:linear-gradient(#fff,#f8faf6);
+      color:#163b2c; padding:0 17px; border-radius:999px; cursor:pointer;
+      font:800 .9rem/1 Inter,system-ui,sans-serif; letter-spacing:-.01em; box-shadow:0 12px 32px #163b2c0f;
+    }
+    .pmu-search-open:hover { border-color:#163b2c50; background:#f3f7f1; }
+  }
+  @media (max-width:1480px) {
+    .pmu-search-open:not([hidden]) { min-width:0; width:52px; height:52px; padding:0; border-radius:18px; }
+    .pmu-search-open span { display:none; }
+  }
+  @media (max-width:999px) {
+    .pmu-search-open:not([hidden]) { width:44px; height:44px; border-radius:14px; }
+  }
+  html:has(#pmu-search[open]) { overflow:hidden; }
+  #pmu-search {
+    position:fixed; inset:0; width:min(660px,92vw); max-height:88dvh; margin:auto; overflow:auto;
+    padding:clamp(20px,3vw,34px); border:0; border-radius:24px; color:#152e26; background:white;
+    font:400 1rem/1.5 Inter,system-ui,sans-serif; box-shadow:0 20px 70px #0f271c33; pointer-events:auto;
+  }
+  #pmu-search::backdrop { background:#091a17a3; backdrop-filter:blur(4px); }
+  #pmu-search .pmu-search-head, #pmu-search form, #pmu-search-list a {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  #pmu-search h2 { font:730 clamp(22px,2.4vw,32px)/1.18 Inter,system-ui,sans-serif; letter-spacing:-.04em; margin:4px 0 0; }
+  #pmu-search p { font:500 .86rem/1.45 Inter,system-ui,sans-serif; margin:0; color:#526660; }
+  #pmu-search button { cursor:pointer; font:650 .9rem/1.4 Inter,system-ui,sans-serif; border:0; color:#165c55; background:#edf5f1; border-radius:12px; }
+  #pmu-search .pmu-search-close { min-width:44px; height:44px; border-radius:50%; font-size:26px; }
+  #pmu-search form { margin:22px 0 14px; }
+  #pmu-search input { flex:1; min-width:0; height:50px; border-radius:12px; border:1px solid #99b4ac; padding:0 16px; font:inherit; }
+  #pmu-search input:focus-visible { outline:2px solid #126b65; outline-offset:1px; }
+  #pmu-search form button { height:50px; padding:0 24px; background:#126b65; color:white; }
+  #pmu-search .pmu-search-topics { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  #pmu-search .pmu-search-topics button { padding:9px 14px; border-radius:99px; font-size:.84rem; }
+  #pmu-search button:hover { filter:brightness(.95); }
+  #pmu-search-list { max-height:42dvh; overflow-y:auto; overscroll-behavior:contain; }
+  #pmu-search-list a { padding:14px 8px; color:#142c25; font-size:.97rem; font-weight:650; border-bottom:1px solid #e1ebe6; }
+  #pmu-search-list a:is(:hover,:focus-visible) { background:#f5f8f6; outline-offset:-3px; }
+  #pmu-search-list span { font-size:.78rem; font-weight:500; color:#54635d; }
+</style>

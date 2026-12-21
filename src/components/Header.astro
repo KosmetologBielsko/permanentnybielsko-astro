@@ -1,4 +1,5 @@
 ---
+import HeaderSearch from './HeaderSearch.astro';
 import { Image } from 'astro:assets';
 import menuAward from '../assets/o-mnie/boguslawa-herda-world-pmu-industry-wicemistrzostwo-2023.webp';
 import { booksyUrl, serviceLinks, exploreLinks, socialLinks } from '../data/site-navigation';
@@ -19,6 +20,7 @@ const isActive = (href: string) => (href.replace(/\/+$/, '') || '/') === current
       </details>
       {exploreLinks.map(link => <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>)}
     </nav>
+    <HeaderSearch />
     <a class="bph-booksy" href={booksyUrl} target="_blank" rel="noopener noreferrer" aria-label="Umów wizytę w Booksy — otwiera nową kartę"><span class="bph-header-desktop">Umów wizytę</span><span class="bph-header-mobile">Rezerwuj</span><span class="bph-header-arrow" aria-hidden="true">↗</span></a>
     <button class="bph-menu-toggle" type="button" data-menu-button aria-expanded="false" aria-controls="bph-mobile-menu" aria-label="Otwórz menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="bph-header-desktop" d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path class="bph-header-mobile" d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></button>
   </div>
@@ -110,18 +112,49 @@ const isActive = (href: string) => (href.replace(/\/+$/, '') || '/') === current
   .bph-fallback{display:flex;flex-wrap:wrap;gap:6px 16px;max-height:180px;overflow:auto;background:#fff;pointer-events:auto;padding:12px}.bph-fallback a{min-height:44px;display:flex;align-items:center}
   .bph-header-mobile,.bph-menu-social-icon{display:none}
   .bph-phone-content,.bph-phone-actions{display:none}
-  /* Keep the horizontal site navigation on compact laptops. */
-  @media (min-width:900px) and (max-width:1179px) and (orientation:landscape),
-         (min-width:1025px) and (max-width:1179px) {
+  /* Wspólny biały nagłówek na monitorach i laptopach. */
+  @media (min-width:641px) and (orientation:landscape), (min-width:1025px) {
+    .bph-header {
+      top:0; padding:0; background:#fff; box-shadow:0 1px 0 #163b2c14,0 10px 34px #163b2c09;
+    }
     .bph-header-shell {
-      grid-template-columns:minmax(0,17vw) minmax(0,1fr) auto;
-      gap:1.2vw; padding-inline:1.4vw;
+      width:min(1480px,calc(100% - 48px)); min-height:74px;
+      grid-template-columns:248px minmax(0,1fr) auto auto;
+      gap:19px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none;
+    }
+    .bph-logo { max-width:240px; height:54px; }
+    .bph-logo img { max-height:54px; }
+    .bph-desktop { gap:2px; }
+    .bph-desktop>a,.bph-services summary {
+      font-size:.82rem; font-weight:720; letter-spacing:-.015em; border-radius:999px;
+      color:#4f574d; min-height:42px; padding:0 12px;
+    }
+    .bph-services summary span { display:none; }
+    .bph-services summary::after {
+      content:""; width:7px; height:7px; margin:-4px 1px 0 0;
+      border-right:1.6px solid; border-bottom:1.6px solid; transform:rotate(45deg);
+    }
+    .bph-services[open] summary::after { transform:rotate(225deg); margin-top:4px; }
+    .bph-header-shell .bph-booksy {
+      min-height:44px; padding:0 17px; font-size:.8rem; font-weight:780; border-radius:10px;
+      background:#126b65; box-shadow:0 6px 18px #163b2c15;
+    }
+    .bph-header-shell .bph-header-arrow { display:none; }
+  }
+  @media (min-width:900px) and (max-width:1250px) and (orientation:landscape),
+         (min-width:1025px) and (max-width:1250px) {
+    .bph-header-shell {
+      grid-template-columns:minmax(0,17vw) minmax(0,1fr) auto auto; gap:1.1vw;
     }
     .bph-desktop { gap:0; }
     .bph-desktop>a,.bph-services summary {
-      font-size:clamp(.78rem,1.22vw,.85rem); padding-inline:clamp(6px,.83vw,10px);
+      font-size:clamp(.75rem,1.14vw,.82rem); padding-inline:clamp(5px,.75vw,9px);
     }
-    .bph-header .bph-booksy { padding-inline:12px; }
+    .bph-header-shell .bph-booksy { padding-inline:12px; }
+  }
+  @media (min-width:900px) and (max-width:999px) and (orientation:landscape) {
+    .bph-header-shell { width:calc(100% - 28px); grid-template-columns:16vw minmax(0,1fr) auto auto; gap:8px; }
+    .bph-desktop>a,.bph-services summary { padding-inline:5px; }
   }
   @media(max-width:899.98px),(max-width:1024px) and (orientation:portrait){.bph-header-shell{grid-template-columns:minmax(0,1fr) auto auto;gap:12px}.bph-desktop{display:none}.bph-menu-toggle{display:inline-flex}}
   @media (max-width:640px), (max-width:1024px) and (orientation:portrait){

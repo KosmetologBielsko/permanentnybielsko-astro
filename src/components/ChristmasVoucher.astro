@@ -338,6 +338,10 @@ dialog.gift-dialog{
   @keyframes gift-dim{from{opacity:0}to{opacity:1}}
 }
 @media (prefers-reduced-motion:reduce){.gift-show:hover svg:last-child{transform:none}}
+@media (min-width:641px) and (orientation:landscape), (min-width:1025px) {
+  .gift-notice { background:#f7f3f9; --gift-red:#714681; }
+  .gift-dialog { --gift-red:#714681; }
+}
 /* This space belongs to the fixed bar. The home hero has its own full-height treatment. */
 .gift-campaign[data-voucher-home="no"]:not([hidden]){height:44px}
 @media all{

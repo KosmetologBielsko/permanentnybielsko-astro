@@ -60,7 +60,7 @@
   .pmu-hub[data-guide-hub] .hub-faq>details>summary { font-size:1.08rem; }
 
   /* Article text stays readable. Cover images, the title and contents bar get more room. */
-  main.guide-reader:is(.pmu-guide-v3,.pmu-guide) { --header-h:86px; --article-wide:1240px; --article-text:850px; --edge:6vw; }
+  main.guide-reader:is(.pmu-guide-v3,.pmu-guide) { --header-h:74px; --article-wide:1240px; --article-text:850px; --edge:6vw; }
   main.guide-reader:is(.pmu-guide-v3,.pmu-guide) .container { max-width:var(--article-text); }
   main.guide-reader:is(.pmu-guide-v3,.pmu-guide) .guide-shell { max-width:1020px; }
   main.guide-reader:is(.pmu-guide-v3,.pmu-guide) :is(.expert-article-hero,.price-hero,.eye-guide-hero,.hero) {
