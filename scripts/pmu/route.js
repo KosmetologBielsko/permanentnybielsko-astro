@@ -16,3 +16,18 @@
  field.addEventListener('change',update);
  window.addEventListener('pageshow',update);
 })();
+
+// A link in the article should show the directions immediately, including on a fresh page load.
+(() => {
+ const trip=document.querySelector('.bh-trip');
+ if (!trip) return;
+ const section=trip.closest('section');
+ const openFromLink=()=>{
+  if(section.id==='dojazd-pmu' && location.hash==='#dojazd-pmu')trip.open=true;
+  const plan=document.getElementById('plan-wizyty');
+  if(plan && location.hash==='#plan-wizyty')plan.open=true;
+ };
+ openFromLink();
+ window.addEventListener('hashchange',openFromLink);
+ document.querySelectorAll('a[href="#'+section.id+'"]').forEach(a=>a.addEventListener('click',()=>{trip.open=true}));
+})();

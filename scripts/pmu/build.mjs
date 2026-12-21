@@ -177,6 +177,31 @@ function article(main,path,lang){
   if(target&&block.parentNode===main&&children(main).indexOf(block)<children(main).indexOf(target)){replace(block,'');after(target,block)}
  }
 }
+const gallery=JSON.parse(resource('photos.json'));
+function illustrate(main,path,lang){
+ const groups=gallery.articles[path.split('/')[2]];
+ if(!groups)return;
+ const {t}=wording(lang),locale=locales.indexOf(lang);
+ const sections=[...tree(main)].filter(n=>n.tagName==='section'&&has(n,'id')&&
+   (n.parentNode===main||cls(n.parentNode,'guide-shell'))&&
+   !/^(?:faq|zrodla|powiazane|region|dojazd-pmu|kontakt|spis-tresci|praktyka)/.test(get(n,'id')));
+ const enlarge=t('Powiększ zdjęcie','Enlarge photo','Zvětšit fotografii');
+ const credit=t('Z galerii gabinetu','From the studio','Ze studia');
+ const more=t('Cała galeria','Full gallery','Celá galerie');
+ function figure(key){
+  const shot=gallery.photos[key],alt=esc(shot.alt[locale]);
+  const large=shot.src.replace(/-480\.webp$/,'-800.webp');
+  const sizes=large===shot.src?'':`srcset="${shot.src} 480w, ${large} 800w" sizes="(max-width: 930px) 49vw, 450px"`;
+  return `<figure><a href="${large}" data-bh-photo aria-label="${enlarge} — ${alt}"><img loading="lazy" decoding="async" src="${shot.src}" ${sizes} style="object-position:${shot.position}" alt="${alt}"><svg width="27" height="27" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="white" fill-opacity=".92"/><path d="M8 14h12M14 8v12" fill="none" stroke="#173d37" stroke-width="1.7"/></svg></a><figcaption>${esc(shot.caption[locale])}</figcaption></figure>`;
+ }
+ for(const [index,group] of groups.entries()){
+  const middle=group.after==='middle';
+  const anchor=middle?sections[Math.floor((sections.length-1)/2)]:first(main,x=>get(x,'id')==='s'+group.after);
+  if(!anchor)throw new Error('Photo section missing on '+path);
+  const title=index===0?`<div class="bh-photo-title"><span>${credit}</span><a href="/galeria/">${more} →</a></div>`:'';
+  after(anchor,`<div class="bh-photos">${title}<div class="bh-pair">${group.photos.map(figure).join('')}</div></div>`);
+ }
+}
 function render(path,lang,a){
  const {t,panel,beauty,hub}=wording(lang);
  const doc=parse(pages.get(a?'/poradnik/metoda-piorkowa-brwi/':path));
@@ -229,12 +254,23 @@ function render(path,lang,a){
   }else append(main,panel('guide')+(course?cta:booking(lang)));
   append(main,beauty);
  }else if(path==='/'){
-  replace(byClass(main,'regional-visit'),panel('home'));
+  const oldRegion=byClass(main,'regional-visit');
+  if(oldRegion)replace(oldRegion,'');
+  const mission=byClass(main,'pmu-mobile-mission');
+  if(mission)after(mission,panel('home'));
+  else before(byClass(main,'pmu-home-booking'),panel('home'));
   const desc=t('Bogusława Herda, Bielsko-Biała. Makijaż permanentny brwi Silky, ust i oczu. Zobacz efekty, ceny i zaplanuj dojazd z całego Śląska.','Permanent makeup in Bielsko-Biała by Bogusława Herda. Explore Silky brows, lips and eyeliner, see prices and plan your trip from across Silesia.','Bogusława Herda, Bielsko-Biała. Permanentní make-up obočí Silky, rtů a očních linek. Prohlédněte si výsledky, ceny a cestu ze Slezska.');
   for(const key of ['og:description','twitter:description','description'])put(key,desc);
  }else if(path==='/kontakt/'){
-  before(byClass(main,'visit-planning'),panel('contact'));
-  set(byClass(main,'visit-planning'),'id','plan-wizyty');
+  const plan=byClass(main,'visit-planning');
+  replace(plan,'');
+  append(byClass(main,'pmu-contact-shell'),panel('contact'));
+  const detail=byClass(main,'bh-plan');
+  for(const entry of children(byClass(plan,'visit-planning__steps')).filter(n=>n.tagName==='li')){
+   append(detail,tag(entry,'div'));
+  }
+  const link=tag(byClass(plan,'contact-visit-brief'),'a');
+  append(detail,link);
  }else if(path==='/poradnik/'){
   const entries=byClass(main,'hub-entries');
   const current=children(entries).filter(n=>has(n,'data-hub-entry'));
@@ -251,6 +287,7 @@ function render(path,lang,a){
   append(byClass(main,'hub-shell'),booking(lang)+beauty);
  }else if(path==='/poradnik/wydarzenia/')append(main,beauty);
  else if(byClass(main,'visit-link'))append(byClass(main,'visit-link'),'<a href="'+regional+'">'+hub+' →</a>');
+ if(a||guide)illustrate(main,path,lang);
  const headline=a?title(a.h1):guide?normalize(flat(tag(main,'h1'))):flat(titleNode);
  schema(doc,path,lang,tr,a,canonical,headline,get(meta('description'),'content'));
  put('og:locale',{pl:'pl_PL',en:'en_GB',cs:'cs_CZ'}[lang]);
@@ -261,8 +298,8 @@ function render(path,lang,a){
   else if(['a','area'].includes(n.tagName)&&has(n,'href'))set(n,'href',urlFor(get(n,'href'),lang));
  }
  const versions=[...locales,'x-default'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+base+addr(path,l==='x-default'?'pl':l)+'">').join('');
- append(head,versions+'<link rel="stylesheet" href="/bh-global-1.css">');
- append(body,'<script defer src="/bh-global-1.js"></script>');
+ append(head,versions+'<link rel="stylesheet" href="/bh-global-2.css">');
+ append(body,'<script defer src="/bh-global-2.js"></script>');
  let marker=resource('switch.html').replaceAll('{{LANG}}',lang);
  for(const l of locales)marker=marker.replaceAll('{{'+l.toUpperCase()+'}}',addr(path,l));
  before(byClass(body,'pmu-search-open'),marker);
@@ -278,6 +315,6 @@ for(const [i,lang] of locales.entries()){
 }
 const locations=locales.flatMap(l=>paths.map(p=>base+addr(p,l)));
 save('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locations.map(url=>'<url><loc>'+esc(url)+'</loc></url>').join('\n')+'\n</urlset>\n');
-save('/bh-global-1.js',resource('switch.js')+'\n'+resource('route.js')+'\n'+resource('live.js'));
-save('/bh-global-1.css',resource('switch.css')+'\n'+resource('site.css'));
+save('/bh-global-2.js',resource('switch.js')+'\n'+resource('route.js')+'\n'+resource('live.js')+'\n'+resource('photography.js'));
+save('/bh-global-2.css',resource('switch.css')+'\n'+resource('site.css')+'\n'+resource('photography.css'));
 console.log('PMU: '+locations.length+' static pages in '+locales.join(', '));

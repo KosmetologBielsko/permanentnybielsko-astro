@@ -19,10 +19,6 @@ main :is(.bh-block,.bh-book,.bh-beauty,.bh-story) :is(h2,h3) {
 main :is(.bh-block,.bh-book,.bh-beauty,.bh-story) p {
  margin:0 0 1em;color:inherit;font:420 1.01rem/1.65 Inter,system-ui,sans-serif;letter-spacing:-.012em;max-width:67ch
 }
-main .bh-block,main .bh-book,main .bh-beauty {
- display:block!important;width:min(92%,1130px);margin:clamp(38px,6vw,86px) auto;
- padding:clamp(25px,4vw,56px);background:var(--bh-fog);border-radius:20px;scroll-margin-top:64px
-}
 main .bh-grid,main .bh-book,main .bh-beauty {
  display:grid!important;grid-template-columns:minmax(0,1.52fr) minmax(290px,1fr);align-items:center;gap:clamp(24px,4vw,54px)
 }
@@ -34,8 +30,6 @@ main .bh-links,main.guide-reader .bh-jump {
  display:flex;flex-flow:row wrap;align-items:center;gap:4px 20px;margin-top:12px;max-width:100%
 }
 main .bh-links a,main.guide-reader .bh-jump a {display:inline-flex;align-items:center;min-height:42px}
-main .bh-route {background:white;color:var(--bh-ink);border:1px solid var(--bh-edge);padding:clamp(19px,2.5vw,32px);border-radius:16px}
-main .bh-route h3 {font-size:clamp(1.36rem,1.8vw,1.86rem)}
 main .bh-route label {display:block;font-size:.825rem;margin:20px 0 7px;font-weight:680}
 main .bh-route select {appearance:auto;display:block;font:540 1rem/1.4 Inter,system-ui,sans-serif;width:100%;max-width:100%;min-height:50px;border:1px solid #82a09b;color:inherit;background:white;padding:10px;border-radius:8px}
 main .bh-route output {display:block;letter-spacing:-.035em;font-weight:750;color:var(--bh-green);font-size:clamp(1.32rem,1.9vw,1.9rem);line-height:1.2;margin:20px 0 5px}
@@ -55,7 +49,6 @@ main .bh-book .bh-actions a.bh-button {background:#fff;color:var(--bh-ink);borde
 main .bh-book .bh-actions a.bh-tel {color:white;background:transparent;border-color:#bacdc9}
 main .bh-book .bh-actions a.bh-button:hover {color:#113830;background:#caf2eb}
 main .bh-book .bh-actions a:last-child {padding:8px}
-main .bh-beauty {background:#f9f4f2;margin-top:0}
 main .bh-beauty h2 {font-size:clamp(1.35rem,2vw,2rem)}
 main .bh-beauty p {font-size:.94rem;margin-bottom:0}
 main .bh-beauty>a {justify-self:center;display:inline-block;border-bottom:1px solid;padding-block:8px;max-width:100%}
@@ -66,7 +59,7 @@ main .bh-cards a span {flex-shrink:0;max-width:48%}
 main .bh-story {padding-top:calc(var(--bh-offset,80px) + 35px);background:white}
 main .bh-head {display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;width:min(89%,1210px);margin:auto}
 main .bh-head h1 {color:var(--bh-ink);font:760 clamp(2.15rem,4vw,4.15rem)/1.06 Inter,system-ui,sans-serif;letter-spacing:-.055em;margin:23px 0;text-wrap:balance}
-main .bh-head img {display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:16px}
+main .bh-head img {display:block;width:100%;height:auto;object-fit:cover}
 main .bh-head p {font-size:clamp(1rem,1.45vw,1.22rem);line-height:1.6}
 main .bh-head .bh-ans {border-left:3px solid var(--bh-green);padding-left:20px;font-size:1rem}
 main .bh-index,main .bh-all,main .bh-part {width:min(89%,760px);margin:44px auto}
@@ -79,26 +72,23 @@ main .bh-part {position:relative;padding:26px 0 0;border-top:1px solid var(--bh-
 main .bh-part p {font-size:clamp(1.02rem,1.3vw,1.125rem);line-height:1.75}
 main .bh-part details {border-bottom:1px solid var(--bh-edge)}
 main .bh-story .bh-index+.bh-part {border-top:none}
-main .pmu-landing-shell>aside.visit-link {display:flex!important;gap:13px 26px;align-items:center;justify-content:center;flex-wrap:wrap;margin:40px auto;width:min(90%,1100px);background:#f0f7f4;padding:28px;border-radius:14px}
+main .pmu-landing-shell>aside.visit-link {display:flex!important;gap:13px 26px;align-items:center;justify-content:center;flex-wrap:wrap;margin:40px auto;width:min(90%,1100px);padding:28px 0;border-block:1px solid var(--bh-edge)}
 main .pmu-landing-shell>aside.visit-link a {color:#106b64;font-weight:650}
 main.guide-reader.guide-reader .bh-rate {display:block;color:#12695e;line-height:1.3;letter-spacing:-.02em;font-weight:760;font-size:clamp(1rem,1.8vw,1.45rem);margin:16px 0 0}
 main.guide-reader .bh-jump {gap:4px 14px;padding:8px 0;border-bottom:1px solid #d6e2de}
 main.guide-reader .bh-jump a {font-size:.9rem;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9bbfba}
 main.guide-reader :is(.expert-article-section,.price-section,.guide-section,.eye-guide-section,.section)[id] {scroll-margin-top:55px}
-main.guide-reader :is(.expert-article-answer,.price-answer,.guide-answer,.hero-answer,.eye-guide-answer) {background:#f3f8f6!important;padding:21px 23px!important;border-radius:0 14px 14px 0!important}
+main.guide-reader :is(.expert-article-answer,.price-answer,.guide-answer,.hero-answer,.eye-guide-answer) {background:#f3f8f6!important;padding:21px 23px!important;border-radius:0!important}
 @media(min-width:850px){
  main.guide-reader.guide-reader :is(.scenario-scroll,.timeline-scroll,.type-swipe,.decision-scroll,.mechanism-flow,.process-scroll,.quick-price-scroll) {display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr))!important;gap:16px!important;overflow:visible!important}
  main.guide-reader.guide-reader :is(.scenario-scroll,.timeline-scroll,.type-swipe,.decision-scroll,.mechanism-flow,.process-scroll,.quick-price-scroll)>* {min-width:0!important;width:auto!important;max-width:100%!important}
 }
 @media(max-width:849px){
- main .bh-block,main .bh-book,main .bh-beauty {width:92%;padding:23px 18px;border-radius:16px}
  main .bh-head,main .bh-grid,main .bh-book,main .bh-beauty {grid-template-columns:100%;gap:24px}
- main .bh-route {padding:18px 14px}
  main .bh-cards a {flex-direction:column;align-items:flex-start;gap:4px}
  main .bh-cards a span {max-width:none}
  main .bh-cards a strong {text-align:left}
  main .bh-story {padding-top:calc(var(--bh-offset,69px) + 14px)}
- main .bh-head img {aspect-ratio:1.55}
  main .bh-index,main .bh-all,main .bh-part {margin-block:30px}
  main .bh-beauty>a {justify-self:start}
  main .bh-book .bh-links {gap:4px 14px}
@@ -121,3 +111,107 @@ main.guide-reader .bh-reading>a {display:block;margin:10px 0;color:#172a27;font:
 main.guide-reader .bh-reading>div {display:flex;flex-flow:row wrap;gap:8px 26px}
 main.guide-reader .bh-reading>div a {color:#11665f;font-size:.95rem;font-weight:720;padding:8px 0}
 main.guide-reader .bh-reading a:hover {text-decoration:underline}
+/* The homepage alternates edge-to-edge photography and text after Sercem Malowane. */
+main .bh-block {
+ width:min(88%,1060px);margin:clamp(36px,5vw,68px) auto;scroll-margin-top:96px;
+ padding:clamp(28px,4vw,48px) 0;border-block:1px solid var(--bh-edge);color:#242220
+}
+main :is(.bh-book,.bh-beauty) {
+ width:100%;margin:0 auto;padding:clamp(38px,5vw,68px) max(6%,(100% - 1060px)/2);
+}
+main .bh-block p {color:#524e4b}
+main .bh-block .bh-intro p {line-height:1.55;font-size:clamp(.97rem,1.18vw,1.12rem);max-width:510px;margin:0}
+main .bh-block .bh-intro h2 {max-width:575px;font-size:clamp(2rem,3.55vw,3.8rem);letter-spacing:-.055em;font-weight:770;line-height:1.06;text-wrap:pretty;margin:0 0 20px}
+main .bh-block:is(.bh-home,.bh-hub,.bh-contact) {
+ display:grid;grid-template-columns:100%;border:0;margin:0;padding:0;width:100%
+}
+main.pmu-home .bh-block.bh-home {
+ width:calc(100% + 2 * var(--home-gutter));max-width:none;margin-inline:calc(-1 * var(--home-gutter));
+}
+main .bh-block .bh-visit-photo {display:block;position:relative;min-width:0;aspect-ratio:1.5;overflow:hidden;background:#ece9e6}
+main .bh-block .bh-visit-photo img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+main :is(.bh-home,.bh-hub,.bh-contact) .bh-intro {padding:36px var(--home-gutter,6%) 42px;min-width:0;align-self:center}
+main .bh-block.bh-hub {margin-block:54px}
+main .bh-block .bh-proof {display:flex;flex-flow:row wrap;column-gap:11px;align-items:center;margin:15px 0 23px}
+main .bh-block .bh-proof span {font:600 .94rem/1.5 system-ui,sans-serif;letter-spacing:1px;color:#987139}
+main .bh-block .bh-proof a {font-size:.865rem;display:inline-flex;align-items:center;min-height:36px}
+main .bh-block .bh-fold {border:0;padding:0;border-top:1px solid #d5dfdc;border-radius:0;background:transparent;box-shadow:none;margin:0}
+main .bh-block .bh-fold:last-of-type {border-bottom:1px solid #d5dfdc}
+main .bh-block .bh-fold>summary {
+ color:var(--bh-green);cursor:pointer;display:flex;align-items:center;gap:12px;
+ min-height:59px;font:700 .975rem/1.32 Inter,system-ui,sans-serif;letter-spacing:-.022em;
+ padding:12px 0;margin:0;list-style:none;text-align:left;background:transparent
+}
+main .bh-block .bh-fold summary::-webkit-details-marker {display:none}
+main .bh-block .bh-fold>summary::before {content:none}
+main .bh-block .bh-fold>summary svg {flex:none}
+main .bh-block .bh-fold>summary::after {
+ content:"";flex:none;margin-left:auto;width:16px;height:16px;position:static;transform:none;
+ background:linear-gradient(currentColor,currentColor) center/100% 1.7px no-repeat,linear-gradient(currentColor,currentColor) center/1.7px 100% no-repeat
+}
+main .bh-block .bh-fold[open]>summary::after {background-size:100% 1.7px,0 0}
+main .bh-block .bh-fold>summary:hover {color:#142d29}
+main .bh-block .bh-fold .bh-route {color:var(--bh-ink);padding:0 0 14px}
+main .bh-block .bh-route label {margin-top:5px}
+main .bh-block .bh-sources {margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+main .bh-block .bh-sources summary {width:fit-content;font:550 .77rem/1.4 Inter,system-ui,sans-serif;border:0;padding:10px 0;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:3px;color:#375950}
+main .bh-block .bh-sources summary::before,main .bh-block .bh-sources summary::after {content:none}
+main .bh-block .bh-sources small {margin-top:2px}
+main .bh-block .bh-fold .bh-cards {margin:0}
+main .bh-block .bh-fold .bh-cards a {font-size:.89rem}
+main .bh-block .bh-grid {align-items:start}
+main .bh-block .bh-grid .bh-proof {margin:0}
+main .bh-block.bh-guide,main .bh-block.bh-town {border-bottom:0;padding-bottom:0}
+main .bh-block.bh-region {margin-bottom:20px;border-bottom:0;padding-bottom:0}
+main .bh-all {margin-top:18px}
+main .bh-beauty {background:#faf5f3}
+main .bh-block .bh-fold .bh-cards a {padding-block:13px}
+@media(min-width:940px){
+ main .bh-block:is(.bh-home,.bh-hub,.bh-contact) {grid-template-columns:1fr 1fr}
+ main .bh-block .bh-visit-photo {grid-area:1/2;aspect-ratio:auto;min-height:clamp(570px,48vw,840px)}
+ main .bh-block .bh-visit-photo img {object-position:50% 42%}
+ main .bh-block .bh-intro {grid-area:1/1;padding:clamp(52px,6vw,104px) 6vw clamp(52px,6vw,104px) var(--home-gutter,6vw)}
+
+ main .bh-block .bh-fold>summary {font-size:1.03rem;min-height:65px}
+ main .bh-block .bh-intro h2 {line-height:1.04}
+}
+@media(max-width:939px) and (min-width:621px){
+ main .bh-block .bh-visit-photo {aspect-ratio:2}
+ main .bh-block .bh-intro {padding-block:45px}
+}
+@media(max-width:849px){
+ main .bh-block .bh-grid {gap:20px}
+
+ main .bh-block .bh-intro h2 {font-size:clamp(1.95rem,8vw,3rem)}
+ main .bh-block .bh-intro .bh-label {font-size:.67rem}
+ main .bh-block .bh-proof {margin:12px 0 18px}
+ main .bh-block .bh-proof a {font-size:.84rem}
+ main .bh-block .bh-proof span {font-size:.84rem}
+ main .bh-block .bh-fold>summary {font-size:.935rem}
+}
+@media(max-width:365px) {
+ main .bh-block .bh-proof {column-gap:7px}
+ main .bh-block .bh-proof a {font-size:.78rem}
+ main .bh-block .bh-proof span {letter-spacing:0;font-size:.73rem}
+ main .bh-block .bh-fold>summary {gap:8px;font-size:.885rem}
+}
+
+
+main .bh-contact .bh-intro>p {margin-bottom:20px}
+main .bh-contact .bh-plan h3 {font-size:1.04rem;letter-spacing:-.025em;margin:12px 0 6px}
+main .bh-contact .bh-fold p {font-size:.945rem;margin:0 0 12px}
+main .bh-contact .bh-plan>a {display:inline-flex;padding-block:10px 24px}
+main .bh-contact .bh-fold .bh-links {margin:0 0 12px}
+main .bh-contact .bh-visit-photo img {object-position:30% 23%}
+main .bh-contact #plan-wizyty {scroll-margin-top:95px}
+main .pmu-contact-shell>.bh-block.bh-contact {order:99!important;margin:0}
+main .bh-block:is(.bh-hub,.bh-contact) .bh-intro {padding-inline:max(6vw,(100vw - 1440px)/2) 6vw}
+main .bh-contact .bh-intro h2 {text-wrap:balance}
+@media(min-width:940px) {
+ main .bh-contact .bh-intro {padding-block:52px}
+ main .bh-block:has(.bh-fold[open]) .bh-visit-photo {
+  align-self:start;position:sticky;top:var(--bh-offset,78px)
+ }
+}
+main .bh-block:is(.bh-home,.bh-hub,.bh-contact) {scroll-margin-top:90px}
+main .bh-story .bh-part {scroll-margin-top:90px}
