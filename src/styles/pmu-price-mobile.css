@@ -1,7 +1,5 @@
-/* All layout changes are restricted to phones; the desktop price list stays intact. */
-main.pmu-price .price-mobile { display:none; }
-
-@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
+/* Shared photographic layout. Wide-screen adjustments are loaded separately. */
+@media all {
   main.pmu-price { --price-gutter:24px; padding:0 0 40px; background:#fff; }
   main.pmu-price .pmu-price-shell { width:100%; }
   main.pmu-price .price-mobile { display:block; }

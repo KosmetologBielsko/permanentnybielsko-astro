@@ -1,0 +1,147 @@
+/* The phone layout supplies the content and reading order. Give wide screens
+   room for the portraits, keeping the copy out of the faces. */
+@media (min-width:641px) and (orientation:landscape), (min-width:1025px) {
+  main.pmu-home {
+    --home-gutter:max(6vw, (100vw - 1440px) / 2);
+    --section-space:clamp(64px,6.8vw,112px);
+    padding-block:0;
+  }
+  body main.pmu-home .pmu-home-shell { width:calc(100% - 2 * var(--home-gutter)); }
+  .pmu-home .pmu-home-hero {
+    justify-content:center;
+    padding-block:calc(65px + 6svh) max(32px,6svh);
+    gap:clamp(18px,2.8svh,32px); background:#12221f;
+  }
+  body main.pmu-home .pmu-home-hero-photo {
+    inset:65px 0 0 auto; width:clamp(64%,108svh,84%); max-width:none; height:auto;
+  }
+  .pmu-home .pmu-home-hero-photo img { object-position:50% 27%; }
+  .pmu-home .pmu-home-hero::after {
+    background:linear-gradient(90deg,#12221f 0%,#12221ff5 23%,#12221f9e 43%,#12221f0a 70%),
+               linear-gradient(0deg,#0b161570,transparent 52%);
+  }
+  .pmu-home .pmu-home-hero-photo::after {
+    position:absolute; content:""; inset:0;
+    background:linear-gradient(90deg,#12221f,transparent 39%);
+  }
+  .pmu-home .pmu-home-hero-copy { max-width:none; }
+  .pmu-home .pmu-home-hero .pmu-home-kicker,
+  .pmu-home .pmu-editorial-panel .pmu-home-kicker { font-size:clamp(.72rem,.9vw,.9rem); margin-bottom:22px; }
+  main.pmu-home .pmu-home-hero h1 {
+    font-size:clamp(2rem,4.65vw,5.25rem); margin-bottom:clamp(18px,2vw,32px); line-height:1.04;
+  }
+  .pmu-home .pmu-home-hero .pmu-home-lead { font-size:clamp(1rem,1.48vw,1.45rem); line-height:1.48; }
+  .pmu-home .pmu-home-hero-actions { width:min(43%,480px); gap:14px; }
+  .pmu-home .pmu-home-hero-actions :is(.pmu-home-primary,.pmu-home-mobile-effects) {
+    font-size:clamp(.84rem,1.12vw,1rem); min-height:56px;
+  }
+  .pmu-home .pmu-home-scroll { font-size:.86rem; opacity:.9; }
+  .pmu-home .pmu-home-hero-actions .pmu-home-mobile-effects:hover { background:#ffffff25; text-decoration:none; }
+
+  .pmu-home .pmu-mobile-reviews { padding-block:var(--section-space); }
+  .pmu-home .pmu-mobile-reviews h2 { font-size:clamp(1.8rem,2.75vw,3rem); }
+  .pmu-home .pmu-mobile-rating > strong { font-size:clamp(4.5rem,6.8vw,6.8rem); }
+  .pmu-home .pmu-mobile-reviews > p:not(.pmu-home-kicker) { max-width:42ch; font-size:1.04rem; }
+  .pmu-home .pmu-mobile-brand-film { margin:0; width:100%; align-self:center; min-width:0; }
+  .pmu-home .pmu-mobile-brand-film .home-brand-video video { border-radius:14px; }
+  .pmu-home .pmu-mobile-brand-film .home-brand-video figcaption { margin-top:4px; padding:0; }
+  .pmu-home .pmu-home-section-heading { max-width:100%; margin-bottom:34px; }
+  .pmu-home .pmu-home-section-heading h2 { font-size:clamp(2rem,4vw,4rem); margin-bottom:12px; }
+  .pmu-home .pmu-home-treatments { gap:32px clamp(16px,1.9vw,34px); }
+  .pmu-home .pmu-home-treatment h3 { font-size:clamp(1.2rem,1.65vw,1.55rem); }
+  .pmu-home .pmu-home-treatment-copy > a { font-size:.88rem; }
+  .pmu-home .pmu-mobile-treatment-actions { max-width:560px; }
+  .pmu-home .pmu-home-old-pmu .pmu-mobile-old-pmu { padding-block:44px; }
+  .pmu-home .pmu-mobile-old-pmu h3 { font-size:clamp(2rem,3.2vw,3.2rem); }
+  .pmu-home .pmu-home-cosmetology { margin-block:var(--section-space); }
+
+  .pmu-home .pmu-editorial-panel {
+    justify-content:center; min-height:clamp(580px,52vw,900px); gap:0;
+    padding-block:72px; background:#14201e;
+  }
+  .pmu-home .pmu-editorial-panel .pmu-editorial-image {
+    width:60%; left:auto; right:0; object-position:50% 30%;
+    mask-image:linear-gradient(to right,transparent,#000 38%);
+  }
+  .pmu-home .pmu-editorial-panel::before { background:linear-gradient(to right,#14201e 28%,transparent 68%); }
+  .pmu-home .pmu-editorial-panel :is(.pmu-editorial-content,.pmu-editorial-heading) { width:50%; }
+  .pmu-home .pmu-editorial-panel h2 { font-size:clamp(2.4rem,4.4vw,4.9rem); line-height:1.04; margin-bottom:28px; }
+  .pmu-home .pmu-editorial-panel .pmu-editorial-description { font-size:clamp(1rem,1.35vw,1.28rem); }
+  .pmu-home .pmu-editorial-action { max-width:360px; }
+  .pmu-home .pmu-editorial-pause { padding-block:var(--section-space); }
+  .pmu-home .pmu-editorial-pause h3 { font-size:clamp(2rem,3.5vw,3.6rem); }
+  .pmu-home .pmu-expert-numbers { gap:32px; margin:40px 0; }
+  .pmu-home .pmu-expert-numbers dt { font-size:clamp(2.1rem,4.5vw,4.3rem); }
+  .pmu-home .pmu-expert-numbers dd { font-size:1rem; }
+  .pmu-home .pmu-expert-credentials { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; }
+  .pmu-home .pmu-expert-credentials > a { display:flex; flex-direction:column; padding-block:32px; }
+  .pmu-home .pmu-expert-credentials .pmu-credential-link { margin-top:auto; padding-top:18px; }
+  .pmu-home .pmu-expert-reviews { display:flex; align-items:center; gap:18px; }
+  .pmu-home .pmu-editorial-stage { min-height:clamp(640px,57vw,940px); background:#151413; }
+  .pmu-home .pmu-editorial-stage .pmu-editorial-image { width:56%; object-position:center 46%; }
+  .pmu-home .pmu-editorial-stage::before { background:linear-gradient(90deg,#151413 38%,transparent 65%); }
+  .pmu-home .pmu-editorial-followup { font-size:.95rem; padding-block:22px; }
+  .pmu-home .pmu-mobile-events { padding-block:44px var(--section-space); }
+  .pmu-home .pmu-events-list { margin-top:32px; }
+  .pmu-home .pmu-events-intro { font-size:1.04rem; }
+  .pmu-home .pmu-home-education .pmu-education-cover { height:100%; object-fit:cover; object-position:center; }
+  .pmu-home .pmu-education-cover-copy { padding:clamp(44px,6vw,110px) var(--home-gutter) clamp(44px,6vw,110px) 6vw; margin:0; }
+  .pmu-home .pmu-education-cover-copy h2,
+  .pmu-home .pmu-mobile-mission-copy h2 { font-size:clamp(2rem,3.7vw,4rem); }
+  .pmu-home .pmu-mobile-guide { padding-block:var(--section-space); }
+  .pmu-home .pmu-mobile-guide :is(h2,.pmu-home-kicker,p,a) { grid-column:1; }
+  .pmu-home .pmu-mobile-guide h2,
+  .pmu-home .pmu-mobile-gallery h2 { font-size:clamp(2rem,3.65vw,3.8rem); }
+  .pmu-home .pmu-mobile-gallery { padding-block:var(--section-space); }
+  .pmu-home .pmu-mobile-gallery-track figure { flex-basis:calc((100% - 16px) / 2); }
+  .pmu-home .pmu-mobile-mission { margin-top:0; }
+  .pmu-home .pmu-mobile-mission-copy { padding:64px var(--home-gutter) 64px 6vw; }
+  .pmu-home .pmu-mobile-mission > img { height:100%; max-height:800px; object-position:50% 28%; }
+  .pmu-home .pmu-home-booking { padding-block:var(--section-space); }
+  .pmu-home .pmu-home-booking h2 { font-size:clamp(2.3rem,4.2vw,4.5rem); }
+  .pmu-home .pmu-booking-phone strong { font-size:clamp(2rem,3.2vw,3.4rem); }
+  .pmu-home .pmu-booking-portrait { width:100%; margin:0; }
+  .pmu-home .pmu-booking-portrait img { max-height:780px; object-position:50% 32%; }
+  .pmu-home .pmu-home-booking-actions { margin-top:0; }
+  .pmu-home .pmu-home-booking .pmu-booking-location { margin-top:0; }
+}
+@media (min-width:940px) and (orientation:landscape), (min-width:1025px) {
+  .pmu-home .pmu-home-shell {
+    display:grid; grid-template-columns:minmax(0, .87fr) minmax(0,1.25fr); column-gap:5vw;
+  }
+  .pmu-home .pmu-home-shell > * { grid-column:1/-1; }
+  .pmu-home .pmu-home-shell > .pmu-mobile-reviews { grid-column:1; }
+  .pmu-home .pmu-home-shell > .pmu-mobile-brand-film { grid-column:2; }
+  .pmu-home .pmu-home-treatments { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .pmu-home .pmu-home-shell > #makijaz-permanentny { margin-top:12px; }
+  .pmu-home .pmu-mobile-mission,
+  .pmu-home .pmu-editorial-education { display:grid; grid-template-columns:1fr 1fr; align-items:center; }
+  .pmu-home .pmu-mobile-guide { display:grid; grid-template-columns:1fr 1fr; column-gap:6vw; }
+  .pmu-home .pmu-mobile-guide-links { grid-area:1 / 2 / 5; margin:0; align-self:center; }
+  .pmu-home .pmu-mobile-gallery-track { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .pmu-home .pmu-mobile-gallery-heading > p:last-child { display:none; }
+  body main.pmu-home .pmu-home-booking {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px 6vw;
+    align-content:center; align-items:center;
+  }
+  .pmu-home .pmu-booking-portrait { grid-column:1; grid-row:1/4; }
+  .pmu-home .pmu-home-booking > :not(.pmu-booking-portrait) { grid-column:2; }
+  .pmu-home .pmu-home-booking-copy { align-self:end; }
+  .pmu-home .pmu-booking-location { align-self:start; }
+}
+@media (min-width:641px) and (max-width:939px) and (orientation:landscape) {
+  .pmu-home .pmu-home-hero-actions { width:min(46%,356px); gap:8px; }
+  .pmu-home .pmu-home-hero-actions :is(.pmu-home-primary,.pmu-home-mobile-effects) { font-size:.8rem; padding-inline:8px; }
+  .pmu-home .pmu-editorial-panel { min-height:540px; }
+  .pmu-home .pmu-editorial-portrait .pmu-editorial-image { width:68%; }
+  .pmu-home .pmu-expert-credentials { grid-template-columns:1fr; gap:0; }
+  .pmu-home .pmu-mobile-mission-copy,.pmu-home .pmu-education-cover-copy { padding:48px var(--home-gutter); }
+  .pmu-home .pmu-home-booking { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .pmu-home .pmu-home-booking .pmu-booking-portrait { grid-column:1/-1; }
+}
+@media (min-width:641px) and (orientation:landscape) and (max-height:610px) {
+  .pmu-home .pmu-home-hero { padding-block:110px 24px; gap:14px; }
+  main.pmu-home .pmu-home-hero h1 { margin-bottom:14px; font-size:min(4.65vw,10svh); }
+  .pmu-home .pmu-home-hero .pmu-home-kicker { margin-bottom:12px; }
+  .pmu-home .pmu-home-scroll { display:none; }
+}

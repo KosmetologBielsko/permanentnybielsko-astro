@@ -4,7 +4,7 @@ main.pmu-gallery h1 > .gallery-desktop { color:inherit; }
 main.pmu-gallery h1 .bph-title-accent { color:var(--gallery-teal); }
 main.pmu-gallery .pmu-gallery-nav .gallery-category-label { color:inherit; font-size:inherit; }
 
-@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
+@media all {
   main.pmu-gallery { --gallery-gutter:24px; padding:0; background:#fff; }
   main.pmu-gallery .pmu-gallery-shell { width:100%; }
   main.pmu-gallery .gallery-mobile { display:block; }

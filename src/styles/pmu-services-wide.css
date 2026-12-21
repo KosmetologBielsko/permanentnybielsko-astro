@@ -1,0 +1,122 @@
+/* The mobile treatment pages already contain all the editorial text and carousels.
+   On a wide screen keep each story intact and use the extra space for its photograph. */
+@media (min-width:641px) and (orientation:landscape), (min-width:1025px) {
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) {
+    --service-inset:max(6vw, (100% - 1220px)/2);
+    --offer-gutter:var(--service-inset);
+    --brow-space:var(--service-inset);
+    --eye-space:var(--service-inset);
+    --lip-space:var(--service-inset);
+    --removal-gutter:var(--service-inset);
+  }
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro {
+    display:flex; align-items:center; background:#142c25; min-height:100svh;
+    padding:clamp(110px,13svh,190px) max(6vw,(100% - 1580px)/2) 48px;
+  }
+  .gift-campaign:not([hidden]) ~ main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro {
+    min-height:calc(100svh - 44px);
+  }
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro > figure {
+    inset:0 0 0 auto; width:60%; height:100%; margin:0; max-width:none;
+    mask-image:linear-gradient(to right,transparent,#000 38%);
+  }
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro::after {
+    background:linear-gradient(90deg,#142c25 15%,#142c25cc 39%,transparent 66%),linear-gradient(0deg,#142c2555,transparent 30%);
+  }
+  main.pmu-landing.pmu-offer-editorial .pmu-offer-hero-photo img {object-position:center 25%}
+  main.pmu-landing.pmu-removal .pmu-brows-hero-photo img {object-position:center 32%}
+  main.pmu-landing.pmu-lips .pmu-brows-hero-photo img {object-position:center 51%}
+  main.pmu-landing.pmu-eyes .pmu-brows-hero-photo img {object-position:center 45%}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro > div {max-width:min(51%,670px)}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro h1 {
+    font-size:clamp(38px,min(5.2vw,9svh),88px); text-wrap:initial;
+  }
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro .pmu-landing-kicker {font-size:clamp(11px,.88vw,14px)}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro p[class*="hero-lead"] {
+    max-width:42ch; font-size:clamp(16px,1.3vw,21px); line-height:1.55;
+  }
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro p[class*="hero-price"] {display:flex; align-items:baseline; gap:4px 14px; flex-wrap:wrap}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro p[class*="hero-price"] strong {font-size:clamp(18px,1.6vw,26px)}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro :is(p[class*="hero-price"] span,.pmu-offer-hero-byline) {font-size:14px}
+  main.pmu-landing.pmu-brows:not(.pmu-training) .pmu-brows-hero-actions {display:flex; gap:8px 24px; align-items:center; flex-wrap:wrap}
+  main.pmu-landing.pmu-removal .pmu-brows-hero-actions {display:grid; grid-template-columns:1fr; max-width:380px}
+  main.pmu-landing.pmu-offer-editorial .pmu-offer-hero-actions {max-width:480px}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro a {font-size:14px}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro a:focus-visible {outline-color:white}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) :is(.pmu-landing-callout,.pmu-landing-booking) {
+    display:grid; grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr); align-items:center; gap:12px 6%; padding-block:clamp(44px,6vw,92px);
+  }
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-callout > :not(.pmu-landing-links) {grid-column:1}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-callout > .pmu-landing-links {grid-column:2; grid-row:1 / span 3; margin-top:0}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-booking-actions {margin-top:0}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-booking h2 {font-size:clamp(36px,3.8vw,60px)}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-faq {padding-block:64px}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-faq > details summary {font-size:clamp(16px,1.25vw,19px)}
+  main.pmu-landing.pmu-offer-editorial .pmu-landing-treatment:not(#brwi-silky),
+  main.pmu-landing.pmu-offer-editorial .pmu-landing-expert,
+  main.pmu-landing.pmu-removal #ekspert-usuwanie-pmu {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 6%; align-items:center; padding:48px var(--service-inset);
+  }
+  main.pmu-landing.pmu-offer-editorial .pmu-landing-treatment-photo {
+    width:100%; grid-column:1; grid-row:1 / span 2;
+  }
+  main.pmu-landing.pmu-offer-editorial .pmu-offer-category-heading {grid-column:2; align-self:end; padding:0 0 22px}
+  main.pmu-landing.pmu-offer-editorial .pmu-offer-category-heading h3 {font-size:clamp(38px,4.4vw,68px)}
+  main.pmu-landing.pmu-offer-editorial .pmu-offer-category-copy {grid-column:2; align-self:start; padding:0}
+  main.pmu-landing.pmu-offer-editorial .pmu-offer-expert-cover {width:100%}
+  main.pmu-landing.pmu-offer-editorial .pmu-landing-expert > div,
+  main.pmu-landing.pmu-removal #ekspert-usuwanie-pmu > div {padding:0}
+  main.pmu-landing.pmu-offer-editorial .pmu-landing-process,
+  main.pmu-landing.pmu-offer-editorial .pmu-landing-qualification {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); align-items:start; gap:6%;
+  }
+  main.pmu-landing.pmu-offer-editorial .pmu-lead-form {margin-top:0}
+  main.pmu-landing.pmu-offer-editorial .pmu-landing-video {justify-self:center}
+  main.pmu-landing.pmu-offer-editorial .pmu-landing-steps li:first-child {padding-top:0}
+  main.pmu-landing.pmu-offer-editorial .pmu-offer-reviews {padding-block:46px}
+  main.pmu-landing.pmu-brows .brows-story-cover {
+    height:clamp(420px,42vw,690px); display:flex; justify-content:flex-end; background:#142c25;
+  }
+  main.pmu-landing.pmu-brows .brows-story-cover > img {width:60%; object-position:center 45%; mask-image:linear-gradient(to right,transparent,#000 40%)}
+  main.pmu-landing.pmu-brows .brows-story-cover::after {background:linear-gradient(90deg,#142c25 10%,#142c25ba 38%,transparent 64%)}
+  main.pmu-landing.pmu-brows .brows-story-overlay {top:50%; transform:translateY(-50%); bottom:auto; max-width:min(40%,500px)}
+  main.pmu-landing.pmu-brows .brows-story-overlay h3 {font-size:clamp(32px,3.8vw,60px)}
+  main.pmu-landing.pmu-brows .brows-story-description {padding-block:36px}
+  main.pmu-landing.pmu-brows :is(#zakres-ust,#zakres-kresek) > .pmu-landing-section-heading,
+  main.pmu-landing.pmu-removal #laser-remover > .pmu-landing-section-heading {max-width:none; padding-block:60px 32px}
+  main.pmu-landing.pmu-brows :is(.lips-story,.eyes-story) {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:5%; padding-inline:var(--service-inset);
+  }
+  main.pmu-landing.pmu-brows :is(.lips-story-cover,.eyes-story-cover) {display:contents}
+  main.pmu-landing.pmu-brows :is(.lips-story-cover,.eyes-story-cover) > img {grid-column:1; grid-row:1 / span 2; align-self:center}
+  main.pmu-landing.pmu-brows :is(.lips-story-overlay,.eyes-story-overlay) {align-self:end; padding:0}
+  main.pmu-landing.pmu-brows :is(.lips-story-description,.eyes-story-description) {align-self:start; padding:20px 0}
+  main.pmu-landing.pmu-brows :is(.lips-carousel,.eyes-carousel,.eyes-options) {grid-column:1 / -1; padding-inline:0; padding-top:40px}
+  main.pmu-landing.pmu-brows :is(.lips-carousel,.eyes-carousel) :is([class$="-top"],[class$="-rail"],[class$="-footer"]) {padding-inline:0; scroll-padding-inline:0}
+  main.pmu-landing.pmu-brows :is(.lips-carousel,.eyes-carousel,.brows-carousel) [class$="-controls"]:has(button:first-child:disabled):has(button:last-child:disabled) {display:none}
+  main.pmu-landing.pmu-brows .brows-carousel-rail {max-width:100%}
+  main.pmu-landing.pmu-removal #laser-remover .pmu-brows-methods {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6%; padding-inline:var(--service-inset);
+  }
+  main.pmu-landing.pmu-removal #laser-remover .pmu-brows-method {padding:0 0 56px; background:white}
+  main.pmu-landing.pmu-removal .removal-method-photo {width:100%; margin:0 0 32px}
+  main.pmu-landing.pmu-removal .removal-method-photo img {aspect-ratio:4/3; object-fit:contain}
+  main.pmu-landing.pmu-removal #cena-usuwania .pmu-brows-price {flex-direction:row; gap:6%}
+  main.pmu-landing.pmu-removal #cena-usuwania .pmu-brows-price > div {flex:1}
+}
+@media (min-width:641px) and (max-width:900px) and (orientation:landscape) {
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro {
+    padding-block:88px 24px;
+  }
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro > div {max-width:42vw}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) .pmu-landing-intro h1 {font-size:5.1vw}
+  main.pmu-landing.pmu-offer-editorial .pmu-offer-hero-actions a {font-size:13px; padding-inline:6px}
+  main.pmu-landing.pmu-offer-editorial .pmu-landing-treatment:not(#brwi-silky),
+  main.pmu-landing.pmu-offer-editorial .pmu-landing-expert,
+  main.pmu-landing.pmu-removal #ekspert-usuwanie-pmu {gap:0 4%}
+  main.pmu-landing.pmu-offer-editorial .pmu-offer-methods > a {flex-wrap:wrap}
+  main.pmu-landing.pmu-offer-editorial .pmu-offer-methods b {padding-left:0}
+  main.pmu-landing.pmu-removal #cena-usuwania .pmu-brows-price {flex-direction:column; gap:20px}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) :is(.pmu-landing-callout,.pmu-landing-booking) {display:block}
+  main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows):not(.pmu-training) :is(.pmu-landing-callout > .pmu-landing-links,.pmu-landing-booking-actions) {margin-top:24px}
+}

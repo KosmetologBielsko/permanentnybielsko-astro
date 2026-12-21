@@ -72,7 +72,23 @@ const isActive = (href: string) => (href.replace(/\/+$/, '') || '/') === current
       </div>
     </div>
   </dialog>
-  <noscript><nav class="bph-fallback" aria-label="Wszystkie strony"><a href="/">Strona główna</a>{[...serviceLinks,...exploreLinks].map(link => <a href={link.href}>{link.label}</a>)}</nav><style>.bph-menu-toggle{display:none!important}</style></noscript>
+  <noscript><nav class="bph-fallback" aria-label="Wszystkie strony"><a href="/">Strona główna</a>{[...serviceLinks,...exploreLinks].map(link => <a href={link.href}>{link.label}</a>)}</nav><style>.bph-menu-toggle{display:none!important}
+/* Header.astro — keep the 65 px bar and open the phone menu as a side panel. */
+@media (min-width:641px) and (orientation:landscape), (min-width:1025px) {
+  .bph-header .bph-header-shell {
+    width:100%; padding-inline:max(4vw, calc((100% - 1440px) / 2));
+    gap:16px;
+  }
+  .bph-header .bph-header-shell .bph-booksy { padding-inline:24px; font-size:.875rem; }
+  .bph-header .bph-menu {
+    --menu-gutter:clamp(28px,3vw,44px);
+    inset:0 0 0 auto; inline-size:min(480px,100%); max-inline-size:100%;
+  }
+  .bph-header .bph-phone-nav :is(a,summary):hover { color:#126b65; }
+  .bph-header .bph-menu-head button { display:grid; place-items:center; padding:0; }
+  .bph-header .bph-menu-head button:hover { background:#f1f4f1; }
+}
+</style></noscript>
 </header>
 <script>import '../scripts/site-header';</script>
 <style>
@@ -110,8 +126,8 @@ const isActive = (href: string) => (href.replace(/\/+$/, '') || '/') === current
   .bph-fallback{display:flex;flex-wrap:wrap;gap:6px 16px;max-height:180px;overflow:auto;background:#fff;pointer-events:auto;padding:12px}.bph-fallback a{min-height:44px;display:flex;align-items:center}
   .bph-header-mobile,.bph-menu-social-icon{display:none}
   .bph-phone-content,.bph-phone-actions{display:none}
-  @media(max-width:1179px){.bph-header-shell{grid-template-columns:minmax(0,1fr) auto auto;gap:12px}.bph-desktop{display:none}.bph-menu-toggle{display:inline-flex}}
-  @media (max-width:640px), (max-width:1024px) and (orientation:portrait){
+  .bph-desktop{display:none}.bph-menu-toggle{display:inline-flex}
+  @media all{
     .bph-header{top:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.015em}
     .bph-header .bph-header-mobile{display:block}
     .bph-header .bph-header-desktop,.bph-header-shell .bph-header-arrow{display:none}

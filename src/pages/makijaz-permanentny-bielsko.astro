@@ -10,6 +10,7 @@ import expertPortrait from "../assets/pmu-12/boguslawa-herda-doswiadczenie.webp"
 import media from "../data/pmu-media-library.json";
 import "../styles/pmu-landing.css";
 import "../styles/pmu-offer-mobile.css";
+import "../styles/pmu-services-wide.css";
 import mobileHero from "../../public/images/portret-boguslawa-herda-naturalny-pmu.webp";
 import mobileExpert from "../assets/poradnik/seria-04/gabinet26.webp";
 const booksyUrl =
@@ -236,7 +237,7 @@ const steps = [
         <div class="pmu-landing-treatments">{treatments.map(item => <article class="pmu-landing-treatment" id={item.id}>
           {item.id !== "brwi-silky" && <header class="pmu-offer-mobile pmu-offer-category-heading"><span>{item.id === "brwi-cien" ? "01" : item.id === "usta-pmu" ? "02" : "03"}</span><h3>{item.id === "brwi-cien" ? "Brwi" : item.id === "usta-pmu" ? "Usta" : "Kreski"}<small>{item.id === "brwi-cien" ? "Kształt, który porządkuje rysy." : item.id === "usta-pmu" ? "Kolor, który wydobywa urodę." : "Spojrzenie z wyraźną oprawą."}</small></h3></header>}
           <a class="pmu-landing-treatment-photo" href={item.href} aria-label={item.id === "brwi-cien" ? "Poznaj makijaż permanentny brwi" : item.cta}>
-            <img class={item.id === "brwi-cien" ? "pmu-offer-desktop" : undefined} src={item.photo.thumb} srcset={item.photo.srcset} sizes="(max-width:1024px) 100vw, 260px" width={item.photo.width} height={item.photo.height} alt={item.alt} loading="lazy" decoding="async" />
+            <img class={item.id === "brwi-cien" ? "pmu-offer-desktop" : undefined} src={item.photo.thumb} srcset={item.photo.srcset} sizes="(max-width:1024px) 100vw, 600px" width={item.photo.width} height={item.photo.height} alt={item.alt} loading="lazy" decoding="async" />
             {item.id === "brwi-cien" && <img class="pmu-offer-mobile" src={media.silky[2].thumb} srcset={media.silky[2].srcset} sizes="100vw" width={1122} height={1402} alt="Brwi Silky — zbliżenie pigmentowanych włosków i naturalnej oprawy oka" loading="lazy" decoding="async"/>}
           </a>
           <div class="pmu-landing-treatment-copy pmu-offer-desktop"><p class="pmu-landing-kicker">{item.kicker}</p><h3>{item.title}</h3><p>{item.text}</p><strong class="pmu-landing-treatment-price">{item.price}</strong><a href={item.href}>{item.cta} <span aria-hidden="true">→</span></a></div>

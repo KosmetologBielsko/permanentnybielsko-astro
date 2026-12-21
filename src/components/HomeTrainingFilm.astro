@@ -29,7 +29,5 @@ const poster = '/video/szkolenia-pmu-boguslawa-herda-trener-long-time-liner-post
       if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) close();
     });
     video.addEventListener('error', () => { status.hidden = false; });
-    const mobile = window.matchMedia('(max-width:640px), (max-width:1024px) and (orientation:portrait)');
-    mobile.addEventListener('change', () => { if (!mobile.matches && dialog.open) close(); });
   }
 </script>

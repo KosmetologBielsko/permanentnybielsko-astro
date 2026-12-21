@@ -1,5 +1,5 @@
 .reader-cover, .reader-portrait, .reader-reading {display:none}
-@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
+@media all {
  :is(.expert-article-page,.price-guide-page,.eye-guide-page,.heal-page):has(.guide-reader) {overflow:visible}
  main.guide-reader:is(.pmu-guide-v3,.pmu-guide) {
    --guide-ink:#262121; --guide-muted:#534f4f; --guide-teal:#126b65; --guide-line:#dedfde;

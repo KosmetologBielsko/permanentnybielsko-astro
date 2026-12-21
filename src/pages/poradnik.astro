@@ -19,10 +19,11 @@ import eyePhoto from "../assets/poradnik/seria-01/kreska-subtelna.webp";
 import "../styles/guide-hub.css";
 import "../styles/guide-events.css";
 import "../styles/pmu-guide-mobile.css";
+import "../styles/pmu-guides-wide.css";
 import { jakartaEvent, jakartaMedia } from "../data/guide-events";
 
 const booksyUrl = "https://booksy.com/pl-pl/104871_boguslawa-herda-permanentny-make-up_salon-kosmetyczny_12680_bielsko-biala";
-const heroWidths = [480, 800];
+const heroWidths = [480, 800, 1122];
 const heroImages = await Promise.all(heroWidths.map(width => getImage({ src: guidePortrait, width, format: "webp", quality: 85 })));
 const transparentPixel = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
 const pageUrl = "https://www.permanentnybielsko.com/poradnik/";
@@ -179,7 +180,7 @@ const structuredData = [
         <div class="hub-intro-grid">
           <div class="hub-intro-copy">
             <picture class="hub-mobile hub-hero-photo">
-              <source media="(max-width:640px), (max-width:1024px) and (orientation:portrait)" srcset={heroImages.map((image, index) => `${image.src} ${heroWidths[index]}w`).join(", ")} sizes="100vw" />
+              <source srcset={heroImages.map((image, index) => `${image.src} ${heroWidths[index]}w`).join(", ")} sizes="100vw" />
               <img src={transparentPixel} alt="Bogusława Herda w białej koszuli — autorka poradnika makijażu permanentnego" width={guidePortrait.width} height={guidePortrait.height} loading="eager" fetchpriority="high" decoding="async" />
             </picture>
             <p class="hub-kicker"><span class="hub-desktop">Wiedza i praktyka · Bielsko-Biała</span><span class="hub-mobile">Bogusława Herda · Poradnik PMU</span></p>

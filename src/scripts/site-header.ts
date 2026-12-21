@@ -6,8 +6,6 @@ const services = header?.querySelector<HTMLDetailsElement>('[data-services-menu]
 
 if (header && button && dialog && closeButton && !header.dataset.ready) {
   header.dataset.ready = 'true';
-  const desktop = window.matchMedia('(min-width: 1180px)');
-  const mobile = window.matchMedia('(max-width:640px), (max-width:1024px) and (orientation:portrait)');
   let htmlOverflow = '';
   let bodyOverflow = '';
   const closeMenu = () => { if (dialog.open) dialog.close(); };
@@ -28,7 +26,7 @@ if (header && button && dialog && closeButton && !header.dataset.ready) {
     button.setAttribute('aria-label', 'Otwórz menu');
     document.documentElement.style.overflow = htmlOverflow;
     document.body.style.overflow = bodyOverflow;
-    (desktop.matches ? header.querySelector<HTMLAnchorElement>('.bph-logo') : button)?.focus({ preventScroll: true });
+    button.focus({ preventScroll: true });
   });
   dialog.addEventListener('cancel', event => { event.preventDefault(); closeMenu(); });
   dialog.addEventListener('click', event => {
@@ -37,8 +35,6 @@ if (header && button && dialog && closeButton && !header.dataset.ready) {
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeMenu();
   });
   dialog.querySelectorAll('a[href]').forEach(link => link.addEventListener('click', closeMenu));
-  desktop.addEventListener('change', () => { closeMenu(); if (services) services.open = false; });
-  mobile.addEventListener('change', () => { closeMenu(); if (services) services.open = false; });
   document.addEventListener('click', event => {
     if (services && event.target instanceof Node && !services.contains(event.target)) services.open = false;
   });

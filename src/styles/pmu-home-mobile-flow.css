@@ -1,6 +1,6 @@
 /* Homepage reading order and conversion details for phones and portrait tablets only. */
 .pmu-home .pmu-home-old-pmu > .pmu-mobile-old-pmu { display:none; }
-@media (max-width:640px), (max-width:1024px) and (orientation:portrait) {
+@media all {
   .pmu-home .pmu-home-nav,
   .pmu-home .pmu-home-film,
   .pmu-home .pmu-home-price-note,

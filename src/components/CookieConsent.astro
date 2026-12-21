@@ -101,6 +101,28 @@
     .cookie-consent__text { font-size: 12px; }
     .cookie-consent__button { width: 100%; }
   }
+
+/* Keep the initial notice to the right of the page actions, with all choices available. */
+@media (min-width:641px) and (orientation:landscape), (min-width:1025px) {
+  [data-cookie-consent].cookie-consent {
+    max-height:calc(100dvh - 40px); overflow:auto;
+  }
+  [data-cookie-consent].cookie-consent:has([data-cookie-settings][hidden]) {
+    display:grid; grid-template-columns:1fr 1fr; gap:0 6px;
+    width:min(390px,48vw); right:16px; bottom:16px; padding:0 12px 12px; border-radius:16px;
+  }
+  [data-cookie-consent]:has([data-cookie-settings][hidden]) :is(.cookie-consent__content,.cookie-consent__actions) { display:contents; }
+  [data-cookie-consent]:has([data-cookie-settings][hidden]) .cookie-consent__title {
+    grid-area:1 / 1 / 2 / -1; align-self:center; margin:0; padding-right:86px; font-size:14px;
+  }
+  [data-cookie-consent]:has([data-cookie-settings][hidden]) [data-cookie-customize] {
+    grid-area:1 / 1 / 2 / -1; width:auto; justify-self:end; padding:0 4px;
+  }
+  [data-cookie-consent]:has([data-cookie-settings][hidden]) .cookie-consent__text {
+    grid-column:1 / -1; font-size:12px; line-height:1.4; margin:0 0 10px;
+  }
+  [data-cookie-consent]:has([data-cookie-settings][hidden]) :is([data-cookie-reject],[data-cookie-accept]) { padding-inline:4px; }
+}
 </style>
 
 <script>
