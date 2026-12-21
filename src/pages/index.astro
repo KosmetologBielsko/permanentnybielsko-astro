@@ -254,4 +254,23 @@ const destinations = [
     </div>
   </main>
   <Footer />
+
+  <script>
+    const hero = document.querySelector<HTMLElement>(".pmu-home-hero");
+    const notice = document.querySelector<HTMLElement>("[data-cookie-consent]");
+    const settings = notice?.querySelector<HTMLElement>("[data-cookie-settings]");
+
+    // Only the initial notice shares the first screen. Its height changes as text wraps.
+    if (hero && notice && settings && "ResizeObserver" in window) {
+      new ResizeObserver(() => {
+        const visible = !notice.hidden && settings.hidden;
+        hero.toggleAttribute("data-privacy-notice", visible);
+        if (visible) {
+          hero.style.setProperty("--notice-height", notice.offsetHeight + "px");
+        } else {
+          hero.style.removeProperty("--notice-height");
+        }
+      }).observe(notice, { box: "border-box" });
+    }
+  </script>
 </Layout>
