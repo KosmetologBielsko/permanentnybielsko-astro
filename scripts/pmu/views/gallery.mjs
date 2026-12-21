@@ -23,7 +23,7 @@ export default function gallery({main,t,url,esc,byClass,replace}){
   const galleryLink=t('Przeglądaj galerię','Browse gallery','Prohlédnout galerii');
   const grid=t('Widok siatki','Grid view','Mřížka');
   replace(intro,`<section class="rg" aria-labelledby="galeria-tytul">
-    <p class="rg-label">${t('Prace Bogusławy Herdy','Work by Bogusława Herda','Práce Bogusławy Herdy')}</p>
+    <p class="rg-label">${t('Prace Bogusławy Herda','Work by Bogusława Herda','Práce Bogusławy Herda')}</p>
     <h1 id="galeria-tytul">${heading}</h1>
     <a class="rg-fallback" href="#galeria-skroty">${galleryLink} ↓</a>
     <div hidden class="rg-tools" role="group" aria-label="${t('Wybierz kategorię','Choose a category','Vyberte kategorii')}">

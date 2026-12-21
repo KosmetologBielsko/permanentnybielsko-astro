@@ -35,7 +35,7 @@ export default function tones({main,t,url,esc,tag,byClass,before,set}){
     <div class="bh-tones-copy">
       <a class="bh-tones-back" href="${url('/poradnik/')}">← &nbsp; ${t('Poradnik PMU','PMU guide','Průvodce PMU')}</a>
       <p class="bh-tones-title" id="bh-tones-title">${t('Jaki róż <span>masz na myśli?</span>','Which pink <span>do you have in mind?</span>','Jakou růžovou <span>máte na mysli?</span>')}</p>
-      <p>${t('Wybierz odcień i obejrzyj inną pracę Bogusławy Herdy.','Choose a shade to see another example of Bogusława Herda’s work.','Vyberte odstín a prohlédněte si další práci Bogusławy Herdy.')}</p>
+      <p>${t('Wybierz odcień i obejrzyj inną pracę Bogusławy Herda.','Choose a shade to see another example of Bogusława Herda’s work.','Vyberte odstín a prohlédněte si další práci Bogusławy Herda.')}</p>
       <div class="bh-tones-options" role="radiogroup" aria-label="${t('Odcień ust','Lip shade','Odstín rtů')}">${swatches}</div>
       <div class="bh-tones-tip" aria-live="polite" aria-atomic="true">${tips}</div>
       <p class="bh-tones-note">${t('To zdjęcia różnych realizacji. Odcień na ekranie jest orientacyjny.','The photos show different clients. Colours on screen are approximate.','Fotografie zachycují různé klientky. Odstín na obrazovce je orientační.')}</p>
