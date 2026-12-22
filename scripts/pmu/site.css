@@ -215,3 +215,116 @@ main .bh-contact .bh-intro h2 {text-wrap:balance}
 }
 main .bh-block:is(.bh-home,.bh-hub,.bh-contact) {scroll-margin-top:90px}
 main .bh-story .bh-part {scroll-margin-top:90px}
+
+/* Section spacing across the localised templates. */
+main.pmu-home .pmu-mobile-guide { padding-bottom:clamp(40px,6vw,60px) }
+main.pmu-home #galeria-home { padding-top:clamp(40px,6vw,60px) }
+main.guide-reader .guide-help:has(+ .bh-beauty) .guide-assistant { padding-block:24px }
+
+main.pmu-contact #kontakt-dojazd { padding-bottom:clamp(32px,5vw,56px) }
+main.pmu-contact .pmu-contact-shell .pmu-contact-message { padding-block:clamp(32px,5vw,56px) }
+main.pmu-contact .pmu-contact-shell .pmu-contact-faq { padding-top:clamp(32px,5vw,56px) }
+@media (max-width:939px) {
+  main.pmu-contact:has(.pmu-contact-shell > .bh-block.bh-contact) { padding-bottom:0 }
+}
+
+/* Match the space below the two horizontal card groups to the next section. */
+@media (max-width: 640px) {
+  main.guide-reader #etapy .scenario-scroll > article,
+  main.guide-reader #proces .process-scroll > article { padding: 16px 18px; }
+
+  main.guide-reader #etapy .scenario-scroll,
+  main.guide-reader #proces .process-scroll { padding-bottom: 8px; }
+
+  main.guide-reader #etapy:has(+ #przyczyny),
+  main.guide-reader #proces:has(+ #nowe-brwi) { margin-bottom: 12px; }
+
+  main.guide-reader #etapy + #przyczyny,
+  main.guide-reader #proces + #nowe-brwi { padding-top: 16px; }
+
+  main.guide-reader #etapy + #przyczyny > .container,
+  main.guide-reader #proces + #nowe-brwi > .new-brows-panel { margin-top: 0; padding-top: 20px; }
+}
+
+/* Allow for the seasonal strip after the notice closes. */
+@media (max-width: 640px) {
+  body:not(:has([data-cookie-consent]:not([hidden]))) .gift-campaign:not([hidden]) ~ main.pmu-landing:is(.pmu-offer-editorial, .pmu-lips, .pmu-eyes, .pmu-removal, .pmu-training) .pmu-landing-intro,
+  body:not(:has([data-cookie-consent]:not([hidden]))) .gift-campaign:not([hidden]) ~ main.pmu-contact .pmu-contact-copy {
+    min-height: calc(100svh - 44px);
+  }
+  body:not(:has([data-cookie-consent]:not([hidden]))) .gift-campaign:not([hidden]) ~ main.pmu-training .pmu-landing-intro {
+    padding-top: clamp(296px, 100svh - 414px, 430px);
+  }
+  body:not(:has([data-cookie-consent]:not([hidden]))) .gift-campaign:not([hidden]) ~ main.pmu-contact .contact-hero-actions {
+    margin-top: 16px;
+    gap: 8px;
+  }
+}
+
+/* Leave the booking row clear of the initial notice. Do not compact the settings dialog. */
+@media (max-width:560px) and (min-height:740px) {
+  main:is(.pmu-offer-editorial,.pmu-brows,.pmu-price) ~ [data-cookie-consent].cookie-consent:has([data-cookie-settings][hidden]) {
+    padding:8px clamp(6px,15vw - 42px,12px) 4px;
+    & .cookie-consent__actions { margin-top:6px; row-gap:0 }
+    & :is([data-cookie-accept],[data-cookie-reject]) { padding:4px }
+  }
+  body:has([data-cookie-consent]:not([hidden]) [data-cookie-settings][hidden]) {
+    --pmu-notice-space:calc(198px + env(safe-area-inset-bottom));
+
+    & .gift-campaign:not([hidden]) ~ main { --pmu-promo-space:44px }
+    & main.pmu-landing:is(.pmu-offer-editorial,.pmu-brows) .pmu-landing-intro {
+      min-height:calc(100svh - var(--pmu-promo-space, 0px) - var(--pmu-notice-space) + 10px);
+      padding-block:clamp(142px,100svh - 636px,300px) 14px;
+      & h1 { margin-bottom:10px }
+      & :is(.pmu-offer-hero-actions,.pmu-brows-hero-actions,.training-hero-actions) { margin-top:12px }
+      & :is(.pmu-lips-hero-price,.pmu-eyes-hero-price,.pmu-service17-hero-price,.pmu-offer-hero-byline) { margin-top:8px }
+      & .pmu-offer-scroll { margin-top:4px }
+    }
+    & main.pmu-offer-editorial:lang(cs) .pmu-landing-intro {
+      padding-top:clamp(130px,100svh - 658px,290px);
+      & .pmu-offer-hero-photo { margin-top:-8svh }
+    }
+
+    /* Budget the space above the controls according to the remaining viewport. */
+    & main.pmu-brows .bh-optic {
+      min-height:calc(100svh - var(--bh-campaign) - var(--pmu-notice-space));
+      --bh-space:calc(100svh - var(--bh-top) - var(--bh-campaign) - var(--pmu-notice-space));
+      & .bh-optic-photo { max-height:clamp(135px,var(--bh-space) - 332px,39svh) }
+      & .bh-optic-text { padding-block:12px }
+      & :is(.bh-optic-actions,.bh-optic-price) { margin-top:10px }
+      & .bh-optic-hint { margin-left:min(21vw,50vw - 93px) }
+      &:lang(en) .bh-optic-photo { max-height:clamp(135px,var(--bh-space) - 362px,39svh) }
+      &:lang(en) :is(h1,.bh-optic-switch) { margin-bottom:6px }
+      @media (max-height:790px) {
+        & :is(h1,.bh-optic-switch,.bh-optic-label) { margin-bottom:4px }
+        & .bh-optic-text { padding-top:8px }
+      }
+    }
+    & main.pmu-price .vp {
+      --vp-gap:10px;
+      & .vp-body { padding-top:12px }
+      & h1 { margin-bottom:10px }
+      & h1 span { margin-bottom:7px }
+      & .vp-art { max-height:clamp(95px,100svh - 722px - env(safe-area-inset-bottom),21svh) }
+      & .vp-address { margin-right:min(29vw,100vw - 220px) }
+      @media (max-height:790px) {
+        --vp-gap:6px;
+        & .vp-body { padding-top:8px }
+        & .vp-art { max-height:clamp(68px,100svh - 672px,95px) }
+        & .vp-trip { padding-block:5px }
+        & h1 { margin-bottom:6px }
+      }
+    }
+  }
+}
+@media (min-width:1025px) and (max-height:940px) {
+  main.pmu-price ~ [data-cookie-consent].cookie-consent:has([data-cookie-settings][hidden]) {
+    margin-right:calc(100vw - 422px); margin-bottom:68px
+  }
+  body:has([data-cookie-consent]:not([hidden]) [data-cookie-settings][hidden]) main.pmu-brows .bh-optic {
+    & .bh-optic-text { padding-block:20px; margin-bottom:156px }
+    & h1, & .bh-optic-switch { margin-bottom:10px }
+    & .bh-optic-reason { min-height:0 }
+    & :is(.bh-optic-actions,.bh-optic-price) { margin-top:12px }
+  }
+}
