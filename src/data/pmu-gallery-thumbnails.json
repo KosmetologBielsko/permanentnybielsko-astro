@@ -886,5 +886,41 @@
     "height": 1672,
     "thumb": "/images/galeria-10/usta/usta-27-480.webp",
     "srcset": "/images/galeria-10/usta/usta-27-240.webp 240w, /images/galeria-10/usta/usta-27-480.webp 480w, /images/galeria-10/usta/usta-27-800.webp 800w"
+  },
+  "/images/galeria-10/silky/silky-21.webp": {
+    "width": 736,
+    "height": 920,
+    "thumb": "/images/galeria-10/silky/silky-21-360.webp",
+    "srcset": "/images/galeria-10/silky/silky-21-360.webp 360w, /images/galeria-10/silky/silky-21.webp 736w"
+  },
+  "/images/galeria-10/silky/silky-22.webp": {
+    "width": 492,
+    "height": 615,
+    "thumb": "/images/galeria-10/silky/silky-22-360.webp",
+    "srcset": "/images/galeria-10/silky/silky-22-360.webp 360w, /images/galeria-10/silky/silky-22.webp 492w"
+  },
+  "/images/galeria-10/silky/silky-23.webp": {
+    "width": 620,
+    "height": 775,
+    "thumb": "/images/galeria-10/silky/silky-23-360.webp",
+    "srcset": "/images/galeria-10/silky/silky-23-360.webp 360w, /images/galeria-10/silky/silky-23.webp 620w"
+  },
+  "/images/galeria-10/silky/silky-24.webp": {
+    "width": 736,
+    "height": 920,
+    "thumb": "/images/galeria-10/silky/silky-24-360.webp",
+    "srcset": "/images/galeria-10/silky/silky-24-360.webp 360w, /images/galeria-10/silky/silky-24.webp 736w"
+  },
+  "/images/galeria-10/silky/silky-25.webp": {
+    "width": 736,
+    "height": 920,
+    "thumb": "/images/galeria-10/silky/silky-25-360.webp",
+    "srcset": "/images/galeria-10/silky/silky-25-360.webp 360w, /images/galeria-10/silky/silky-25.webp 736w"
+  },
+  "/video/brwi-silky-portret-poster.webp": {
+    "width": 392,
+    "height": 490,
+    "thumb": "/video/brwi-silky-portret-poster.webp",
+    "srcset": "/video/brwi-silky-portret-poster.webp 392w"
   }
 }

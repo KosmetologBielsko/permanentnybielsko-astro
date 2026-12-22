@@ -33,7 +33,44 @@ export const trainingGalleryImages = [
   },
 ];
 
+// Keep the service-page selections in pmu-media-library in their original order.
+const latestSilky = [
+  {
+    src: "/images/galeria-10/silky/silky-21.webp",
+    alt: "Brwi Silky w pełnym portrecie klientki z ciemnymi lokami",
+    caption: "Brwi Silky w pełnym kadrze",
+    badge: "Nowość",
+  },
+  {
+    src: "/images/galeria-10/silky/silky-22.webp",
+    alt: "Zbliżenie brwi Silky od nasady po zwężającą się końcówkę nad okiem",
+    caption: "Łuk brwiowy z bliska",
+  },
+  {
+    src: "/images/galeria-10/silky/silky-23.webp",
+    alt: "Pojedyncze linie pigmentacji Silky przy nasadzie i wzdłuż łuku brwi",
+    caption: "Kierunek włosków",
+  },
+  {
+    src: "/images/galeria-10/silky/silky-24.webp",
+    alt: "Obie brwi po pigmentacji metodą włosa maszynowego, ujęcie z góry",
+    caption: "Kształt obu brwi",
+  },
+  {
+    src: "/images/galeria-10/silky/silky-25.webp",
+    alt: "Efekt metody Silky na uśmiechniętej twarzy klientki",
+    caption: "Brwi podczas uśmiechu",
+  },
+];
+const previousCover = mediaLibrary.silky[2];
+
 export const videoGalleryItems = [
+  {
+    src: "/video/brwi-silky-portret.mp4",
+    poster: "/video/brwi-silky-portret-poster.webp",
+    title: "Brwi Silky w ruchu",
+    badge: "Nowość",
+  },
   {
     src: "/video/brwi-permanentne-silky-zblizenie-bez-dzwieku.mp4",
     poster: "/video/brwi-permanentne-silky-zblizenie-poster.webp",
@@ -70,7 +107,8 @@ export const sections = [
   {
     id: "galeria-silky", label: "Silky · włos maszynowy", title: "Silky Hairstroke Brows. Włos maszynowy.",
     text: "Autorska technika Bogusławy Herda. Pigmentowane linie odtwarzają kierunek i układ włosków — zobacz zbliżenia oraz efekt w szerszym kadrze.",
-    items: mediaLibrary.silky, serviceHref: "/makijaz-permanentny-brwi/", serviceLabel: "Poznaj brwi Silky",
+    items: [...latestSilky, previousCover, ...mediaLibrary.silky.filter(photo => photo !== previousCover)],
+    serviceHref: "/makijaz-permanentny-brwi/", serviceLabel: "Poznaj brwi Silky",
   },
   {
     id: "galeria-brwi", label: "Brwi · metoda cienia", title: "Brwi metodą cienia. Miękki kolor i kształt.",
@@ -133,7 +171,7 @@ export const structuredData = [
     name: pageTitle,
     description: pageDescription,
     inLanguage: "pl-PL",
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-22",
     isPartOf: {
       "@id": "https://www.permanentnybielsko.com/#website",
     },
@@ -143,7 +181,7 @@ export const structuredData = [
     primaryImageOfPage: {
       "@type": "ImageObject",
       url:
-        `https://www.permanentnybielsko.com${mediaLibrary.silky[2].src}`,
+        `https://www.permanentnybielsko.com${latestSilky[0].src}`,
     },
   },
   {
