@@ -136,27 +136,3 @@ main.pmu-gallery .rg-info p{margin:18px 0;font-size:17px}
 }
 @media(max-width:336px){.rg-tools button{padding-inline:5px}}
 @media(prefers-reduced-motion:reduce){.rg-photos img{transition:none}}
-
-/* The first photo and clip share a small label outside the brow line. */
-.pmu-gallery .rg-photos .pmu-gallery-badge,
-#galeria-silky .pmu-gallery-badge,
-#galeria-wideo .pmu-gallery-badge{
-  position:absolute;z-index:2;display:inline-flex;align-items:center;justify-content:center;
-  top:15px;left:15px;padding:8px 13px;border-radius:20px;line-height:1;
-  background:#fff9ed;color:#153a33;font-size:13px;font-weight:720;letter-spacing:0;
-  box-shadow:0 2px 6px #122c2312;pointer-events:none
-}
-.pmu-gallery .rg-photos .pmu-gallery-badge{
-  top:9%;left:50%;transform:translateX(-50%);padding:5px 10px;font-size:clamp(11px,1vw,15px)
-}
-.pmu-gallery .rg-grid .rg-photos .pmu-gallery-badge{transform:none;left:7px;top:7px;padding:5px 9px}
-.pmu-gallery .rg-photos .is-saved .pmu-gallery-badge{display:none}
-.rg-stage:not(.rg-grid) .rg-photos button[data-id=b21] img{object-position:center 72%}
-@media(max-width:600px){
-  .pmu-gallery .rg-grid .rg-photos .pmu-gallery-badge{left:5px;top:5px;font-size:10px;padding:4px 7px}
-}
-#galeria-wideo .gallery-featured-video .pmu-gallery-video-label{
-  display:inline-flex;align-items:center;gap:8px;line-height:1;font-size:13px;font-weight:650;
-  padding:11px 15px;border-radius:22px;background:#fff9ed;color:#153a33
-}
-#galeria-wideo .gallery-featured-video .pmu-gallery-video-label svg{width:12px;height:12px}

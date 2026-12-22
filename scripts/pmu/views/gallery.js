@@ -24,8 +24,7 @@
   // Use the same source IDs in all languages and in both gallery dialogs.
   const key='bh.gallery.favourites.v1';
   const picks=new Map();
-  const browLead=['b21','b22','b23','b24','b25','b1'];
-  const order='b21 u7 k8 b4 c6 u23 b14 k3 u13 b12 c3 k1 b1 b22 b23 b24 b25 b8 u26 b2 k4 b19 u27 c12 k5 b10 u4 b16 k12 c14 b7 k15 c1 u1 b6 c8 u9 b3';
+  const order='b1 u7 k8 b4 c6 u23 b14 k3 u13 b12 c3 k1 b8 u26 b2 k4 b19 u27 c12 k5 b10 u4 b16 k12 c14 b7 k15 c1 u1 b6 c8 u9 b3';
   for(const id of order.split(' ').concat([...media.keys()])) {
     const item=media.get(id);
     if(item)picks.set(id,{...item,id});
@@ -114,8 +113,6 @@
     image.srcset=item.img.srcset;
     image.src=item.img.src;
     btn.append(image,saved.querySelector('svg').cloneNode(true));
-    const badge=item.anchor.querySelector('.pmu-gallery-badge');
-    if(badge)btn.append(badge.cloneNode(true));
     btn.onclick=e=>{if(!e.detail||performance.now()>=blockedUntil)show(number)};
     return btn;
   }
@@ -203,10 +200,6 @@
     area=filters.some(b=>b.dataset.area===next)?next:'all';
     filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.area===area)));
     photos=area==='saved'?[...likes].map(id=>picks.get(id)):portfolio.filter(item=>area==='all'||item.area===area);
-    if(area==='brwi'){
-      const lead=browLead.map(id=>picks.get(id)).filter(Boolean);
-      photos=lead.concat(photos.filter(item=>!browLead.includes(item.id)));
-    }
     const top=keep?box.scrollTop:0;
     scroll=goal=index=0;
     paint();box.scrollTop=top;

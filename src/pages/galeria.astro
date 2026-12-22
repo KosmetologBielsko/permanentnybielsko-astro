@@ -14,7 +14,7 @@ import "../styles/pmu-about-wide.css";
 const desktopPreviewCount = 6;
 const heroPhoto = thumbnails["/images/galeria-10/silky/silky-12.webp"];
 const mobileCategories: Record<string, { title: string; text: string; price?: string; cover?: string }> = {
-  "galeria-silky": { title: "Brwi metodą włoskową (Silky)", text: "Bogusława Herda rysuje pojedyncze włoski zgodnie z kierunkiem wzrostu brwi. Zobacz efekt z bliska i w szerszym kadrze.", price: "price-group-1" },
+  "galeria-silky": { title: "Brwi metodą włoskową (Silky)", cover: "/images/galeria-10/silky/silky-03.webp", text: "Bogusława Herda rysuje pojedyncze włoski zgodnie z kierunkiem wzrostu brwi. Zobacz efekt z bliska i w szerszym kadrze.", price: "price-group-1" },
   "galeria-brwi": { title: "Brwi metodą cienia", cover: "/images/galeria-10/cien/cien-04.webp", text: "Brwi metodą cienia — od delikatnego podkreślenia po mocniejsze nasycenie. Naturalne włoski pozostają częścią brwi.", price: "price-group-1" },
   "galeria-kreski": { title: "Kreski", text: "Subtelna linia rzęs, wyraźniejszy kontur i miękkie wykończenie. Przyjrzyj się detalom.", price: "price-group-2" },
   "galeria-usta": { title: "Usta", text: "Odcienie, kontur i proporcje. Zobacz zbliżenia oraz kompozycje pokazujące usta w kontekście twarzy.", price: "price-group-3" },
@@ -107,19 +107,9 @@ const photoSizes = (large: boolean) => `(max-width: 640px) ${large ? "calc(100vw
         <div class="pmu-gallery-video-grid">
           {videoGalleryItems.map((video) => {
             const media = thumbnails[video.poster as keyof typeof thumbnails];
-            return <figure class:list={["pmu-gallery-video-card", { "gallery-featured-video": !!video.badge }]}><a href={video.src} target="_blank" rel="noopener" data-pmu-video data-media-caption={video.title} data-media-poster={video.poster} aria-label={`Odtwórz film: ${video.title}`}>
+            return <figure class="pmu-gallery-video-card"><a href={video.src} target="_blank" rel="noopener" data-pmu-video data-media-caption={video.title} data-media-poster={video.poster} aria-label={`Odtwórz film: ${video.title}`}>
               <img src={media.thumb} srcset={media.srcset} sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 900px) calc((100vw - 74px) / 2), 353px" width={media.width} height={media.height} alt="" loading="lazy" decoding="async" />
-              {video.badge ? (
-                <>
-                  <span class="pmu-gallery-badge">{video.badge}</span>
-                  <span class="pmu-gallery-video-label">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1L11 6 2 11Z" /></svg>
-                    Obejrzyj film
-                  </span>
-                </>
-              ) : (
-                <><span class="pmu-gallery-play" aria-hidden="true">▶</span><span class="pmu-gallery-video-label">Obejrzyj film</span></>
-              )}
+              <span class="pmu-gallery-play" aria-hidden="true">▶</span><span class="pmu-gallery-video-label">Obejrzyj film</span>
             </a><figcaption>{video.title}</figcaption></figure>;
           })}
         </div>
