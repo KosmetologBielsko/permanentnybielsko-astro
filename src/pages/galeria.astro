@@ -129,15 +129,22 @@ const photoSizes = (large: boolean) => `(max-width: 640px) ${large ? "calc(100vw
 
     <dialog class="pmu-gallery-dialog" data-pmu-gallery-dialog aria-labelledby="pmu-gallery-dialog-title" aria-describedby="pmu-gallery-dialog-caption">
       <div class="pmu-gallery-dialog-shell">
-        <div class="pmu-gallery-dialog-head"><p id="pmu-gallery-dialog-title" data-pmu-dialog-counter aria-live="polite">Podgląd galerii</p><button type="button" data-pmu-dialog-close aria-label="Zamknij podgląd" autofocus>×</button></div>
+        <div class="pmu-gallery-dialog-head"><p id="pmu-gallery-dialog-title" data-pmu-dialog-title aria-live="polite">Podgląd galerii</p><button type="button" data-pmu-dialog-close aria-label="Zamknij podgląd" autofocus>×</button></div>
         <div class="pmu-gallery-dialog-stage" data-pmu-dialog-stage>
           <img data-pmu-dialog-image alt="" hidden decoding="async" />
           <video data-pmu-dialog-video hidden controls playsinline muted preload="none"></video>
           <p data-pmu-dialog-error hidden role="status">Nie udało się wczytać materiału. Możesz otworzyć oryginalny plik poniżej.</p>
         </div>
         <p class="pmu-gallery-dialog-caption" id="pmu-gallery-dialog-caption" data-pmu-dialog-caption></p>
-        <div class="pmu-gallery-dialog-controls"><button type="button" data-pmu-dialog-prev aria-label="Poprzedni materiał">←</button><a data-pmu-dialog-original target="_blank" rel="noopener">Otwórz pełne zdjęcie ↗</a><button type="button" data-pmu-dialog-next aria-label="Następny materiał">→</button></div>
-        <a class="pmu-gallery-dialog-service" data-pmu-dialog-service>Zobacz ofertę →</a>
+        <div class="pmu-gallery-dialog-links">
+          <a data-pmu-dialog-original target="_blank" rel="noopener">Otwórz pełne zdjęcie ↗</a>
+          <a class="pmu-gallery-dialog-service" data-pmu-dialog-service>Zobacz ofertę →</a>
+        </div>
+        <div class="pmu-gallery-dialog-controls">
+          <button type="button" data-pmu-dialog-prev aria-label="Poprzedni materiał"><svg aria-hidden="true" width="23" height="20" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 10h27M20 2l8 8-8 8"/></svg></button>
+          <span data-pmu-dialog-counter aria-live="polite"></span>
+          <button type="button" data-pmu-dialog-next aria-label="Następny materiał"><svg aria-hidden="true" width="23" height="20" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 10h27M20 2l8 8-8 8"/></svg></button>
+        </div>
       </div>
     </dialog>
   </main>

@@ -363,3 +363,168 @@ body:not(:has([data-cookie-consent]:not([hidden]))) main :is(
     font-size:1rem
   }
 }
+
+/* Keep the layout grid intact while limiting long reading lines. */
+@media (min-width:1050px) {
+  main :is(.expert-legacy-copy,.expert-article-answer,#praktyka-szkolenia) > p {
+    max-inline-size:62ch;
+  }
+  main .price-heading h2, main .expert-article-hero-copy h1 {
+    text-wrap:balance!important;
+  }
+}
+@media (max-width:640px) {
+  main :is(.lips-carousel-footer,.eyes-carousel-footer,.pmu-price-formal) p {
+    font-size:.8125rem!important;
+    line-height:1.55!important;
+  }
+}
+
+/* Reserve room for the keyboard outline on open questions only. */
+main :is(.pmu-landing-faq,.pmu-gallery-faq,.pmu-contact-faq,.pmu-price-faq,
+         .hub-faq,.guide-faq,.expert-faq-list,.faq-list,.faq,.bh-part) details[open] > summary {
+  margin-bottom:10px;
+}
+
+/* The guide templates already use + and −. Keep the existing icon slot
+   and type size on pages which normally rotate a plus into a cross. */
+main :is(.pmu-landing-faq,.pmu-gallery-faq,.pmu-contact-faq,.pmu-price-faq,.hub-faq,.guide-faq)
+  details[open] > summary > span[aria-hidden="true"]:last-child {
+  transform:none!important;
+  position:relative;
+  visibility:hidden;
+  &::after {
+    content:"−";
+    visibility:visible;
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+  }
+}
+main .bh-story .bh-part details > summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  list-style:none;
+  &::-webkit-details-marker { display:none }
+  &::after { content:"+"; font-size:1.5rem; font-weight:400; line-height:1 }
+}
+main .bh-story .bh-part details[open] > summary::after { content:"−" }
+
+/* These guide covers share their responsive source across all locales.
+   Use only the selected photos, leaving other covers and desktops intact. */
+@media (max-width:640px) {
+  main.guide-reader picture.reader-cover {
+    & source:is(
+      [srcset*="/cien-01-"], [srcset*="/cien-05-"], [srcset*="/cien-06-"], [srcset*="/cien-12-"],
+      [srcset*="/oczy-03-"], [srcset*="/oczy-04-"], [srcset*="/oczy-08-"], [srcset*="/oczy-09-"], [srcset*="/oczy-13-"],
+      [srcset*="/silky-01-"], [srcset*="/silky-02-"], [srcset*="/silky-03-"], [srcset*="/silky-07-"],
+      [srcset*="/silky-10-"], [srcset*="/silky-11-"], [srcset*="/usta-12-"], [srcset*="/usta-13-"]
+    ) + img {
+      height:var(--reader-cover-height,80vw)!important;
+      max-height:var(--reader-cover-limit,none)!important;
+      object-position:50% var(--reader-cover-focus,42%)!important;
+    }
+    & source:is([srcset*="/cien-05-"], [srcset*="/silky-03-"], [srcset*="/cien-12-"]) + img {
+      --reader-cover-height:100vw;
+      --reader-cover-focus:30%;
+    }
+    & source:is([srcset*="/cien-06-"], [srcset*="/oczy-09-"], [srcset*="/oczy-13-"]) + img { --reader-cover-focus:46% }
+    & source:is([srcset*="/oczy-04-"], [srcset*="/silky-01-"]) + img { --reader-cover-focus:39% }
+    & source[srcset*="/cien-01-"] + img { --reader-cover-focus:51% }
+    & source[srcset*="/oczy-08-"] + img { --reader-cover-focus:24% }
+    & source[srcset*="/silky-02-"] + img { --reader-cover-focus:55% }
+    & source[srcset*="/silky-07-"] + img { --reader-cover-focus:59% }
+    & source[srcset*="/silky-10-"] + img { --reader-cover-focus:48% }
+    & source[srcset*="/silky-11-"] + img { --reader-cover-focus:10% }
+    & source[srcset*="/usta-12-"] + img { --reader-cover-focus:38% }
+    & source[srcset*="/usta-13-"] + img { --reader-cover-focus:25% }
+  }
+  /* Keep longer translated headlines above the first-visit notice. */
+  body:has([data-cookie-consent]:not([hidden])) main.guide-reader .reader-cover {
+    --reader-cover-limit:clamp(96px,100svh - max(612px,450px + 45vw),350px);
+    @media (max-width:350px) { --reader-cover-limit:clamp(96px,100svh - 650px,350px) }
+  }
+}
+
+/* Give the longest service and departure names room beside their labels. */
+@media (max-width:480px) {
+  main.pmu-price .vp-fields {
+    grid-template-columns:minmax(0,1fr);
+    row-gap:4px;
+    & label {
+      display:grid;
+      grid-template-columns:clamp(64px,50vw - 96px,104px) minmax(0,1fr);
+      align-items:center;
+      column-gap:8px;
+    }
+  }
+
+  @media (max-height:815px) {
+    main.pmu-price .vp {
+      --vp-gap:10px;
+      & .vp-body { padding-top:12px }
+      & h1 { margin-bottom:9px }
+      & h1 span { margin-bottom:6px }
+      & .vp-trip { padding-block:6px }
+    }
+  }
+
+  @media (max-height:670px) {
+    main.pmu-price .vp {
+      --vp-gap:5px;
+      & .vp-body { padding-top:6px }
+      & h1, & h1 span { margin-bottom:4px }
+      & .vp-row { margin-block:6px }
+      & .vp-trip { padding-block:3px }
+    }
+  }
+
+  /* Keep the booking action clear of the initial notice. */
+  body:has([data-cookie-consent]:not([hidden]) [data-cookie-settings][hidden]) main.pmu-price .vp {
+    --vp-gap:7px;
+    & .vp-fields { row-gap:0 }
+    & select { height:40px }
+    & .vp-trip { padding-block:5px }
+    & h1 { margin-bottom:6px }
+    & h1 span { margin-bottom:4px }
+    @media (max-height:815px) {
+      --vp-gap:4px;
+      & select { height:36px }
+      & .vp-body { padding-top:6px }
+      & .vp-trip { padding-block:3px }
+      & h1 { margin-bottom:4px }
+      &:lang(cs) {
+        --vp-gap:3px;
+        & .vp-body { padding-top:4px }
+      }
+    }
+  }
+}
+
+@media (max-width:350px) {
+  #kwalifikacja-pmu .pmu-lead-form select[name="service"] {
+    padding-inline:5px;
+    letter-spacing:-.02em;
+  }
+}
+
+/* Allow for longer English text on short phones with a seasonal strip. */
+@media (max-width:560px) and (min-height:740px) and (max-height:815px),
+       (min-width:415px) and (max-width:560px) and (min-height:740px) {
+  body:lang(en):has([data-cookie-consent]:not([hidden]) [data-cookie-settings][hidden]) {
+    & main:is(.pmu-brows,.pmu-price) ~ [data-cookie-consent].cookie-consent {
+      padding-top:5px;
+      & .cookie-consent__actions { margin-top:2px }
+    }
+    & main.pmu-brows .bh-optic {
+      & .bh-optic-text { padding-top:6px; padding-inline:4vw }
+      & .bh-optic-label { margin-bottom:4px }
+      & :is(h1,.bh-optic-switch) { margin-bottom:3px }
+      & :is(.bh-optic-actions,.bh-optic-price) { margin-top:5px }
+      & .bh-optic-reason { line-height:1.33; min-height:0 }
+    }
+  }
+}

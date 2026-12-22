@@ -54,7 +54,7 @@
         const title=document.createElement('span');
         title.textContent=row.querySelector('h3')?.textContent || row.dataset.title;
         const arrow=document.createElement('span');
-        arrow.textContent='↗';
+        arrow.textContent='→';
         arrow.setAttribute('aria-hidden','true');
         link.append(title,arrow);
         list.append(link);

@@ -11,6 +11,7 @@ function initGallery() {
   const close = get<HTMLButtonElement>("close");
   const stage = get<HTMLElement>("stage");
   const original = get<HTMLAnchorElement>("original");
+  const title = dialog.querySelector<HTMLElement>("[data-pmu-dialog-title]");
   const service = get<HTMLAnchorElement>("service");
   let items: HTMLAnchorElement[] = [];
   let index = 0;
@@ -55,7 +56,10 @@ function initGallery() {
         assetKind: kind
       }
     }));
-    get("counter").textContent = `${section.dataset.mediaLabel} · ${index + 1} / ${items.length}`;
+    const position = `${index + 1} / ${items.length}`;
+    // Service pages still use a combined heading and position.
+    if (title) title.textContent = section.dataset.mediaLabel || "";
+    get("counter").textContent = title ? position : `${section.dataset.mediaLabel} · ${position}`;
     get("caption").textContent = item.dataset.mediaCaption || "";
     original.href = item.href;
     original.textContent = kind === "video" ? "Otwórz pełny film ↗" : "Otwórz pełne zdjęcie ↗";

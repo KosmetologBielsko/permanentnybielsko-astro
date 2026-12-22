@@ -63,10 +63,10 @@ main.pmu-gallery .rg :is(.rg-hint,.rg-warning){margin:12px 6vw 3px;color:#edeee9
 .rg-empty strong{font-size:clamp(18px,2vw,28px);line-height:1.2}
 .rg-empty button{font-weight:650;border-radius:9px;padding:10px 20px;background:#faf9f5;color:#142c26;margin-top:8px}
 .rg .rg-fav,.pmu-gallery-dialog .rg-fav{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid #b6ccc3;color:#125a52;border-radius:9px;background:transparent;font-size:15px;font-weight:650;cursor:pointer}
-.rg .rg-fav{padding:10px 18px;margin:0 0 10px}
+.rg-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .rg .rg-fav[aria-pressed=true],.pmu-gallery-dialog .rg-fav[aria-pressed=true]{color:#005d52;background:#dcebe5}
-.pmu-gallery .pmu-gallery-dialog-head .rg-fav{margin-left:auto;flex:none;padding:0;width:44px;height:44px;border-radius:50%}
-.pmu-gallery .pmu-gallery-dialog-head .rg-fav span{display:none}
+.rg .rg-heading .rg-fav,.pmu-gallery .pmu-gallery-dialog-head .rg-fav{margin-left:auto;flex:none;padding:0;width:44px;height:44px;border-radius:50%}
+.rg-heading .rg-fav span,.pmu-gallery .pmu-gallery-dialog-head .rg-fav span{display:none}
 .rg-paging button:disabled{opacity:.3;cursor:default}
 html:has(.rg-modal[open]){overflow:hidden}
 .rg-modal {
@@ -93,7 +93,21 @@ main.pmu-gallery .rg-info p{margin:18px 0;font-size:17px}
 }
 .rg-info .rg-link{padding:14px 20px;color:white;background:#126b65;border-radius:9px}
 .rg-info .rg-detail{margin-top:5px;text-decoration:underline;text-underline-offset:4px}
-.rg-paging{justify-content:flex-start;margin-top:12px}
+/* Both gallery viewers use the same controls. Keep the original file and service links separate. */
+.rg-paging,.pmu-gallery .pmu-gallery-dialog-controls{
+  display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;
+  text-align:center;font-size:15px;font-weight:610;font-variant-numeric:tabular-nums
+}
+.rg-paging{margin-top:12px}
+.rg-paging .rg-arrow{height:44px;border:1px solid #b6ccc3;border-radius:50%}
+.rg-paging .rg-arrow svg{width:23px}
+.pmu-gallery-dialog-controls [data-pmu-dialog-prev] svg{transform:rotate(180deg)}
+.pmu-gallery-dialog-links{display:flex;justify-content:center;align-items:stretch;gap:12px}
+.pmu-gallery-dialog-links a{text-wrap:balance}
+.pmu-gallery-dialog-links [data-pmu-dialog-original]{display:flex;justify-content:center;align-items:center;min-height:44px;padding:8px;font-size:.83rem;text-align:center}
+@media(max-height:500px){
+  .pmu-gallery .pmu-gallery-dialog-shell{grid-template-rows:auto minmax(0,1fr) auto auto}
+}
 @media(max-width:760px){
   main.pmu-gallery .rg{padding-top:calc(65px + env(safe-area-inset-top) + clamp(16px,3svh,38px))}
   main.pmu-gallery .rg h1{font-size:clamp(32px,9vw,54px);margin:.3em 3vw .22em}
@@ -107,14 +121,13 @@ main.pmu-gallery .rg-info p{margin:18px 0;font-size:17px}
   .rg-grid.rg-favourites .rg-photos{grid-template-columns:repeat(2,1fr)}
   .rg-grid.rg-favourites .rg-photos:has(>button:only-child){grid-template-columns:1fr}
   main.pmu-gallery .rg :is(.rg-hint,.rg-warning){margin:10px 4.5vw;font-size:13px;text-wrap:balance}
-  .rg .rg-fav{width:100%;font-size:14px;margin-bottom:8px}
   .rg-view{display:block}
   .rg-preview{height:min(40dvh,100vw)}
   .rg-info{padding:17px 20px}
   .rg-info .rg-link,.rg-info .rg-detail{font-size:14px}
   .rg-info .rg-link{width:100%;text-align:center}
   main.pmu-gallery .rg-info p{margin:8px 0 13px;font-size:15px}
-  .rg-paging{justify-content:space-between;margin-top:2px}
+  .rg-paging{margin-top:2px}
 }
 @media(max-width:374px){
   .rg .rg-tools{gap:3px}

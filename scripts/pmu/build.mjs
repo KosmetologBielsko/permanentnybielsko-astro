@@ -215,6 +215,35 @@ function guideAsset(file) {
 const visitCSS=guideAsset('visit-options.css');
 const pigmentJS=guideAsset('previous-pigment.js');
 save('/images/pmu/boguslawa-herda-doswiadczenie.webp',fs.readFileSync(join(lib,'../../src/assets/pmu-12/boguslawa-herda-doswiadczenie.webp')));
+// Final page content includes translated links and the page-specific views.
+// Change only trailing navigation glyphs, never destinations or media controls.
+function linkDirections(main){
+ const order=new Map(), targets=new Map();
+ for(const n of tree(main)){
+  if(!n.tagName)continue;
+  if(has(n,'id'))targets.set(get(n,'id'),order.size);
+  order.set(n,order.size);
+ }
+ for(const [a,index] of order){
+  if(a.tagName!=='a')continue;
+  const href=get(a,'href')||'';
+  if(!/[↗→]/u.test(flat(a)))continue;
+  let arrow;
+  if(href.startsWith('#')){
+   const target=targets.get(href.slice(1));
+   if(target===undefined)continue;
+   arrow=target<index?'↑':'↓';
+  }else if(/^(?:https?:\/\/|\/)/i.test(href)){
+   const url=new URL(href,base);
+   if(url.origin===base && !url.pathname.endsWith('/'))continue;
+   arrow=url.origin===base?'→':'↗';
+  }else continue;
+  for(const node of tree(a)){
+   if(node.nodeName==='#text')node.value=node.value.replace(/[↗→](?=\s*$)/u,arrow);
+  }
+ }
+}
+
 function render(path,lang,a){
  const {t,panel,beauty,hub}=wording(lang);
  const doc=parse(pages.get(a?'/poradnik/metoda-piorkowa-brwi/':path));
@@ -322,6 +351,7 @@ function render(path,lang,a){
  before(byClass(body,'pmu-search-open'),marker);
  views[path]?.({doc,main,path,lang,t,booksy,url:p=>addr(p,lang),routes,esc,
    get,set,has,cls,children,tree,first,tag,byClass,flat,inner,append,before,after,replace});
+ linkDirections(main);
  save(addr(path,lang)+'index.html',serialize(doc));
 }
 for(const [i,lang] of locales.entries()){

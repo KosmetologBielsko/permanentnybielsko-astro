@@ -80,7 +80,9 @@
       if (links.has(data.serviceLabel)) data.serviceLabel = links.get(data.serviceLabel);
       if (data.serviceHref) data.serviceHref = localPath(data.serviceHref);
     }
-    watchText(gallery.querySelector('[data-pmu-dialog-counter]'), text => {
+    const title = gallery.querySelector('[data-pmu-dialog-title]');
+    if (title) watchText(title, text => categories.get(text));
+    else watchText(gallery.querySelector('[data-pmu-dialog-counter]'), text => {
       const split = text.lastIndexOf(' · ');
       const label = categories.get(text.slice(0, split));
       return label && label + text.slice(split);

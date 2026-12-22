@@ -54,8 +54,11 @@ export default function gallery({main,t,url,esc,byClass,replace}){
       <div class="rg-view"><img class="rg-preview" alt="">
         <div class="rg-info">
           <div class="rg-label">Bogusława Herda · PMU</div>
-          <div aria-live="polite" aria-atomic="true"><h2 id="rg-title"></h2><p class="rg-price"></p></div>
-          <button type="button" class="rg-fav" data-add="${t('Dodaj do ulubionych','Add to favourites','Přidat k oblíbeným')}" data-remove="${t('Usuń z ulubionych','Remove from favourites','Odebrat z oblíbených')}">${heart}<span></span></button>
+          <div class="rg-heading">
+            <h2 id="rg-title" aria-live="polite"></h2>
+            <button type="button" class="rg-fav" data-add="${t('Dodaj do ulubionych','Add to favourites','Přidat k oblíbeným')}" data-remove="${t('Usuń z ulubionych','Remove from favourites','Odebrat z oblíbených')}">${heart}<span></span></button>
+          </div>
+          <p class="rg-price" aria-live="polite"></p>
           ${services.map(([type,key,name,price])=>`<a hidden data-type="${type}" data-name="${name}" data-price="${price}" class="rg-link" href="${esc(url('/cennik-makijaz-permanentny/?service='+key+'#plan-wizyty'))}">${t('Sprawdź cenę i dojazd','Check price and directions','Cena a cesta do salonu')} →</a>`).join('')}
           <a hidden class="rg-detail" data-brows href="${esc(url('/makijaz-permanentny-brwi/'))}">${t('Porównaj techniki z lupą','Compare with the magnifier','Porovnat techniky lupou')} →</a>
           <a hidden class="rg-detail" data-lips href="${esc(url('/poradnik/makijaz-permanentny-ust-tychy-kolor-i-korekta/#odcienie'))}">${t('Porównaj odcienie','Compare shades','Porovnat odstíny')} →</a>
