@@ -98,7 +98,7 @@
   .pmu-home .pmu-mobile-mission { margin-top:0; }
   .pmu-home .pmu-mobile-mission-copy { padding:64px var(--home-gutter) 64px 6vw; }
   .pmu-home .pmu-mobile-mission > img { height:100%; max-height:800px; object-position:50% 28%; }
-  .pmu-home .pmu-home-booking { padding-block:var(--section-space); }
+  .pmu-home .pmu-home-booking { padding-top:var(--section-space); }
   .pmu-home .pmu-home-booking h2 { font-size:clamp(2.3rem,4.2vw,4.5rem); }
   .pmu-home .pmu-booking-phone strong { font-size:clamp(2rem,3.2vw,3.4rem); }
   .pmu-home .pmu-booking-portrait { width:100%; margin:0; }
@@ -125,7 +125,7 @@
     display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px 6vw;
     align-content:center; align-items:center;
   }
-  .pmu-home .pmu-booking-portrait { grid-column:1; grid-row:1/4; }
+  .pmu-home .pmu-booking-portrait { grid-column:1; grid-row:1/4; align-self:end; margin-bottom:16px; }
   .pmu-home .pmu-home-booking > :not(.pmu-booking-portrait) { grid-column:2; }
   .pmu-home .pmu-home-booking-copy { align-self:end; }
   .pmu-home .pmu-booking-location { align-self:start; }

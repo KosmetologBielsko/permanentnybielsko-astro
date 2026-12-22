@@ -4,7 +4,7 @@
 .pmu-home .pmu-hero-desktop-title > span { color:var(--home-teal); }
 
 @media all {
-  main.pmu-home { --home-gutter:24px; padding-top:0; background:#fff; }
+  main.pmu-home { --home-gutter:24px; padding-block:0; background:#fff; }
   .pmu-home .pmu-home-shell { width:calc(100% - 2 * var(--home-gutter)); }
   .pmu-home .pmu-mobile-only { display:block; }
   .pmu-home .pmu-desktop-only { display:none; }
