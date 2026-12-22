@@ -23,7 +23,7 @@
 }
 #poradnik-pmu .gf-intro { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; min-height:clamp(458px,35vw,558px); padding:56px 0 }
 #poradnik-pmu .gf-kicker { font-size:12px; font-weight:750; letter-spacing:.14em; text-transform:uppercase; line-height:1.5; color:#bcdfd6; margin:0 }
-#poradnik-pmu .gf-intro h1 { font-size:clamp(38px,4vw,62px); line-height:1.08; margin:18px 0 36px; font-weight:600; letter-spacing:-.05em; color:#c1e9df }
+#poradnik-pmu .gf-intro h1 { font-size:clamp(38px,4vw,62px); line-height:1.08; margin:18px 0 36px; font-weight:600; letter-spacing:-.05em; color:#eee4cd }
 #poradnik-pmu .gf-intro h1 span { display:block; color:white; font-size:1.77em; font-weight:760; letter-spacing:-.065em; margin-bottom:4px }
 #poradnik-pmu .gf-hero .gf-author { position:absolute; right:6%; bottom:26px; display:flex; gap:12px; align-items:center; font-size:14px; font-weight:600; border-radius:40px; background:#102e29dc; padding:11px 20px }
 #poradnik-pmu .gf-hero .gf-author:hover { background:var(--gf-green) }

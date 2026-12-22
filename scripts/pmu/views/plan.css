@@ -23,7 +23,7 @@ main.pmu-price .vp-finder {
 .vp-content{margin:auto;width:var(--width);display:flex;flex-direction:column;align-items:start;justify-content:center;min-height:clamp(350px,min(34vw,49svh),510px);padding:37px 0}
 .vp-cover p{margin:0}
 .vp-cover .vp-content p{color:var(--pale);font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
-main.pmu-price .vp-cover h1{margin:16px 0 29px;color:var(--pale);font-size:clamp(28px,3.35vw,54px);line-height:1.1;font-weight:640;letter-spacing:-.052em}
+main.pmu-price .vp-cover h1{margin:16px 0 29px;color:#eee4cd;font-size:clamp(28px,3.35vw,54px);line-height:1.1;font-weight:640;letter-spacing:-.052em}
 .vp-cover h1 span{color:white;display:block;font-size:1.75em;line-height:1.04;margin-bottom:6px;letter-spacing:-.062em;font-weight:770}
 
 .vp-cover form{display:flex;align-items:center;gap:12px;min-height:58px;width:min(500px,48%);border-radius:11px;padding:5px 5px 5px 18px;background:white;color:var(--green)}
