@@ -8,7 +8,7 @@ import { guideAuthorPortrait } from "../data/guide-series-01";
 import browsPhoto from "../assets/poradnik/seria-01/brwi-wlos-detal.webp";
 import lipsPhoto from "../assets/poradnik/seria-01/usta-roz-detal.webp";
 import eyesPhoto from "../assets/poradnik/seria-01/kreska-subtelna.webp";
-import priceHero from "../../public/images/wizerunek-boguslawa-herda-biala-koszula.webp";
+import priceHero from "../../public/images/ekspert-boguslawa-herda-portret-pmu.webp";
 import media from "../data/pmu-media-library.json";
 import "../styles/pmu-price.css";
 import "../styles/pmu-price-mobile.css";
@@ -402,7 +402,7 @@ const groupOrder = [1, 3, 2, 0, 4, 5, 6];
 const groupPhotos = { 1: browsPhoto, 3: lipsPhoto, 2: eyesPhoto };
 const mobileGroupPhotos = { 1: media.silky[5], 3: media.usta[10], 2: media.oczy[0] };
 const mobileGroupTitles = { 1: "Brwi.", 3: "Usta.", 2: "Kreski." };
-const heroImages = await Promise.all([480, 800, 1122].map((width) => getImage({ src: priceHero, width, format: "webp", quality: 82 })));
+const heroImages = await Promise.all([480, 800, 1122].map((width) => getImage({ src: priceHero, width, format: "webp", quality: 85 })));
 // Mobile sources avoid downloading the added photographs on desktop.
 const transparentPixel = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
 const navLabels = ["Konsultacja", "Brwi", "Kreski", "Usta", "Odświeżenie", "Usuwanie", "Pozostałe"];

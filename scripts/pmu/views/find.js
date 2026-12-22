@@ -1,78 +1,59 @@
 ;(() => {
   function init() {
     const hub=document.querySelector('[data-guide-hub]');
-    if (!hub?.dataset.hubReady) return;
+    if (!hub) return;
     const find=selector=>hub.querySelector(selector);
-    const entries=find('#hub-entries');
-    const hits=find('#gf-hits');
-    const topics=find('.gf-topics');
-    if (!hits || !entries || !topics) return;
-    const quick=[...topics.querySelectorAll('button')];
-    const native=key=>find('[data-hub-filter="'+key+'"]');
-    for (const button of quick) {
-      button.addEventListener('click',()=>native(button.dataset.gfTopic).click());
+    const topics=[...hub.querySelectorAll('.gf-topic')];
+    const current=find('.gf-choice');
+    // Without JS these are ordinary links to the same articles.
+    for(const topic of topics) {
+      topic.setAttribute('role','button');
+      topic.setAttribute('aria-controls',current.id);
+      topic.setAttribute('aria-pressed',String(topic.dataset.p==='0'));
+      topic.addEventListener('keydown',e=>{
+        if(e.key===' '){e.preventDefault();topic.click()}
+      });
+      topic.addEventListener('click',e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+        e.preventDefault();
+        const previous=find('.gf-topic[data-p="0"]');
+        if(topic===previous) return;
+        previous.dataset.p=topic.dataset.p;
+        topic.dataset.p='0';
+        previous.setAttribute('aria-pressed','false');
+        topic.setAttribute('aria-pressed','true');
+        current.querySelector('.gf-meta span').textContent=topic.textContent.trim();
+        current.querySelector('.gf-meta span+span').textContent=topic.dataset.gfTime;
+        current.querySelector('h3').textContent=topic.dataset.gfTitle;
+        current.querySelector('p').textContent=topic.dataset.gfText;
+        current.querySelector('a').href=topic.href;
+      });
     }
-    const empty=find('.gf-empty');
-    empty.querySelector('button').addEventListener('click',()=>{
-      const input=find('#hub-search-input');
-      input.value='';
-      native('all').click();
-      input.focus();
-    });
-    const recommended=[
-      'makijaz-permanentny-ust-tychy-kolor-i-korekta',
-      'makijaz-permanentny-slask',
-      'brwi-permanentne-czechowice-dziedzice-wloski-czy-cien'
-    ];
-    function refresh(){
-      const selected=find('[data-hub-filter][aria-pressed=true]')?.dataset.hubFilter;
-      for (const button of quick) {
-        button.setAttribute('aria-pressed',String(selected===button.dataset.gfTopic));
-      }
-      const shown=[...entries.querySelectorAll('[data-hub-entry]:not([hidden])')];
-      const picked=new Set();
-      if(selected==='all'&&!find('#hub-search-input').value.trim()){
-        for(const slug of recommended){
-          const story=shown.find(item=>item.dataset.hubEntry===slug);
-          if(story) picked.add(story);
-        }
-      }
-      for(const row of shown) {
-        if(picked.size>=3) break;
-        picked.add(row);
-      }
-      const list=document.createDocumentFragment();
-      for(const row of picked) {
-        const link=document.createElement('a');
-        link.href=row.querySelector('a').href;
-        const thumbnail=row.querySelector('img')?.cloneNode(false);
-        if(thumbnail){
-          thumbnail.alt='';
-          thumbnail.sizes='64px';
-          link.append(thumbnail);
-        }
-        const title=document.createElement('span');
-        title.textContent=row.querySelector('h3')?.textContent || row.dataset.title;
-        const arrow=document.createElement('span');
-        arrow.textContent='→';
-        arrow.setAttribute('aria-hidden','true');
-        link.append(title,arrow);
-        list.append(link);
-      }
-      hits.replaceChildren(list);
-      hits.hidden=!picked.size;
-      empty.hidden=!!picked.size;
-      const total=find('[data-hub-status]').textContent.match(/^\D*\d+\D+(\d+)/)?.[1];
-      const extra=selected && !quick.some(button=>button.dataset.gfTopic===selected);
-      find('.gf-total span').textContent=(total || '')+(extra?' · '+native(selected).dataset.label:'');
-      find('.gf-total').hidden=!total;
+    const select=find('#gf-filter');
+    if (!hub.dataset.hubReady || !select) return;
+    const buttons=[...hub.querySelectorAll('[data-hub-filter]')];
+    const heading=find('#hub-library-title');
+    const input=find('#hub-search-input');
+    function sync(){
+      const active=buttons.find(btn=>btn.getAttribute('aria-pressed')==='true');
+      select.value=active?.dataset.hubFilter || 'all';
+      if(select.value==='all'&&!input.value.trim()) heading.textContent=heading.dataset.gfLabel;
     }
-    // The full list is reordered once per native search, even on a reset.
-    new MutationObserver(refresh).observe(entries,{childList:true});
-    topics.hidden=false;
-    find('.gf-fallback').hidden=true;
-    find('.gf-more').hidden=false;
-    refresh();
+    select.addEventListener('change',()=>buttons.find(btn=>btn.dataset.hubFilter===select.value)?.click());
+    // The existing module reorders the list on search, reset and hash navigation.
+    new MutationObserver(sync).observe(find('#hub-entries'),{childList:true});
+    find('.hub-filter-area').hidden=true;
+    find('.gf-select').hidden=false;
+    sync();
+    // A native hash change can reorder the whole collection while the browser
+    // is still navigating to a fragment. Align it after that render finishes.
+    function alignFragment(){
+      if(!['#hub-search-input','#biblioteka-pmu','#tematy'].includes(location.hash)) return;
+      const target=find(location.hash);
+      if(target) requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+    }
+    window.addEventListener('hashchange',alignFragment);
+    alignFragment();
   }
   if(document.readyState==='complete') init();
   else document.addEventListener('DOMContentLoaded',init,{once:true});
