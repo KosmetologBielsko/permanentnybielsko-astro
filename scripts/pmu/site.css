@@ -328,3 +328,38 @@ main.pmu-contact .pmu-contact-shell .pmu-contact-faq { padding-top:clamp(32px,5v
     & :is(.bh-optic-actions,.bh-optic-price) { margin-top:12px }
   }
 }
+
+/* Match the booking actions and their paired buttons, leaving the compact
+   first-visit layout intact. Long translations may wrap onto two lines. */
+body:not(:has([data-cookie-consent]:not([hidden]))) main :is(
+  .bh-hero-cta > .bh-direct,
+  .bh-hero-cta > .bh-effects,
+  .bh-optic-actions > a:first-child,
+  .vp-body > .vp-actions > .vp-primary,
+  .contact-hero-actions > .pmu-contact-primary,
+  .contact-hero-actions > .pmu-contact-secondary
+) {
+  min-height:54px;
+  border-radius:10px;
+}
+
+@media (min-width:1024px) {
+  body:not(:has([data-cookie-consent]:not([hidden]))) main .contact-hero-actions > :is(.pmu-contact-primary,.pmu-contact-secondary) {
+    padding-block:14px;
+  }
+}
+
+/* Show the full brow arch in the mobile cover of this article only. */
+@media (max-width:640px) {
+  .old-brows-page main.guide-reader .reader-cover img {
+    height:calc(100vw * 350 / 390)!important;
+    max-height:none!important;
+  }
+  /* Keep the title above the first-visit notice on shorter screens. */
+  body:has([data-cookie-consent]:not([hidden])) .old-brows-page main.guide-reader .reader-cover img {
+    max-height:clamp(35vw,100svh - 600px,350px)!important;
+  }
+  main.pmu-landing:is(.pmu-lips,.pmu-eyes) .pmu-landing-faq > details > summary {
+    font-size:1rem
+  }
+}
