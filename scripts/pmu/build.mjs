@@ -2,6 +2,7 @@
 // from that exact snapshot, keeping forms, server routes and asset URLs intact.
 import {parse,parseFragment,serialize} from 'parse5';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {makeViews} from './views/views.mjs';
@@ -96,7 +97,7 @@ function schema(doc,path,lang,tr,a,canonical,headline,description){
  if(a){
   raw=raw.filter(v=>['WebSite','Person'].includes(v['@type'])||Array.isArray(v['@type']));
   const ctx={'@context':'https://schema.org'};
-  raw.push({...ctx,'@type':'Article','@id':canonical+'#article',url:canonical,headline,description,author:person,publisher:{'@id':base+'/#localbusiness'},image:[base+a.image],datePublished:date,dateModified:date,inLanguage:lang,mainEntityOfPage:canonical});
+  raw.push({...ctx,'@type':'Article','@id':canonical+'#article',url:canonical,headline,description,author:person,publisher:{'@id':base+'/#localbusiness'},image:[base+a.image],datePublished:date,dateModified:lang==='pl'?'2026-12-22':date,inLanguage:lang,mainEntityOfPage:canonical});
   raw.push({...ctx,'@type':'BreadcrumbList','@id':canonical+'#breadcrumb',itemListElement:[[t('Strona główna','Home','Domů'),base+'/'],[guide,base+'/poradnik/'],[headline,canonical]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
   if(a.faq.length)raw.push({...ctx,'@type':'FAQPage','@id':canonical+'#faq',mainEntity:a.faq.map(row=>({'@type':'Question',name:row.q,acceptedAnswer:{'@type':'Answer',text:row.a}}))});
  }
@@ -204,6 +205,16 @@ function illustrate(main,path,lang){
  }
 }
 const views=await makeViews(save);
+function guideAsset(file) {
+ const source=resource(file);
+ const digest=createHash('sha256').update(source).digest('hex').slice(0,10);
+ const path='/pmu/'+file.replace('.', '.'+digest+'.');
+ save(path,source);
+ return path;
+}
+const visitCSS=guideAsset('visit-options.css');
+const pigmentJS=guideAsset('previous-pigment.js');
+save('/images/pmu/boguslawa-herda-doswiadczenie.webp',fs.readFileSync(join(lib,'../../src/assets/pmu-12/boguslawa-herda-doswiadczenie.webp')));
 function render(path,lang,a){
  const {t,panel,beauty,hub}=wording(lang);
  const doc=parse(pages.get(a?'/poradnik/metoda-piorkowa-brwi/':path));
@@ -302,6 +313,10 @@ function render(path,lang,a){
  const versions=[...locales,'x-default'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+base+addr(path,l==='x-default'?'pl':l)+'">').join('');
  append(head,versions+'<link rel="stylesheet" href="/bh-global-2.css">');
  append(body,'<script defer src="/bh-global-2.js"></script>');
+ if(a && lang==='pl'){
+  append(head,`<link rel="stylesheet" href="${visitCSS}">`);
+  if(path===regional)append(body,`<script defer src="${pigmentJS}"></script>`);
+ }
  let marker=resource('switch.html').replaceAll('{{LANG}}',lang);
  for(const l of locales)marker=marker.replaceAll('{{'+l.toUpperCase()+'}}',addr(path,l));
  before(byClass(body,'pmu-search-open'),marker);
