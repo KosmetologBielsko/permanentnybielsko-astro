@@ -1,10 +1,10 @@
 /* Cennik — layout scoped to the visit planner, including native select elements. */
 .pmu-price .vp {
   --vp-top:65px;
-  --vp-line:#cecfc3;
+  --vp-line:#d6e2de;
   --vp-ink:#172e29;
   --vp-teal:#106861;
-  --vp-paper:#f8f6f1;
+  --vp-paper:#fff;
   --vp-gap:clamp(16px,2.7svh,30px);
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));

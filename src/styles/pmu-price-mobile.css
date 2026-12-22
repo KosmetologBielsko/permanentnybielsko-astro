@@ -63,9 +63,9 @@
   main.pmu-price .pmu-price-group-links a { justify-content:space-between; min-height:48px; padding:12px 0; font-size:13px; }
   main.pmu-price .pmu-price-group-links a:last-child { order:-1; min-height:54px; padding:15px 18px; border-radius:10px; background:var(--price-teal); color:#fff; font-size:14px; }
 
-  main.pmu-price .pmu-price-rules { margin:0; padding:44px var(--price-gutter); background:#f7f6f2; }
+  main.pmu-price .pmu-price-rules { margin:0; padding:44px var(--price-gutter); background:#fff; }
   main.pmu-price .pmu-price-rule-grid { display:block; }
-  main.pmu-price .pmu-price-rule-grid article { padding:26px 0; border:0; border-top:1px solid #dce2db; border-radius:0; background:transparent; }
+  main.pmu-price .pmu-price-rule-grid article { padding:26px 0; border:0; border-top:1px solid #d6e2de; border-radius:0; background:transparent; }
   main.pmu-price .pmu-price-rule-grid h3 { font-size:22px; }
   main.pmu-price .pmu-price-rule-grid p { font-size:14px; }
   main.pmu-price .pmu-price-rule-mark { color:#6b867a; font-size:13px; }
