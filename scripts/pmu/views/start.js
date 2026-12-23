@@ -26,7 +26,6 @@
    q('.bh-desc').textContent=a.lead;
    q('.bh-effects').href=a.photos;
    q('.bh-fees').href=a.price;
-   q('.bh-position').textContent='0'+(current+1)+'   /   04';
    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
    if(!still.matches && photo.animate)photo.animate([{opacity:.55,transform:'scale(1.02)'},{opacity:1,transform:'scale(1)'}],{duration:380,easing:'ease-out'});
  }

@@ -44,10 +44,12 @@ export default function start({main, byClass, tag, get, set, replace, esc, url, 
       <div class="bh-hero-cta">
         <a class="bh-direct" href="${booksy}" target="_blank" rel="noopener noreferrer">${t('Rezerwuj w Booksy','Book on Booksy','Rezervovat v Booksy')} <span aria-hidden="true">↗</span></a>
         <a class="bh-effects" href="${a.photos}">${t('Zobacz efekty','See results','Prohlédnout práce')} <span aria-hidden="true">→</span></a>
-        <a class="bh-fees" href="${a.price}">${t('Ceny i wizyta','Prices and visits','Ceny a návštěva')} <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <div class="bh-choose" role="group" aria-label="${t('Wybierz zdjęcie','Choose a photo','Vyberte fotografii')}" hidden>${buttons}<span class="bh-position" aria-hidden="true">01 &nbsp; / &nbsp; 04</span></div>
+    <div class="bh-tail">
+      <div class="bh-choose" role="group" aria-label="${t('Wybierz zdjęcie','Choose a photo','Vyberte fotografii')}" hidden>${buttons}</div>
+      <a class="bh-fees" href="${a.price}">${t('Cennik','Prices','Ceník')} <span aria-hidden="true">→</span></a>
+    </div>
   </section>`;
   replace(old,html);
 }
