@@ -45,16 +45,20 @@ export function wording(lang) {
  const pin='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>';
  const book='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>';
  const reviews=`<div class="bh-proof"><span aria-hidden="true">★★★★★</span>${trust}</div>`;
- const faqRoutes=(city,open=false)=>`<details class="bh-fold bh-trip"${open?' open':''}><summary>${pin}${t('Sprawdź dojazd z Twojego miasta','Plan your journey','Naplánujte si cestu')}</summary>${planner(city)}</details>`;
- const related=`<details class="bh-fold bh-more"><summary>${book}${t('Poradniki przed wizytą','Guides for your visit','Články před návštěvou')}</summary><div class="bh-cards"><a href="${regional}"><span>${t('Śląsk','Silesia','Slezsko')}</span><strong>${t('Jak wybrać gabinet?','How to choose a studio','Jak si vybrat studio?')} →</strong></a></div>${cards()}</details>`;
- function panel(mode,city){
+ function panel(mode,city,rating=''){
   const home=mode==='home',intro=home||mode==='hub',region=mode==='region',contactPage=mode==='contact';
+  const toggle=home ? '<span class="pmu-event-toggle" aria-hidden="true">+</span>' : '';
+  const reviewBlock=home && rating
+    ? `<div class="bh-visit-reviews"><div class="pmu-mobile-rating">${rating}</div>${trust}</div>`
+    : reviews;
+  const faqRoutes=(city,open=false)=>`<details class="bh-fold bh-trip"${open?' open':''}><summary>${pin}${t('Sprawdź dojazd z Twojego miasta','Plan your journey','Naplánujte si cestu')}${toggle}</summary>${planner(city)}</details>`;
+  const related=`<details class="bh-fold bh-more"><summary>${book}${t('Poradniki przed wizytą','Guides for your visit','Články před návštěvou')}${toggle}</summary><div class="bh-cards"><a href="${regional}"><span>${t('Śląsk','Silesia','Slezsko')}</span><strong>${t('Jak wybrać gabinet?','How to choose a studio','Jak si vybrat studio?')} →</strong></a></div>${cards()}</details>`;
   const compact=t('Do mojego gabinetu w Bielsku-Białej przyjeżdżają klientki z całej Polski. Przed podróżą wspólnie zaplanujemy zabieg i korektę.','Clients travel to my Bielsko-Biała studio from all over Poland. We can plan your treatment and touch-up together before you travel.','Do mého studia ve městě Bielsko-Biała přijíždějí klientky z celého Polska. Před cestou společně naplánujeme zákrok i korekci.');
   const photo=`<picture class="bh-visit-photo"><img loading="lazy" decoding="async" width="900" height="1125" src="/_astro/gabinet28.yezu6YMV_Z1F5oUO.webp" srcset="/_astro/gabinet28.yezu6YMV_Z2o8kar.webp 480w, /_astro/gabinet28.yezu6YMV_Z1F5oUO.webp 900w" sizes="(min-width:940px) 50vw, 100vw" alt="${t('Bogusława Herda przy pracy w gabinecie w Bielsku-Białej','Bogusława Herda working at her studio in Bielsko-Biała','Bogusława Herda při práci ve studiu ve městě Bielsko-Biała')}"></picture>`;
   const name=home?'pmu-slask':contactPage?'przyjazd':'dojazd-pmu';
   const start=`<section class="bh-block bh-${mode}" id="${name}" aria-labelledby="${name}-title">`;
   const heading=s=>`<h2 id="${name}-title">${s}</h2>`;
-  if(intro)return `${start}${photo}<div class="bh-intro"><span class="bh-label">${t('Z wizytą w Bielsku-Białej','Visiting Bielsko-Biała','Návštěva v Bílsku-Bělé')}</span>${heading(hub)}<p>${compact}</p>${reviews}${faqRoutes(city)}${related}</div></section>`;
+  if(intro)return `${start}${photo}<div class="bh-intro"><span class="bh-label">${t('Z wizytą w Bielsku-Białej','Visiting Bielsko-Biała','Návštěva v Bílsku-Bělé')}</span>${heading(hub)}<p>${compact}</p>${reviewBlock}${faqRoutes(city)}${related}</div></section>`;
   if(contactPage){
    const studio=`<picture class="bh-visit-photo"><img loading="lazy" decoding="async" width="540" height="675" src="/_astro/gabinet21.C6aqxMgW_19Uctb.webp" alt="${t('Bogusława Herda w gabinecie przy ul. Barlickiego','Bogusława Herda at her Barlickiego Street studio','Bogusława Herda ve studiu v ulici Barlickiego')}"></picture>`;
    const rail='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M12 3v8M9 18l-3 4m9-4 3 4M8 14.5h2m4 0h2"/></svg>';

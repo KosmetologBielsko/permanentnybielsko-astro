@@ -135,6 +135,15 @@ main .bh-block.bh-hub {margin-block:54px}
 main .bh-block .bh-proof {display:flex;flex-flow:row wrap;column-gap:11px;align-items:center;margin:15px 0 23px}
 main .bh-block .bh-proof span {font:600 .94rem/1.5 system-ui,sans-serif;letter-spacing:1px;color:#987139}
 main .bh-block .bh-proof a {font-size:.865rem;display:inline-flex;align-items:center;min-height:36px}
+main .bh-home .bh-visit-reviews {margin:24px 0}
+main .bh-home .pmu-mobile-rating {
+ margin:0 0 6px;font:400 1rem/1.65 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.015em
+}
+main .bh-home .bh-visit-reviews a {
+ display:inline-flex;align-items:center;min-height:44px;color:var(--home-ink);font-size:clamp(1rem,1.55vw,1.45rem);
+ line-height:1.28;letter-spacing:-.04em;text-wrap:pretty
+}
+main .bh-home .bh-visit-reviews a:hover {color:var(--home-teal)}
 main .bh-block .bh-fold {border:0;padding:0;border-top:1px solid #d5dfdc;border-radius:0;background:transparent;box-shadow:none;margin:0}
 main .bh-block .bh-fold:last-of-type {border-bottom:1px solid #d5dfdc}
 main .bh-block .bh-fold>summary {
@@ -151,6 +160,8 @@ main .bh-block .bh-fold>summary::after {
 }
 main .bh-block .bh-fold[open]>summary::after {background-size:100% 1.7px,0 0}
 main .bh-block .bh-fold>summary:hover {color:#142d29}
+main .bh-home .bh-fold>summary::after {content:none}
+main .bh-home .bh-fold>summary>.pmu-event-toggle {margin-left:auto;line-height:1.65;letter-spacing:-.015rem}
 main .bh-block .bh-fold .bh-route {color:var(--bh-ink);padding:0 0 14px}
 main .bh-block .bh-route label {margin-top:5px}
 main .bh-block .bh-sources {margin:0;padding:0;border:0;background:transparent;box-shadow:none}

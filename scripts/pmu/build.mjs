@@ -84,7 +84,7 @@ function translate(n,tr,heading=false){
   if(['alt','aria-label','title','placeholder','aria-description','aria-valuetext','data-title','data-caption','data-hub-preset','data-label','data-media-alt','data-media-caption','data-service-label'].includes(a.name)||
   (n.tagName==='meta'&&a.name==='content'&&['description','og:description','og:title','og:image:alt','twitter:title','twitter:description'].includes(kind)))a.value=tr(a.value)
  }
- const isHeading=heading||/^h[1-6]$/.test(n.tagName)||cls(n,'bphm-motto')||cls(n,'bh-slogan');
+ const isHeading=get(n,'id')!=='opinie-home-title' && (heading||/^h[1-6]$/.test(n.tagName)||cls(n,'bphm-motto')||cls(n,'bh-slogan'));
  for(const c of children(n))translate(c,tr,isHeading)
 }
 const date='2026-12-21';
@@ -299,8 +299,11 @@ function render(path,lang,a){
   const oldRegion=byClass(main,'regional-visit');
   if(oldRegion)replace(oldRegion,'');
   const mission=byClass(main,'pmu-mobile-mission');
-  if(mission)after(mission,panel('home'));
-  else before(byClass(main,'pmu-home-booking'),panel('home'));
+  // Reuse the translated score and stars from HomeMobileReviews.
+  const rating=byClass(main,'pmu-mobile-rating');
+  const visit=panel('home',undefined,rating ? serialize(rating) : '');
+  if(mission)after(mission,visit);
+  else before(byClass(main,'pmu-home-booking'),visit);
   const desc=t('Bogusława Herda, Bielsko-Biała. Makijaż permanentny brwi Silky, ust i oczu. Zobacz efekty, ceny i zaplanuj dojazd z całego Śląska.','Permanent makeup in Bielsko-Biała by Bogusława Herda. Explore Silky brows, lips and eyeliner, see prices and plan your trip from across Silesia.','Bogusława Herda, Bielsko-Biała. Permanentní make-up obočí Silky, rtů a očních linek. Prohlédněte si výsledky, ceny a cestu ze Slezska.');
   for(const key of ['og:description','twitter:description','description'])put(key,desc);
  }else if(path==='/kontakt/'){
