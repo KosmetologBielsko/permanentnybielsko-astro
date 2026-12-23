@@ -19,7 +19,7 @@
 .bh-cover .bh-hero-cta{display:flex;align-items:center;gap:12px;margin-top:clamp(22px,4.1svh,42px)}
 .pmu-home .bh-hero-cta a{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:56px;padding:12px clamp(18px,2.1vw,36px);line-height:1.35;font-size:clamp(.89rem,1.12vw,1rem);font-weight:730;text-decoration:none;color:#fff;border-radius:9px}
 .pmu-home .bh-hero-cta .bh-direct{background:#126b65}
-.pmu-home .bh-hero-cta .bh-effects{background:#fffaf0;color:#112c24}
+.pmu-home .bh-hero-cta .bh-effects{background:#10231e36;border:1px solid #fff9;color:#fff}
 .pmu-home .bh-hero-cta .bh-fees{padding:9px 5px;margin-left:10px;font-size:clamp(.88rem,1.02vw,1rem);text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ecdfca9c}
 .bh-cover .bh-choose{position:absolute;bottom:clamp(18px,4.1svh,50px);left:var(--bh-gutter);right:var(--bh-gutter);display:flex;align-items:center;gap:clamp(14px,2.5vw,39px)}
 .bh-cover .bh-choose[hidden]{display:none}
