@@ -83,7 +83,7 @@ import { socialLinks } from '../data/site-navigation';
       pending = direct = false;
     }
     function openOffer(automatic: boolean) {
-      if (expired() || !root!.isConnected || dialog!.open) return;
+      if (root!.hidden || expired() || !root!.isConnected || dialog!.open) return;
       if (document.querySelector('dialog[open], [data-menu-button][aria-expanded="true"], [data-services-menu][open], [data-services-dropdown][open], [data-mobile-menu]:not([hidden])')) return;
       cancelAuto();
       const active = document.activeElement;
@@ -96,7 +96,7 @@ import { socialLinks } from '../data/site-navigation';
     }
     function schedule() {
       window.clearTimeout(timer);
-      if (!ready || (!direct && !pending) || expired() || document.hidden || (consent && !consent.hidden)) return;
+      if (root!.hidden || !ready || (!direct && !pending) || expired() || document.hidden || (consent && !consent.hidden)) return;
       if (window.location.hash && !direct) return;
       const artwork = root!.querySelector('img');
       if (artwork) artwork.loading = 'eager';
@@ -133,7 +133,16 @@ import { socialLinks } from '../data/site-navigation';
     measureHeader();
     if (header) headerSize?.observe(header);
     window.addEventListener('resize', measureHeader, { passive: true, signal });
-    root.hidden = false;
+    const studioLayout = window.matchMedia('(max-width:1024px), (max-width:1366px) and (hover:none) and (pointer:coarse)');
+    const syncOffer = () => {
+      root.hidden = studioLayout.matches || expired();
+      if (root.hidden) {
+        cancelAuto();
+        if (dialog.open) dialog.close();
+      }
+    };
+    syncOffer();
+    studioLayout.addEventListener('change', syncOffer, { signal });
     trigger.addEventListener('click', () => openOffer(false));
     close.addEventListener('click', () => dialog.close());
     const isOutside = (event: MouseEvent) => {
@@ -148,7 +157,7 @@ import { socialLinks } from '../data/site-navigation';
     dialog.addEventListener('close', () => {
       delete dialog.dataset.initial;
       if (explicit()) window.history.replaceState(window.history.state, '', location.pathname + location.search);
-      if (restoreFocus?.isConnected && !expired()) restoreFocus.focus({ preventScroll: true });
+      if (restoreFocus?.isConnected && !root.hidden && !expired()) restoreFocus.focus({ preventScroll: true });
     });
     document.addEventListener('keydown', event => {
       delete dialog.dataset.initial;

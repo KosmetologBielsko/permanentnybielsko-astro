@@ -1,4 +1,4 @@
-// The first portrait keeps the original Astro srcset. Other photographs are fetched on demand.
+// Preserve the portrait srcset. Each treatment thumbnail uses the smallest gallery file.
 export default function start({main, byClass, tag, get, set, replace, esc, url, t, booksy}) {
   const old=byClass(main,'pmu-home-hero');
   const portrait=tag(byClass(old,'pmu-home-hero-photo'),'img');
@@ -24,7 +24,14 @@ export default function start({main, byClass, tag, get, set, replace, esc, url, 
     return {area,label,first,second,lead,alt,src,srcset,photos,price};
   });
   const a=photos[0];
-  const buttons=photos.map((slide,i)=>`<button type="button" aria-pressed="${!i}" aria-controls="bh-scene" data-slide="${esc(JSON.stringify(slide))}">${slide.label}</button>`).join('');
+  const buttons=photos.map((slide,i)=>{
+    const thumb=i?slide.src.replace('-800.webp','-480.webp'):slide.src;
+    const sizes=i?'':` srcset="${esc(slide.srcset)}" sizes="44px"`;
+    return `<button type="button" aria-pressed="${!i}" aria-controls="bh-scene" data-slide="${esc(JSON.stringify(slide))}">
+      <img class="bh-thumb" src="${esc(thumb)}"${sizes} alt="" width="44" height="44" loading="lazy" decoding="async" fetchpriority="low">
+      <span>${esc(slide.label)}</span>
+    </button>`;
+  }).join('');
   const title=t('Makijaż permanentny w Bielsku-Białej','Permanent makeup in Bielsko-Biała','Permanentní make-up v Bílsku-Bělé');
   const html=`<section class="bh-cover" data-area="" aria-labelledby="home-tytul">
     <div class="bh-art"><img alt="${esc(a.alt)}" src="${esc(a.src)}" srcset="${esc(a.srcset)}" sizes="(max-width: 760px) 100vw, 70vw" width="1122" height="1402" fetchpriority="high" decoding="async"></div>
@@ -44,3 +51,4 @@ export default function start({main, byClass, tag, get, set, replace, esc, url, 
   </section>`;
   replace(old,html);
 }
+

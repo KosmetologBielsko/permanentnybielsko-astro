@@ -1,0 +1,77 @@
+<div class="studio-promo" data-pagefind-ignore data-home={Astro.url.pathname === '/' ? 'yes' : 'no'}>
+  <a class="studio-link" href="https://kosmetologiabielsko.com/">
+    <span class="studio-text">
+      <strong>Zabiegi na twarz i ciało</strong>
+      <span class="studio-domain" translate="no">KosmetologiaBielsko.com</span>
+    </span>
+    <span class="studio-action">Kliknij</span>
+  </a>
+</div>
+
+<script>
+  const strip = document.querySelector<HTMLElement>('.studio-link');
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (strip && header) {
+    const sync = () => {
+      const height = strip.getBoundingClientRect().height;
+      if (!height) return;
+      const top = (parseFloat(getComputedStyle(header).top) || 0) + header.getBoundingClientRect().height;
+      const styles = document.documentElement.style;
+      styles.setProperty('--studio-top', Math.ceil(top) + 'px');
+      styles.setProperty('--studio-h', Math.ceil(height) + 'px');
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(header);
+    observer.observe(strip);
+  }
+</script>
+
+<style is:global>
+  .studio-promo {display:none}
+  @media (max-width:1024px), (max-width:1366px) and (hover:none) and (pointer:coarse) {
+    html:has(.studio-promo) { scroll-padding-top:var(--studio-h,50px) }
+    .studio-promo {display:block}
+    .studio-promo .studio-link {
+      --base:#e2f2ed;
+      --ink:#0e3832;
+      --accent:#10665f;
+      position:fixed;inset:var(--studio-top,65px) 0 auto;z-index:85;
+      display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+      min-height:50px;gap:clamp(22px,8vw,40px);
+      padding:6px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));
+      color:var(--ink);background:var(--base);
+      font:500 1rem/1.22 Inter,system-ui,sans-serif;letter-spacing:-.015em;
+      text-decoration:none;text-align:left;-webkit-font-smoothing:antialiased;
+      box-shadow:inset 0 -1px 0 #0818170c;
+    }
+    .studio-link .studio-text {display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}
+    .studio-link .studio-text strong {font-weight:680;font-size:clamp(.875rem,3.8vw,1rem);letter-spacing:-.022em}
+    .studio-link .studio-domain {font-weight:490;color:var(--accent);font-size:clamp(.75rem,3.16vw,.85rem)}
+    .studio-link .studio-action {
+      flex:none;font-size:clamp(.875rem,3.6vw,.96rem);letter-spacing:-.01em;font-weight:650;
+      text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;
+      color:var(--accent);
+    }
+    .studio-promo .studio-link:focus-visible {outline:2px solid var(--ink);outline-offset:-3px}
+    .studio-link:is(:hover,:active) .studio-action {color:var(--ink);text-decoration-thickness:2px}
+    @media (min-width:560px) {
+      .studio-promo .studio-link {gap:24px;min-height:46px}
+      .studio-link .studio-text {flex-flow:row wrap;align-items:center;gap:4px 18px}
+      .studio-link .studio-domain {padding-inline-start:18px;border-inline-start:1px solid color-mix(in srgb,var(--accent) 32%,transparent)}
+    }
+    body:has(.studio-promo) {--bh-offset:calc(var(--studio-top,65px) + var(--studio-h,50px))}
+    .studio-promo[data-home="no"] {height:var(--studio-h,50px)}
+    .studio-promo ~ main {--pmu-promo-space:var(--studio-h,50px)}
+    .studio-promo ~ main.pmu-home .bh-cover {--bh-top:var(--studio-top,65px);--bh-gift:var(--studio-h,50px)}
+    .studio-promo ~ main.guide-reader .reader-reading {top:var(--bh-offset)}
+    .studio-promo ~ main.guide-reader:is(.pmu-guide-v3,.pmu-guide) :is(.expert-article-nav-section,.price-nav-section,.guide-navigation,.guide-shell>.guide-toc) {top:calc(var(--bh-offset) + 2px)}
+    .studio-promo ~ main.guide-reader:is(.pmu-guide-v3,.pmu-guide) .guide-toc {max-height:calc(100svh - var(--bh-offset) - 12px)}
+    @media (min-width:1025px) {body:has(.studio-promo) .bphm-career-intro {top:calc(var(--bh-offset) + 42px)}}
+    @media (max-width:640px) {
+      body:not(:has([data-cookie-consent]:not([hidden]))) .studio-promo ~ main.pmu-landing:is(.pmu-offer-editorial,.pmu-lips,.pmu-eyes,.pmu-removal,.pmu-training) .pmu-landing-intro,
+      body:not(:has([data-cookie-consent]:not([hidden]))) .studio-promo ~ main.pmu-contact .pmu-contact-copy {min-height:calc(100svh - var(--studio-h,50px))}
+    }
+  }
+  @media print { .studio-promo {display:none} }
+</style>

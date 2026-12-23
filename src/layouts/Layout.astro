@@ -1,4 +1,5 @@
 ---
+import StudioInvitation from '../components/StudioInvitation.astro';
 import ChristmasVoucher from "../components/ChristmasVoucher.astro";
 import "../styles/global.css";
 import { siteConfig, getCanonicalUrl, getOgImageUrl } from "../config/site";
@@ -157,6 +158,7 @@ const structuredDataJson = JSON.stringify(allStructuredData).replace(/</g, "\\u0
 
   <body>
     <ChristmasVoucher />
+    <StudioInvitation />
     <slot />
 
     {isPoradnikArticle && showGuideSocial && <PoradnikSocialBridge />}
