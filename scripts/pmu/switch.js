@@ -1,6 +1,19 @@
 (() => {
   const box = document.querySelector('.bph-languages');
   if (!box) return;
+  // Keep the full set of language links reachable in the menu on narrow phones.
+  const search = box.parentElement.querySelector('.pmu-search-open');
+  const close = document.querySelector('#bph-mobile-menu [data-menu-close]');
+  if (search && close) {
+    const phone = window.matchMedia('(max-width:480px)');
+    const placeLanguages = () => {
+      box.open = false;
+      const anchor = phone.matches ? close : search;
+      if (box.nextElementSibling !== anchor) anchor.before(box);
+    };
+    placeLanguages();
+    phone.addEventListener('change', placeLanguages);
+  }
   const toggle = box.querySelector('summary');
   const links = [...box.querySelectorAll('a[hreflang]')];
   const lang = box.dataset.lang;

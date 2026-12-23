@@ -120,8 +120,6 @@
       if (event.target instanceof Element && event.target.closest('a')) dialog.close();
     });
     window.addEventListener('pagehide', () => dialog.close());
-    window.matchMedia('(min-width:900px) and (orientation:landscape), (min-width:1025px)')
-      .addEventListener('change', event => { if (!event.matches && dialog.open) dialog.close(); });
   }
 </script>
 
@@ -142,6 +140,14 @@
   }
   @media (max-width:999px) {
     .pmu-search-open:not([hidden]) { width:44px; height:44px; border-radius:14px; }
+  }
+  @media (max-width:899.98px), (max-width:1024px) and (orientation:portrait) {
+    .bph-header-shell .pmu-search-open:not([hidden]) {
+      display:inline-flex; align-items:center; justify-content:center;
+      width:44px; height:44px; padding:0; border:0; background:transparent;
+      color:#163b2c; cursor:pointer;
+    }
+    .bph-header-shell .pmu-search-open:hover { background:#f1f4f1; }
   }
   html:has(#pmu-search[open]) { overflow:hidden; }
   #pmu-search {
@@ -168,4 +174,11 @@
   #pmu-search-list a { padding:14px 8px; color:#142c25; font-size:.97rem; font-weight:650; border-bottom:1px solid #e1ebe6; }
   #pmu-search-list a:is(:hover,:focus-visible) { background:#f5f8f6; outline-offset:-3px; }
   #pmu-search-list span { font-size:.78rem; font-weight:500; color:#54635d; }
+  @media (max-width:560px) {
+    #pmu-search { padding:18px 14px; }
+    #pmu-search form { gap:8px; }
+    #pmu-search input { padding:0 10px; font-size:16px; }
+    #pmu-search form button { padding:0 14px; }
+    #pmu-search-list a { flex-direction:column; align-items:flex-start; gap:4px; overflow-wrap:anywhere; }
+  }
 </style>
