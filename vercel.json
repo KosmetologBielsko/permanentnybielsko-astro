@@ -2,6 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/oferta",
+      "destination": "/makijaz-permanentny-bielsko/",
+      "permanent": true
+    },
+    {
+      "source": "/oferta/",
+      "destination": "/makijaz-permanentny-bielsko/",
+      "permanent": true
+    },
+    {
       "source": "/wydarzenia",
       "destination": "/poradnik/wydarzenia/",
       "permanent": true

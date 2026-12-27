@@ -110,7 +110,8 @@ function schema(doc,path,lang,tr,a,canonical,headline,description){
    if(type==='Person'&&v.name==='Bogusława Herda')v.jobTitle=t('Linergistka, trenerka Long-Time-Liner® i ekspertka makijażu permanentnego','Permanent makeup artist and Long-Time-Liner® trainer','Specialistka na permanentní make-up a školitelka Long-Time-Liner®');
    if(type==='Article'||type==='BlogPosting'){
     v.author=person;v.headline=headline;v.description=description;
-    const updated=get(first(doc,n=>n.tagName==='time'&&has(n,'datetime')),'datetime');
+    const modified=first(doc,n=>n.tagName==='time'&&has(n,'data-guide-updated'));
+    const updated=get(modified||first(doc,n=>n.tagName==='time'&&has(n,'datetime')),'datetime');
     if(!a&&/^\d{4}-\d{2}-\d{2}$/.test(updated||'')&&updated>=v.datePublished)v.dateModified=updated;
    }
    if(type==='WebPage'||type==='CollectionPage'){v.name=headline;v.description=description}
@@ -258,6 +259,13 @@ function render(path,lang,a){
  if(guide)for(const n of [...tree(main)])if(n.tagName==='a'&&get(n,'href')==='/poradnik/'&&flat(n).includes('Przy objawach medycznych')){n.tagName=n.nodeName='span';n.attrs=n.attrs.filter(x=>x.name!=='href')}
  if(a){main.attrs=[{name:'class',value:'bh-new'}];inner(main,'')}
  translate(doc,tr);
+ for(const stamp of tree(main)){
+  if(stamp.tagName!=='time'||!has(stamp,'data-guide-updated'))continue;
+  const iso=get(stamp,'datetime');
+  const locale={pl:'pl-PL',en:'en-GB',cs:'cs-CZ'}[lang];
+  const format=get(stamp,'data-guide-updated')==='long'?{dateStyle:'long'}:{};
+  inner(stamp,new Date(iso).toLocaleDateString(locale,{...format,timeZone:'UTC'}));
+ }
  if(path==='/o-mnie/'&&lang!=='pl'){
   const caption=first(main,x=>cls(x,'bphm-new-heading')&&flat(x).includes('Jakarta'));
   if(caption)inner(caption,t('','Jakarta<br>On the other side<br>of the world','Jakarta<br>Na druhé straně<br>světa'));
@@ -341,6 +349,7 @@ function render(path,lang,a){
  for(const n of tree(doc)){
   if(n.tagName==='link'&&get(n,'rel')==='canonical')set(n,'href',canonical);
   else if(['a','area'].includes(n.tagName)&&has(n,'href'))set(n,'href',urlFor(get(n,'href'),lang));
+  if(has(n,'data-service-href'))set(n,'data-service-href',urlFor(get(n,'data-service-href'),lang));
  }
  const versions=[...locales,'x-default'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+base+addr(path,l==='x-default'?'pl':l)+'">').join('');
  append(head,versions+'<link rel="stylesheet" href="/bh-global-2.css">');

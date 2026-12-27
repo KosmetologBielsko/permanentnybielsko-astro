@@ -1,3 +1,6 @@
+---
+const preview = process.env.VERCEL_ENV === "preview";
+---
 <!-- Google Consent Mode v2: granular consent from Permanentny/BPHM consent state -->
 <script is:inline>
   window.dataLayer = window.dataLayer || [];
@@ -41,7 +44,7 @@
   window.gtag('config', 'AW-18200277713');
 </script>
 
-<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-18200277713"></script>
+{!preview && <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-18200277713"></script>}
 
 <!-- Google Ads conversion is marketing measurement and fires only with marketing consent. -->
 <script is:inline>
@@ -64,8 +67,11 @@
     document.addEventListener('click', function (event) {
       var clickedElement = event.target;
       if (!(clickedElement instanceof Element)) return;
-      var booksyLink = clickedElement.closest('a[href*="booksy.com"], a[href*="booksy.pl"]');
-      if (!booksyLink || !hasMarketingConsent() || typeof window.gtag !== 'function') return;
+      var booksyLink = clickedElement.closest('a[href]');
+      if (!(booksyLink instanceof HTMLAnchorElement) || event.defaultPrevented) return;
+      if (booksyLink.protocol !== 'https:' || !/(^|\.)booksy\.(com|net|pl)$/.test(booksyLink.hostname)) return;
+      if (booksyLink.closest('[data-booksy-reviews], [data-booksy-source], [data-assistant-link="booksy"], #privacy-main')) return;
+      if (!hasMarketingConsent() || typeof window.gtag !== 'function') return;
 
       window.gtag('event', 'conversion', {
         send_to: conversionId,

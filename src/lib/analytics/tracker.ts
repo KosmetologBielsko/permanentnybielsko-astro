@@ -518,6 +518,8 @@ export function initPermanentnyAnalytics(options: PermanentnyAnalyticsInit) {
         return;
       }
       if (isHost(info.host, 'booksy.com') || isHost(info.host, 'booksy.pl') || isHost(info.host, 'booksy.net')) {
+        if (event.defaultPrevented || info.protocol !== 'https:' ||
+            anchor.closest('[data-booksy-reviews], [data-booksy-source], [data-assistant-link="booksy"], #privacy-main')) return;
         track('booksy_click', {
           placement,
           service_key: serviceKey,

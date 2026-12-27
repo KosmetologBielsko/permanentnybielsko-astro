@@ -247,7 +247,7 @@ const steps = [
         </article>)}</div>
         <div class="pmu-landing-links"><a href="/galeria/">Zobacz więcej prac w galerii →</a><a href="/cennik-makijaz-permanentny/">Pełny cennik i zasady korekt →</a></div>
       </section>
-      <aside class="pmu-offer-mobile pmu-offer-reviews" id="opinie-pmu" aria-label="Opinie o gabinecie"><div class="pmu-offer-rating"><strong>5.0</strong><div><span class="pmu-offer-stars" aria-label="5 gwiazdek">★★★★★</span><span>Prawie 1300 opinii w Booksy</span></div></div><a href={booksyUrl} target="_blank" rel="noopener noreferrer">Zobacz, jak klientki oceniają wizyty ↗</a></aside>
+      <aside class="pmu-offer-mobile pmu-offer-reviews" id="opinie-pmu" aria-label="Opinie o gabinecie"><div class="pmu-offer-rating"><strong>5.0</strong><div><span class="pmu-offer-stars" aria-label="5 gwiazdek">★★★★★</span><span>Prawie 1300 opinii w Booksy</span></div></div><a data-booksy-reviews href={booksyUrl} target="_blank" rel="noopener noreferrer">Zobacz, jak klientki oceniają wizyty ↗</a></aside>
       <section class="pmu-landing-expert pmu-landing-section" id="boguslawa-herda" aria-labelledby="pmu-doswiadczenie">
         <figure class="pmu-offer-mobile pmu-offer-expert-cover"><Image src={mobileExpert} alt="Bogusława Herda podczas precyzyjnej pracy przy pigmentacji brwi" width={800} widths={[480,800]} sizes="100vw" format="webp" quality={85} loading="lazy" decoding="async" /></figure>
         <figure class="pmu-landing-expert-photo"><Image src={expertPortrait} alt="Bogusława Herda — linergistka i trenerka makijażu permanentnego" width={720} widths={[240,360,540,720]} sizes="(max-width:640px) 200px, (max-width:900px) 280px, 340px" format="webp" quality={82} loading="lazy" decoding="async" /><figcaption>Bogusława Herda<br /><span>Linergistka · kosmetolog · trenerka PMU</span></figcaption></figure>
@@ -262,7 +262,7 @@ const steps = [
 
 <!-- PMU-LANDING-BOOKSY-PROOF -->
 <a
-  class="pmu-landing-review-inline"
+  class="pmu-landing-review-inline" data-booksy-reviews
   href={booksyUrl}
   target="_blank"
   rel="noopener noreferrer"
