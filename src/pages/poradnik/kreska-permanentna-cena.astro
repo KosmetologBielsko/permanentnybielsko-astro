@@ -84,7 +84,7 @@ const structuredData = [
         <nav class="guide-breadcrumbs" aria-label="Ścieżka strony">
           <a href="/">Strona główna</a><span aria-hidden="true">/</span><a href="/poradnik/">Poradnik PMU</a><span aria-hidden="true">/</span><span>Ceny kresek</span>
         </nav>
-        <div class="guide-meta"><span>Ceny PMU · Bielsko-Biała</span><span>Aktualizacja: <time datetime={article.dateModified}>5.10.2026</time></span></div>
+        <div class="guide-meta"><span>Ceny PMU · Bielsko-Biała</span><span>Aktualizacja: <time data-guide-updated datetime={article.dateModified}>{new Date(article.dateModified).toLocaleDateString("pl-PL", { timeZone: "UTC" })}</time></span></div>
         <div class="guide-hero-grid">
           <div>
             <h1>{article.title}</h1>
@@ -201,7 +201,7 @@ const structuredData = [
 
       <section class="guide-section" id="zrodla">
         <p class="guide-kicker">Źródła i aktualność</p><h2>Skąd pochodzą ceny i informacje?</h2>
-        <p class="guide-measure">Ceny i termin korekty pochodzą z <a href="/cennik-makijaz-permanentny/#price-group-2">cennika gabinetu Bogusława Herda</a>. Ostatnia aktualizacja tego poradnika: <time datetime={article.dateModified}>7 września 2026 r.</time></p>
+        <p class="guide-measure">Ceny i termin korekty pochodzą z <a href="/cennik-makijaz-permanentny/#price-group-2">cennika gabinetu Bogusława Herda</a>.</p>
         <p class="guide-measure">Informacje o specyfice pigmentacji i możliwych powikłaniach uzupełniamy materiałami dermatologicznymi oraz instytucjonalnymi. Źródła te dotyczą PMU i bezpieczeństwa — ceny określa gabinet.</p>
         <ul class="guide-sources">
           <li><a href="https://pubmed.ncbi.nlm.nih.gov/38901732/" target="_blank" rel="noopener noreferrer">Permanent makeup: A review of its technique, regulation, and complications</a><span>Przegląd dermatologiczny · PubMed</span></li>
@@ -319,6 +319,7 @@ const structuredData = [
   .guide-faq details p { margin-bottom: 14px; }
   .guide-sources { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 18px; }
   .guide-sources li { border-left: 2px solid #cce5df; padding-left: 18px; }
+  #zrodla .guide-measure a { text-decoration: underline; text-underline-offset: .18em; }
   .guide-sources a { font-weight: 650; }
   .guide-sources span { display: block; font-size: .85rem; margin-top: 3px; color: var(--guide-muted); }
   .pmu-guide .guide-small { max-width: 850px; font-size: .875rem; }

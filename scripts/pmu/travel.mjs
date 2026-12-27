@@ -13,7 +13,7 @@ export function wording(lang) {
  const proof=t('O jakości pracy gabinetu mówią same klientki. Przeczytaj, jak wspominają konsultację, przebieg wizyty i efekt.','Clients describe the quality of our work in their own words. Read about their consultations, appointments and results.','O kvalitě práce studia nejlépe vypovídají samy klientky. Přečtěte si, jak hodnotí konzultaci, návštěvu i výsledek.');
  const why=t('Kiedy warto dojechać?','When is the trip worth it?','Kdy se vyplatí přijet?');
  const confidence=t('Warto pojechać dalej, jeśli odpowiada Ci styl wygojonych prac i masz pewność, że rozumiesz plan zabiegu. Przed wyjazdem ustal, co obejmuje cena i kiedy zaplanować korektę.','It’s worth travelling further if you like the healed results and feel confident about the treatment plan. Before you set off, check what the price includes and when to return for a touch-up.','Pokud se vám líbí zahojené výsledky a máte jasno v postupu, vyplatí se i delší cesta. Předem si ověřte, co zahrnuje cena a kdy počítat s korekcí.');
- const trust='<a href="'+booksy+'">'+t('Prawie 1300 opinii na Booksy','Nearly 1,300 reviews on Booksy','Téměř 1 300 hodnocení na Booksy')+' ↗</a>';
+ const trust='<a data-booksy-reviews href="'+booksy+'">'+t('Prawie 1300 opinii na Booksy','Nearly 1,300 reviews on Booksy','Téměř 1 300 hodnocení na Booksy')+' ↗</a>';
  const go=t('Sprawdź dojazd','Plan your trip','Naplánovat cestu');
  const source=t('Dane tras','Route data','Údaje o trase');
  const contact=t('Kontakt z gabinetem','Contact the studio','Kontaktovat studio');

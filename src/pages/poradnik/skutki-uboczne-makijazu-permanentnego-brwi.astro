@@ -104,10 +104,9 @@ const articleWithImages = structuredData.map(item => item["@type"] === "Article"
             <div class="price-meta">
               <span>{article.category}</span>
               <span>{article.readingTime}</span>
-              <span>Aktualizacja: 27.08.2026</span>
             </div>
             <h1>{article.title}</h1><p class="price-lead">{article.lead}</p>
-<GuideArticleByline />
+            <GuideArticleByline date={article.dateModified} />
 
             <div class="price-hero-actions">
               <a class="price-primary" href="#typowe">Typowe czy alarmowe? <span aria-hidden="true">→</span></a>
