@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {cities,cityPage,cityLinks,pathFor} from './visit-city.mjs';
 import {makeViews} from './views/views.mjs';
 import {booksy,locales,wording,booking,regional,routes} from './travel.mjs';
 import {guides} from './region.mjs';
@@ -341,6 +342,11 @@ function render(path,lang,a){
  }else if(path==='/poradnik/wydarzenia/')append(main,beauty);
  else if(byClass(main,'visit-link'))append(byClass(main,'visit-link'),'<a href="'+regional+'">'+hub+' →</a>');
  if(a||guide)illustrate(main,path,lang);
+ if(path===regional && lang==='pl'){
+   const route=byClass(main,'bh-route');
+   if(route)after(route,cityLinks());
+   else append(main,cityLinks());
+ }
  const headline=a?title(a.h1):guide?normalize(flat(tag(main,'h1'))):flat(titleNode);
  schema(doc,path,lang,tr,a,canonical,headline,get(meta('description'),'content'));
  put('og:locale',{pl:'pl_PL',en:'en_GB',cs:'cs_CZ'}[lang]);
@@ -372,9 +378,20 @@ for(const [i,lang] of locales.entries()){
  for(const path of paths)render(path,lang,extra.find(x=>x.path===path));
  const idx=search.map(o=>{const tr=localizer(lang,o.href);return {...o,title:tr(o.title),keywords:tr(o.keywords),kind:o.kind==='Strona'?t('Strona','Page','Stránka'):t('Poradnik','Guide','Článek'),href:addr(o.href,lang)}});
  for(const a of extra)idx.push({title:title(a.h1),href:addr(a.path,lang),kind:t('Poradnik','Guide','Článek'),keywords:a.description+' '+(a.city||'')});
+ if(lang==='pl')for(const c of cities)idx.push({title:c.title,href:pathFor(c),kind:'Strona',keywords:c.city+' '+c.description});
  save(addr('/szukaj.json',lang),JSON.stringify(idx));
 }
 const locations=locales.flatMap(l=>paths.map(p=>base+addr(p,l)));
+// The ten city pages are Polish-only and use the fully rendered home components.
+const home=read(join(root,'index.html'));
+const cityCSS=guideAsset('visit-city.css'), cityJS=guideAsset('visit-city.js');
+for(const c of cities){
+ const path=pathFor(c);
+ if(locations.includes(base+path))throw new Error('Duplicate URL '+path);
+ const html=cityPage(c,home,cityCSS,cityJS,{base,tree,get,set,cls,children,first,tag,byClass,flat,inner,append,before,after,replace});
+ save(path+'index.html',html);
+ locations.push(base+path);
+}
 save('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locations.map(url=>'<url><loc>'+esc(url)+'</loc></url>').join('\n')+'\n</urlset>\n');
 save('/bh-global-2.js',resource('switch.js')+'\n'+resource('route.js')+'\n'+resource('live.js')+'\n'+resource('photography.js'));
 save('/bh-global-2.css',resource('switch.css')+'\n'+resource('site.css')+'\n'+resource('photography.css'));

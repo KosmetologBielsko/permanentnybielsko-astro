@@ -1,0 +1,682 @@
+[
+  {
+    "slug": "katowice",
+    "city": "Katowice",
+    "origin": "z Katowic",
+    "mins": 60,
+    "km": 59,
+    "svc": "silky",
+    "guide": "silky-hairstroke-brows-naturalny-wlos-maszynowy",
+    "read": "Jak powstają brwi Silky?",
+    "title": "Makijaż permanentny dla klientek z Katowic | Bogusława Herda",
+    "description": "Brwi Silky, usta i kreski w gabinecie Bogusławy Herdy w Bielsku-Białej. Sprawdź dojazd z Katowic, porównaj ceny i oblicz czas wizyty z powrotem.",
+    "lead": "Brwi Silky, usta i kreski w moim gabinecie w centrum Bielska-Białej.",
+    "kicker": "Brwi, usta i oczy",
+    "heading": "Jaki efekt lubisz na co dzień?",
+    "intro": "Wybierz to, co najczęściej poprawiasz przed wyjściem z domu. Zobacz, jak mogę podkreślić brwi, przywrócić ustom kolor albo zaznaczyć linię rzęs. Przy każdym zabiegu znajdziesz cenę i przykłady moich prac.",
+    "cards": {
+      "metody": {
+        "description": "Jeśli kredką dorysowujesz tylko kilka włosków, zobacz moją autorską technikę Silky. Kierunek każdej linii dopasowuję do Twoich brwi.",
+        "kicker": "Włos maszynowy",
+        "heading": "Brwi włoskowe Silky",
+        "price": "1400 zł",
+        "link": "Zobacz technikę Silky"
+      },
+      "home-brwi-cien": {
+        "description": "Wolisz efekt miękko roztartego pudru? Wspólnie ustalimy, ile koloru zostawić u nasady, a ile przy końcówce łuku.",
+        "kicker": "Ombre i efekt pudrowy",
+        "heading": "Brwi metodą cienia",
+        "price": "1200 zł",
+        "link": "Poznaj cieniowanie"
+      },
+      "home-usta": {
+        "description": "Przywieź swoją ulubioną pomadkę. Zobaczymy, jak jej odcień wypada przy naturalnym kolorze ust i jak delikatnie zaznaczyć kontur.",
+        "kicker": "Odcień i kontur",
+        "heading": "Makijaż permanentny ust",
+        "price": "1400 zł",
+        "link": "Zobacz pigmentację ust"
+      },
+      "home-kreski": {
+        "description": "Na otwartym oku porównamy dyskretne zagęszczenie linii rzęs i dekoracyjną kreskę. Sprawdzimy, gdzie zakończyć ją przy Twojej powiece.",
+        "kicker": "Linia rzęs i eyeliner",
+        "heading": "Kreski permanentne",
+        "price": "od 500 zł",
+        "link": "Porównaj rodzaje kresek"
+      }
+    },
+    "photos": [
+      {
+        "src": "/images/galeria-10/silky/silky-02-800.webp",
+        "alt": "Silky — włos maszynowy w zbliżeniu",
+        "url": "/galeria/#galeria-silky"
+      },
+      {
+        "src": "/images/galeria-10/silky/silky-12-800.webp",
+        "alt": "Silky — brwi w szerszym kadrze",
+        "url": "/galeria/#galeria-silky"
+      }
+    ],
+    "story": "Jak oglądać brwi Silky?",
+    "copy": "Na pierwszym zdjęciu zwróć uwagę na odstępy między włoskami. Drugie pokazuje brwi z nieco większej odległości. W którym ujęciu łatwiej Ci ocenić, czy taki efekt pasowałby do Ciebie?",
+    "more": "Przed wizytą zapisz dwa zdjęcia. Na jednym zaznacz początek brwi, który Ci się podoba, na drugim ich zakończenie. W gabinecie porównamy je z Twoimi naturalnymi łukami.",
+    "rail": null,
+    "questions": [
+      [
+        "Czy przyjmujesz też w Katowicach?",
+        "Wszystkie wizyty, w tym konsultacje i korekty, odbywają się w moim gabinecie przy ul. Barlickiego 5/23 w Bielsku-Białej. Z centrum Katowic to orientacyjnie godzina jazdy samochodem w jedną stronę."
+      ],
+      [
+        "Jak ustalić przed wyjazdem, czy mogę wybrać Silky?",
+        "Opisz, jak na co dzień podkreślasz brwi. Jeśli masz już pigment, prześlij także zdjęcie w dziennym świetle bez filtra i datę zabiegu. Pomogę wybrać rodzaj wizyty. Na miejscu obejrzę skórę i ustalimy, czy włoski będą dobrze widoczne."
+      ],
+      [
+        "Czy na rysunek wstępny muszę przyjechać osobno?",
+        "Rysunek wykonuję przed pigmentacją w ramach głównej wizyty. Jeśli chcesz najpierw omówić wcześniejszą pracę lub rozważasz kilka metod, możesz zarezerwować osobną konsultację. Trwa 30 minut i kosztuje 50 zł."
+      ],
+      [
+        "Ile czasu zajmą brwi z dojazdem z Katowic?",
+        "Z centrum zaplanuj około 4 godzin na wyjazd na cieniowanie albo 4 godziny i 10 minut na brwi włoskowe Silky. To czas pierwszej wizyty i przejazdu autem w obie strony. Dodaj zapas na szukanie miejsca parkingowego i dojście."
+      ],
+      [
+        "Kiedy zaplanować drugi przyjazd na korektę?",
+        "W przypadku zabiegów oznaczonych gwiazdką w cenniku jedna korekta po wygojeniu jest w cenie. Termin ustalamy do trzech miesięcy od zabiegu głównego. To oddzielna wizyta, więc uwzględnij też ponowny dojazd."
+      ],
+      [
+        "Mam brwi wykonane w innym salonie. Co zarezerwować?",
+        "Najpierw pokaż mi obecny kolor i kształt. Cena odświeżenia dotyczy moich własnych prac do dwóch lat. Zmianę wcześniejszej pigmentacji z innego gabinetu wycenię po konsultacji."
+      ],
+      [
+        "Jak przygotować się do rozmowy o kolorze ust?",
+        "Przywieź pomadkę, po którą sięgasz najczęściej, albo zdjęcie ust w jej odcieniu. Powiedz mi, czy zależy Ci na podkreśleniu konturu, czy przede wszystkim na bardziej równomiernym kolorze."
+      ],
+      [
+        "Jak porównać kreskę przy rzęsach z eyelinerem?",
+        "Zobacz, jak linia wygląda na otwartym oku. Na zdjęciu z boku porównaj jej grubość i zakończenie. W poradniku dla klientek z Katowic pokazuję, które ujęcia warto zapisać przed wizytą."
+      ]
+    ],
+    "related": [
+      "kreski-permanentne-katowice-jak-porownac-zdjecia",
+      "Kreski permanentne dla klientek z Katowic"
+    ]
+  },
+  {
+    "slug": "czechowice-dziedzice",
+    "city": "Czechowice-Dziedzice",
+    "origin": "z Czechowic-Dziedzic",
+    "mins": 20,
+    "km": 13,
+    "svc": "cien",
+    "guide": "brwi-permanentne-czechowice-dziedzice-wloski-czy-cien",
+    "read": "Porównaj trzy techniki brwi",
+    "title": "Makijaż permanentny dla klientek z Czechowic-Dziedzic",
+    "description": "Zobacz kształt swoich brwi, zanim zdecydujesz się na pigment. Gabinet Bogusławy Herdy w Bielsku-Białej. Sprawdź ceny i dojazd z Czechowic-Dziedzic.",
+    "lead": "Zobacz kształt swoich brwi, zanim zdecydujesz się na pigment.",
+    "kicker": "Bogusława Herda  ·  Pierwsza wizyta",
+    "heading": "Pierwszy makijaż permanentny blisko Czechowic-Dziedzic",
+    "intro": "Z Czechowic-Dziedzic do mojego gabinetu w centrum Bielska-Białej jest około 13 km. Jeśli zastanawiasz się nad pierwszą pigmentacją, zacznijmy od rysunku i tego, co chcesz w swoich brwiach zachować.",
+    "cards": {
+      "home-brwi-cien": {
+        "description": "Na wstępnym rysunku razem sprawdzimy, gdzie zacząć łuk i jak wysoko go poprowadzić."
+      },
+      "metody": {
+        "description": "Zaznaczę na szkicu kilka włosków, żebyś mogła ocenić ich kierunek i rozmieszczenie."
+      },
+      "home-usta": {
+        "description": "Najpierw naszkicuję kontur ust, żebyś mogła obejrzeć go także w uśmiechu."
+      },
+      "home-kreski": {
+        "description": "Przy otwartych oczach wspólnie ocenimy, jak na Twojej powiece układa się szkic kreski."
+      }
+    },
+    "photos": [
+      {
+        "src": "/images/galeria-10/cien/cien-08-800.webp",
+        "alt": "Metoda cienia — brwi w szerszym kadrze",
+        "url": "/galeria/#galeria-brwi"
+      },
+      {
+        "src": "/images/galeria-10/cien/cien-12-800.webp",
+        "alt": "Metoda cienia — miękki początek brwi",
+        "url": "/galeria/#galeria-brwi"
+      }
+    ],
+    "story": "Najpierw spójrz w lustro",
+    "copy": "Kiedy wykonam wstępny rysunek, poproszę Cię, żebyś usiadła prosto i spojrzała na całą twarz. Możesz wtedy ocenić wysokość łuku, szerokość brwi i odległość między nimi.",
+    "more": "Wolisz krótszą końcówkę albo mniej zaznaczoną nasadę? To dobry moment, żeby mi o tym powiedzieć. Poprawimy rysunek i dopiero po Twojej akceptacji przejdziemy do pigmentacji.",
+    "rail": {
+      "text": "Jeśli mieszkasz na południu Czechowic, sprawdź odjazdy z przystanku Czechowice-Dziedzice Południowe. Na linii S5 masz też do wyboru stację Czechowice-Dziedzice i osobny punkt o nazwie Czechowice-Dziedzice Przystanek. Upewnij się, że Twój pociąg do stacji Bielsko-Biała Główna zatrzymuje się tam, gdzie chcesz wsiąść.",
+      "url": "https://www.kolejeslaskie.pl/liniowy-rozklad-jazdy-linie/?ksl_route=S5",
+      "label": "Sprawdź przystanki S5"
+    },
+    "questions": [
+      [
+        "Nie wiem, którą metodę wybrać w Booksy. Co zrobić?",
+        "Zadzwoń i opowiedz mi, jak zwykle malujesz brwi. Pomogę Ci wybrać rodzaj wizyty i zarezerwować wystarczająco dużo czasu na rysunek."
+      ],
+      [
+        "Czy przywieźć zdjęcie brwi pomalowanych kredką?",
+        "Tak, zwłaszcza jeśli masz swój ulubiony sposób podkreślania łuku. Na zdjęciu pokażesz mi, jak lubisz zaznaczać nasadę i gdzie kończysz linię."
+      ],
+      [
+        "Ile czasu zarezerwować na cieniowanie z dojazdem?",
+        "Z Czechowic-Dziedzic to orientacyjnie 40 minut jazdy w obie strony i 2 godziny w gabinecie. Dolicz czas na dojście od samochodu lub ze stacji."
+      ]
+    ]
+  },
+  {
+    "slug": "zywiec",
+    "city": "Żywiec",
+    "origin": "z Żywca",
+    "mins": 25,
+    "km": 26,
+    "svc": "usuwanie",
+    "guide": "brwi-permanentne-po-latach",
+    "read": "Odświeżenie brwi po latach",
+    "title": "Brwi po latach i usuwanie PMU | Z Żywca do Bielska-Białej",
+    "description": "Masz już pigment w brwiach? Zobacz, co warto ustalić przed kolejną wizytą. Gabinet Bogusławy Herdy w Bielsku-Białej. Sprawdź ceny i dojazd z Żywca.",
+    "lead": "Masz już pigment w brwiach? Zobacz, co warto ustalić przed kolejną wizytą.",
+    "kicker": "Bogusława Herda  ·  Brwi po latach",
+    "heading": "Makijaż permanentny po latach. Przyjazd z Żywca",
+    "intro": "Kolor brwi się zmienił, a dawny kształt przestał Ci odpowiadać? Zanim ruszysz z Żywca na odświeżenie, opowiedz mi o poprzednim zabiegu. Ustalimy, co warto ocenić na pierwszym spotkaniu w Bielsku-Białej.",
+    "cards": {
+      "home-brwi-cien": {
+        "description": "Przed decyzją o odświeżeniu sprawdzę z Tobą, ile koloru pozostało w obu łukach."
+      },
+      "metody": {
+        "description": "Obejrzę poprzednią pigmentację i ocenię, czy na jej tle będzie widać delikatne włoski."
+      },
+      "home-usta": {
+        "description": "Opowiedz mi, jak zmieniał się odcień Twoich ust od ostatniej pigmentacji."
+      },
+      "home-kreski": {
+        "description": "Przyjrzymy się starej kresce z bliska i omówimy, co chciałabyś w niej zachować."
+      }
+    },
+    "photos": [
+      {
+        "src": "/images/galeria-10/cien/cien-07-800.webp",
+        "alt": "Metoda cienia — wykończenie łuku brwiowego",
+        "url": "/galeria/#galeria-brwi"
+      },
+      {
+        "src": "/images/galeria-10/silky/silky-08-800.webp",
+        "alt": "Silky — włos maszynowy w zbliżeniu",
+        "url": "/galeria/#galeria-silky"
+      }
+    ],
+    "story": "Co zostało z poprzedniego kształtu?",
+    "copy": "Spójrz na końcówkę brwi bez kredki. Czy widzisz tam jeszcze wyraźny kontur? Zwróć też uwagę, czy pigment wychodzi poza linię, którą malujesz dzisiaj.",
+    "more": "W galerii porównaj dwa różne sposoby wykończenia brwi. Zaznacz, co Ci się podoba. W gabinecie sprawdzę, ile miejsca na taki rysunek zostawia wcześniejsza pigmentacja.",
+    "rail": {
+      "text": "Z Żywca możesz pojechać pociągiem S5 w kierunku Katowic. Po drodze miniesz kilka przystanków w Bielsku-Białej, w tym Lipnik. Wysiądź na stacji Bielsko-Biała Główna i zostaw sobie chwilę na spacer do gabinetu przy Barlickiego.",
+      "url": "https://www.kolejeslaskie.pl/liniowy-rozklad-jazdy-linie/?ksl_route=S5",
+      "label": "Zobacz trasę z Żywca"
+    },
+    "questions": [
+      [
+        "Co wysłać przed wyjazdem z Żywca?",
+        "Przydadzą się zdjęcie brwi na wprost, zbliżenie bez filtrów i orientacyjna data ostatniej pigmentacji. Wspomnij też o wcześniejszym rozjaśnianiu lub usuwaniu."
+      ],
+      [
+        "Czy poprzedni makijaż zawsze trzeba usunąć?",
+        "O tym zdecydujemy po ocenie koloru, nasycenia i położenia pigmentu. Czasem wystarczy odświeżenie, w innych sytuacjach najpierw omawiamy rozjaśnienie."
+      ],
+      [
+        "Co obejmuje cena laserowego usuwania?",
+        "Kwota 200–400 zł dotyczy jednej sesji. Zanim zaplanujesz kolejne dojazdy, omówimy, jaki zakres pracy będzie potrzebny w Twoim przypadku."
+      ]
+    ]
+  },
+  {
+    "slug": "pszczyna",
+    "city": "Pszczyna",
+    "origin": "z Pszczyny",
+    "mins": 30,
+    "km": 22,
+    "svc": "usta",
+    "guide": "makijaz-permanentny-ust-jak-wybrac-kolor",
+    "read": "Jak wybieram kolor ust?",
+    "title": "Makijaż permanentny ust dla klientek z Pszczyny",
+    "description": "Róż, malina czy ciepła czerwień? Zacznijmy od Twojego koloru ust. Gabinet Bogusławy Herdy w Bielsku-Białej. Sprawdź ceny i dojazd z Pszczyny.",
+    "lead": "Róż, malina czy ciepła czerwień? Zacznijmy od Twojego koloru ust.",
+    "kicker": "Bogusława Herda  ·  Kolor ust",
+    "heading": "Makijaż permanentny ust dla klientek z Pszczyny",
+    "intro": "Masz pomadkę, po którą sięgasz niemal codziennie? Zabierz ją z Pszczyny na spotkanie w Bielsku-Białej. Pomoże mi zrozumieć, jaki odcień lubisz i jak mocno chcesz podkreślić usta.",
+    "cards": {
+      "home-usta": {
+        "description": "Na przykładzie Twojej ulubionej pomadki łatwiej mi będzie zrozumieć, jaki róż lubisz."
+      },
+      "home-brwi-cien": {
+        "description": "Gdy zależy Ci na podkreśleniu ust, możemy wspólnie rozważyć jaśniejszy cień na brwiach."
+      },
+      "metody": {
+        "description": "Pokażę Ci na zdjęciach, jak cienkie włoski układają się na początku łuku."
+      },
+      "home-kreski": {
+        "description": "Porównamy dwie grubości kreski, żebyś mogła wybrać tę, w której czujesz się najlepiej."
+      }
+    },
+    "photos": [
+      {
+        "src": "/images/galeria-10/usta/usta-05-800.webp",
+        "alt": "Róż — detal koloru",
+        "url": "/galeria/#galeria-usta"
+      },
+      {
+        "src": "/images/galeria-10/usta/usta-14-800.webp",
+        "alt": "Ciepły odcień — efekt z połyskiem",
+        "url": "/galeria/#galeria-usta"
+      }
+    ],
+    "story": "Jeden róż może mieć wiele odcieni",
+    "copy": "Przyjrzyj się dwóm pracom z galerii. W jednej uwagę przyciąga chłodniejszy róż, w drugiej ciepły ton. Zastanów się, jak któryś z tych kolorów wyglądałby przy Twojej cerze bez podkładu.",
+    "more": "Na spotkaniu porównamy wybrany odcień z naturalną czerwienią wargową. Pokaż mi też, czy chcesz wyraźniejszego łuku Kupidyna, czy zależy Ci przede wszystkim na wyrównaniu koloru.",
+    "rail": {
+      "text": "Jeśli bliżej Ci na przystanek Pszczyna Czarków, sprawdź najpierw połączenia S72 do stacji Bielsko-Biała Główna. Ze stacji Pszczyna możesz też wybrać linię S5. Przed rezerwacją wizyty porównaj odjazdy z obu miejsc.",
+      "url": "https://www.kolejeslaskie.pl/liniowy-rozklad-jazdy-linie/?ksl_route=S72",
+      "label": "Zobacz trasę przez Czarków"
+    },
+    "questions": [
+      [
+        "Czy wystarczy zdjęcie pomadki w telefonie?",
+        "Przyda się też zdjęcie, na którym masz ją na ustach w dziennym świetle. Łatwiej zobaczę, ile kontrastu lubisz między ustami a cerą."
+      ],
+      [
+        "Które zdjęcia najlepiej pokazują docelowy odcień?",
+        "Poproś o zdjęcia po wygojeniu. Przy porównywaniu prac zwróć uwagę na światło i połysk, bo ten sam odcień może wyglądać na nich inaczej."
+      ],
+      [
+        "Czy zdążę wrócić do Pszczyny w trzy godziny?",
+        "Dwie godziny wizyty i około godziny jazdy w obie strony zajmą już cały ten czas. Zaplanuj dodatkowy zapas na ruch w centrum i drogę z parkingu."
+      ]
+    ]
+  },
+  {
+    "slug": "cieszyn",
+    "city": "Cieszyn",
+    "origin": "z Cieszyna",
+    "mins": 30,
+    "km": 38,
+    "svc": "cien",
+    "guide": "metody-brwi-permanentnych-ombre-pudrowe-wloskowe",
+    "read": "Brwi pudrowe, ombré czy włoski?",
+    "title": "Brwi permanentne metodą cienia | Z Cieszyna do Bielska-Białej",
+    "description": "Miękki początek brwi i wyraźniejsza końcówka. Zobacz, jak dobieram cień. Gabinet Bogusławy Herdy w Bielsku-Białej. Sprawdź ceny i dojazd z Cieszyna.",
+    "lead": "Miękki początek brwi i wyraźniejsza końcówka. Zobacz, jak dobieram cień.",
+    "kicker": "Bogusława Herda  ·  Brwi metodą cienia",
+    "heading": "Brwi permanentne dla klientek z Cieszyna",
+    "intro": "Jeżeli zwykle wypełniasz brwi cieniem, przyjrzyj się przejściom koloru w moich pracach. Zanim wybierzesz termin i przyjedziesz z Cieszyna, porównaj początek łuku z jego końcówką.",
+    "cards": {
+      "home-brwi-cien": {
+        "description": "Na przykładach porównamy stopniowanie cienia od nasady brwi po końcówkę."
+      },
+      "metody": {
+        "description": "Podpowiem Ci, jak ocenić rysunek pojedynczych włosków na zdjęciach po wygojeniu."
+      },
+      "home-usta": {
+        "description": "Zacznijmy od zdjęć ust, których wyjściowy kolor przypominał Twój."
+      },
+      "home-kreski": {
+        "description": "Wybierz szersze ujęcie, żeby ocenić, jak mocno kreska podkreśla oczy."
+      }
+    },
+    "photos": [
+      {
+        "src": "/images/galeria-10/cien/cien-02-800.webp",
+        "alt": "Metoda cienia — delikatne przejście koloru",
+        "url": "/galeria/#galeria-brwi"
+      },
+      {
+        "src": "/images/galeria-10/cien/cien-15-800.webp",
+        "alt": "Metoda cienia — kształt i nasycenie",
+        "url": "/galeria/#galeria-brwi"
+      }
+    ],
+    "story": "Gdzie powinien zaczynać się cień?",
+    "copy": "Przesuń wzrok od nasady brwi w stronę skroni. U jednej osoby kolor może narastać bardzo powoli. U innej wyraźniejszy środek łuku równoważy naturalnie gęstą końcówkę.",
+    "more": "Gdy spodoba Ci się zdjęcie, zapytaj, kiedy zostało wykonane. Do oceny intensywności cienia po wygojeniu najlepiej służą prace pokazane właśnie na tym etapie. W mojej galerii możesz porównać kształty.",
+    "rail": {
+      "text": "W Cieszynie do autobusu Linea-Trans możesz wsiąść na dworcu albo przy uniwersytecie, na przystanku Cieszyn UŚ przy ul. Bielskiej. Wybierz kurs przez Skoczów do przystanku Bielsko-Biała Wałowa CH. Stamtąd do gabinetu przy Barlickiego dojdziesz pieszo.",
+      "url": "https://linea-trans.com.pl/rozklad-jazdy/",
+      "label": "Sprawdź rozkład Linea-Trans"
+    },
+    "questions": [
+      [
+        "Czy cieniowanie musi mieć wyraźną dolną linię?",
+        "Możemy omówić zarówno rozproszoną krawędź, jak i dokładniej zarysowany łuk. Powiedz mi, jak wyglądają Twoje brwi, kiedy dobrze się w nich czujesz."
+      ],
+      [
+        "Jak porównać brwi po wygojeniu z pierwszym zdjęciem?",
+        "Poszukaj dwóch ujęć tej samej osoby w podobnym świetle i z tej samej odległości. Porównaj szczególnie nasadę i dolną linię łuku."
+      ],
+      [
+        "Jak wrócić do Cieszyna po wizycie?",
+        "Jeśli jedziesz autobusem, sprawdź kurs powrotny z Wałowej w Bielsku-Białej. Do dwóch godzin cieniowania dolicz spokojne dojście z Barlickiego na przystanek."
+      ]
+    ]
+  },
+  {
+    "slug": "skoczow",
+    "city": "Skoczów",
+    "origin": "ze Skoczowa",
+    "mins": 25,
+    "km": 25,
+    "svc": "rzesy",
+    "guide": "kreska-zageszczajaca-linie-rzes",
+    "read": "Zobacz, czym jest zagęszczenie linii rzęs",
+    "title": "Kreska zagęszczająca rzęsy | Ze Skoczowa do Bielska-Białej",
+    "description": "Lubisz efekt tuszu bez wyciągniętej kreski? Przyjrzyj się linii rzęs. Gabinet Bogusławy Herdy w Bielsku-Białej. Sprawdź ceny i dojazd ze Skoczowa.",
+    "lead": "Lubisz efekt tuszu bez wyciągniętej kreski? Przyjrzyj się linii rzęs.",
+    "kicker": "Bogusława Herda  ·  Linia rzęs",
+    "heading": "Kreska permanentna dla klientek ze Skoczowa",
+    "intro": "Jeśli rano wystarcza Ci tusz do rzęs, zacznij od najdelikatniejszej kreski w mojej ofercie. W drodze ze Skoczowa do Bielska-Białej możesz już wiedzieć, o co zapytać przy projektowaniu linii.",
+    "cards": {
+      "home-kreski": {
+        "description": "Pokażę Ci z bliska, jak prowadzę kreskę zagęszczającą tuż przy nasadzie rzęs."
+      },
+      "home-brwi-cien": {
+        "description": "Jeśli na co dzień malujesz tylko rzęsy, możemy zacząć od szkicu lekko przyciemnionych brwi."
+      },
+      "metody": {
+        "description": "Wspólnie wybierzemy miejsca, w których pojedyncze włoski mogą uzupełnić Twój łuk."
+      },
+      "home-usta": {
+        "description": "Przyjrzymy się barwie Twoich ust w świetle dziennym i porozmawiamy o odcieniu."
+      }
+    },
+    "photos": [
+      {
+        "src": "/images/galeria-10/oczy/oczy-02-800.webp",
+        "alt": "Górna kreska — detal przy linii rzęs",
+        "url": "/galeria/#galeria-kreski"
+      },
+      {
+        "src": "/images/galeria-10/oczy/oczy-01-800.webp",
+        "alt": "Górna kreska — subtelne podkreślenie oka",
+        "url": "/galeria/#galeria-kreski"
+      }
+    ],
+    "story": "Jak wygląda kreska przy otwartym oku?",
+    "copy": "Na zbliżeniu poszukaj miejsca, w którym linia styka się z rzęsami. Potem spójrz na całe oko. Właśnie z tej perspektywy najlepiej ocenisz, jak mocno chcesz podkreślić spojrzenie.",
+    "more": "Na spotkaniu pokaż mi, gdzie kończysz kreskę, kiedy malujesz ją sama. Jeśli zwykle jej nie rysujesz, zacznijmy od zaznaczenia samej nasady rzęs.",
+    "rail": {
+      "text": "Górny Bór, dworzec autobusowy czy ul. Bielska? W Skoczowie na każdym z tych przystanków możesz wsiąść do autobusu Linea-Trans w stronę Bielska-Białej. Po wizycie szukaj przystanku powrotnego Wałowa CH obok Galerii Sfera, przy stacji paliw.",
+      "url": "https://linea-trans.com.pl/rozklad-jazdy-wg-przystankow-bielsko-biala-cieszyn-przez-skoczow/",
+      "label": "Sprawdź przystanki powrotne"
+    },
+    "questions": [
+      [
+        "Czy można zostawić zewnętrzny kącik bez ogonka?",
+        "Tak. Przy zagęszczeniu linii rzęs skupiam się na ich nasadzie. Jeśli zechcesz porównać taki efekt z eyelinerem, pokażę Ci różnicę na rysunku."
+      ],
+      [
+        "Jakie ujęcie oka przyda się do rozmowy?",
+        "Wybierz zdjęcie na wprost, z otwartymi oczami i rozluźnionym czołem. Dodatkowe ujęcie z boku pokaże, jak układa się końcówka linii."
+      ],
+      [
+        "Ile trwa wyjazd ze Skoczowa na kreskę?",
+        "Na samą wizytę przewiduję 2 godziny. Samochodem dolicz około 50 minut na obie drogi. Jeśli jedziesz autobusem, sprawdź kurs powrotny z Wałowej."
+      ]
+    ]
+  },
+  {
+    "slug": "kety",
+    "city": "Kęty",
+    "origin": "z Kęt",
+    "mins": 20,
+    "km": 16,
+    "svc": "hybryda",
+    "guide": "rysunek-wstepny-przed-makijazem-permanentnym",
+    "read": "Zobacz, jak powstaje rysunek wstępny",
+    "title": "Brwi permanentne dla klientek z Kęt | Włoski i cień",
+    "description": "Gdy jedna brew jest pełniejsza, zacznijmy od porównania obu łuków. Gabinet Bogusławy Herdy w Bielsku-Białej. Sprawdź ceny i dojazd z Kęt.",
+    "lead": "Gdy jedna brew jest pełniejsza, zacznijmy od porównania obu łuków.",
+    "kicker": "Bogusława Herda  ·  Włoski i cień",
+    "heading": "Makijaż permanentny brwi dla klientek z Kęt",
+    "intro": "Jeśli więcej czasu spędzasz nad jedną brwią, przywieź z Kęt zdjęcie swojego codziennego makijażu. W gabinecie w Bielsku-Białej sprawdzimy, w którym miejscu warto połączyć rysunek włosków z cieniem.",
+    "cards": {
+      "metody": {
+        "description": "Tam, gdzie chcesz pełniejszego łuku, mogę połączyć rysunek włosków z miękkim cieniem."
+      },
+      "home-brwi-cien": {
+        "description": "Porównam wysokość Twoich brwi i zaznaczę, gdzie cieniem możemy złagodzić różnicę."
+      },
+      "home-usta": {
+        "description": "Przy lustrze przyjrzymy się kącikom ust i temu, jak przebiega Twój naturalny kontur."
+      },
+      "home-kreski": {
+        "description": "Naszkicuję kreskę na każdej powiece osobno, a potem wspólnie ocenimy obie strony."
+      }
+    },
+    "photos": [
+      {
+        "src": "/images/galeria-10/silky/silky-04-800.webp",
+        "alt": "Silky — włos maszynowy w zbliżeniu",
+        "url": "/galeria/#galeria-silky"
+      },
+      {
+        "src": "/images/galeria-10/cien/cien-14-800.webp",
+        "alt": "Metoda cienia — detal przy otwartym oku",
+        "url": "/galeria/#galeria-brwi"
+      }
+    ],
+    "story": "Dwie brwi, dwa różne zadania",
+    "copy": "Jedna brew może mieć gęstą nasadę i krótką końcówkę, druga delikatny początek i pełniejszy łuk. Najpierw zobaczymy, jak obie pracują, kiedy mówisz albo się uśmiechasz.",
+    "more": "Na tych zdjęciach pokazuję osobno włoski i cień. W projekcie możemy połączyć oba podejścia. Tam, gdzie brakuje pojedynczych włosków, narysuję ich kierunek. W drugiej części łuku możemy rozważyć lekkie tło.",
+    "rail": {
+      "text": "Z Kęt możesz przyjechać do mnie pociągiem POLREGIO do stacji Bielsko-Biała Główna. Jeśli wsiadasz na przystanku Kęty Podlesie, wybierz kurs K52. Pociągi przyspieszone K52P omijają ten przystanek.",
+      "url": "https://polregio.pl/pl/",
+      "label": "Sprawdź połączenia z Kęt"
+    },
+    "questions": [
+      [
+        "Czy obie brwi muszą wyglądać identycznie?",
+        "Naturalna mimika zmienia położenie łuków. Szukam takiego kształtu, który dobrze wygląda na Twojej twarzy zarówno w spoczynku, jak i w ruchu."
+      ],
+      [
+        "Czy włoski i cień oznaczają dwie osobne rezerwacje?",
+        "W cenniku znajdziesz połączoną technikę „Włoski + cień”. Na główną wizytę rezerwujemy 2 godziny i 10 minut. Korekta po wygojeniu to osobne spotkanie."
+      ],
+      [
+        "Z której stacji w Kętach mogę ruszyć?",
+        "Sprawdź połączenie z głównej stacji Kęty albo z przystanku Kęty Podlesie. W drugim przypadku zwróć szczególną uwagę na postoje wybranego pociągu."
+      ]
+    ]
+  },
+  {
+    "slug": "ustron",
+    "city": "Ustroń",
+    "origin": "z Ustronia",
+    "mins": 30,
+    "km": 30,
+    "svc": "usta",
+    "guide": "usta-permanentne-po-wygojeniu",
+    "read": "Jak wyglądają usta po wygojeniu?",
+    "title": "Naturalny makijaż permanentny ust | Z Ustronia do Bielska-Białej",
+    "description": "Lubisz usta muśnięte kolorem? Zobacz, jak pracuję z ich naturalną linią. Gabinet Bogusławy Herdy w Bielsku-Białej. Sprawdź ceny i dojazd z Ustronia.",
+    "lead": "Lubisz usta muśnięte kolorem? Zobacz, jak pracuję z ich naturalną linią.",
+    "kicker": "Bogusława Herda  ·  Naturalny kontur ust",
+    "heading": "Subtelny makijaż permanentny ust. Dojazd z Ustronia",
+    "intro": "Jeżeli zwykle nosisz tylko balsam, możesz się zastanawiać, jak usta będą wyglądać bez pomadki. Zanim przyjedziesz z Ustronia, przyjrzyj się granicy koloru na zdjęciach z mojego gabinetu.",
+    "cards": {
+      "home-usta": {
+        "description": "Jeśli wolisz balsam od pomadki, poszukamy koloru bliskiego naturalnej barwie Twoich ust."
+      },
+      "home-brwi-cien": {
+        "description": "Pokażę Ci, jak delikatnie zaznaczam środek łuku, zostawiając jaśniejszy początek brwi."
+      },
+      "metody": {
+        "description": "Przyjrzę się Twoim brwiom i wskażę miejsca, w których mogę dorysować pojedyncze włoski."
+      },
+      "home-kreski": {
+        "description": "Zobaczysz w mojej galerii, jak wygląda linia rzęs bez wyciągniętej końcówki kreski."
+      }
+    },
+    "photos": [
+      {
+        "src": "/images/galeria-10/usta/usta-04-800.webp",
+        "alt": "Zgaszony róż — usta z boku",
+        "url": "/galeria/#galeria-usta"
+      },
+      {
+        "src": "/images/galeria-10/usta/usta-27-800.webp",
+        "alt": "Zgaszony róż — kształt i kolor",
+        "url": "/galeria/#galeria-usta"
+      }
+    ],
+    "story": "Od konturu do środka ust",
+    "copy": "Spójrz na bok górnej wargi i miejsce, w którym jej kolor stopniowo zanika. Właśnie tam wiele osób odruchowo sięga po konturówkę. Powiedz mi, czy ten fragment chcesz podkreślić, czy pozostawić miękki.",
+    "more": "Przy rysunku zobaczysz, jak przebiega naturalna linia Twoich ust. Osobno ustalimy nasycenie środka i to, jak delikatnie kolor ma przechodzić w kontur.",
+    "rail": {
+      "text": "Z przystanku Ustroń Centrum przy ul. 3 Maja dojedziesz do Bielska-Białej autobusem Wispol przez Skoczów. W rozkładzie linii W2 sprawdź też powrót w kierunku Wisły. Wybierz godzinę, która da Ci czas na spokojne dojście z gabinetu na dworzec.",
+      "url": "https://wispol.pl/rozklad-jazdy/liniowy-rozklad-jazdy/",
+      "label": "Rozkład linii W2"
+    },
+    "questions": [
+      [
+        "Od czego zacząć, jeśli nie używam szminki?",
+        "Pokaż mi zdjęcie ust bez kosmetyków. Możemy zacząć od wskazania miejsc, w których zanika Twój naturalny kolor, i omówić je osobno."
+      ],
+      [
+        "Czy muszę wybierać między konturem a kolorem?",
+        "Możesz lubić obecny kształt i chcieć tylko delikatnej zmiany odcienia. Przed pigmentacją omówimy każdą z tych decyzji osobno."
+      ],
+      [
+        "Kiedy zaplanować drugi przyjazd z Ustronia?",
+        "Na korektę ust spotykamy się po wygojeniu, do trzech miesięcy od głównego zabiegu. Jeśli korzystasz z linii W2, porównaj rozkład na oba dni."
+      ]
+    ]
+  },
+  {
+    "slug": "tychy",
+    "city": "Tychy",
+    "origin": "z Tychów",
+    "mins": 45,
+    "km": 40,
+    "svc": "silky",
+    "guide": "naturalny-makijaz-permanentny-brwi-bielsko-biala",
+    "read": "Co wpływa na naturalny wygląd brwi?",
+    "title": "Brwi permanentne Silky dla klientek z Tychów",
+    "description": "Jak dobrać kolor brwi do oprawy oczu? Zobacz włoski w szerszym kadrze. Gabinet Bogusławy Herdy w Bielsku-Białej. Sprawdź ceny i dojazd z Tychów.",
+    "lead": "Jak dobrać kolor brwi do oprawy oczu? Zobacz włoski w szerszym kadrze.",
+    "kicker": "Bogusława Herda  ·  Odcień brwi",
+    "heading": "Brwi włoskowe Silky dla klientek z Tychów",
+    "intro": "Kiedy wybierasz kolor brwi, spójrz też na rzęsy i skórę wokół oczu. Przed podróżą z Tychów do mojego gabinetu w Bielsku-Białej przygotuj dwa zdjęcia. Jedno w codziennym makijażu, drugie bez kredki.",
+    "cards": {
+      "metody": {
+        "description": "Kolor włosków rysowanych maszynowo dobieram do odcienia Twojej skóry i naturalnych brwi."
+      },
+      "home-brwi-cien": {
+        "description": "Pokażę Ci przy lustrze, jak ciepłe i chłodne brązy wyglądają przy Twoich naturalnych brwiach."
+      },
+      "home-usta": {
+        "description": "Powiedz mi, który kolor nosisz najchętniej na ustach i czego w nim nie chcesz zmieniać."
+      },
+      "home-kreski": {
+        "description": "Na przykładach z galerii ocenisz, czy wolisz wyraźną linię, czy miękko roztarty brzeg."
+      }
+    },
+    "photos": [
+      {
+        "src": "/images/galeria-10/silky/silky-16-800.webp",
+        "alt": "Silky — brwi w szerszym kadrze",
+        "url": "/galeria/#galeria-silky"
+      },
+      {
+        "src": "/images/galeria-10/silky/silky-19-800.webp",
+        "alt": "Silky — brwi w szerszym kadrze",
+        "url": "/galeria/#galeria-silky"
+      }
+    ],
+    "story": "Jak dużo kontrastu lubisz?",
+    "copy": "Z bliska łatwo skupić się na grubości pojedynczego włoska. Dlatego do rozmowy o kolorze brwi Silky wybrałam dwa szersze kadry. Zobacz, który łuk jako pierwszy przyciąga Twój wzrok.",
+    "more": "W gabinecie sprawdzimy, jak na tle skóry wyglądają Twoje włoski. Jeśli regularnie zmieniasz kolor włosów, powiedz mi, w którym odcieniu najczęściej czujesz się sobą.",
+    "rail": {
+      "text": "Jeśli mieszkasz na południu Tychów, sprawdź odjazdy ze stacji Tychy Żwaków. W rozkładzie linii S5 do Bielska-Białej Głównej znajdziesz ją tuż za stacją Tychy. Przed zakupem biletu powrotnego upewnij się, że Twój pociąg zatrzymuje się w Żwakowie.",
+      "url": "https://www.kolejeslaskie.pl/liniowy-rozklad-jazdy-linie/?ksl_route=S5",
+      "label": "Zobacz przystanki linii S5"
+    },
+    "questions": [
+      [
+        "Czy kolor brwi dobierasz do aktualnej koloryzacji?",
+        "Biorę ją pod uwagę razem z naturalnym kolorem brwi, odcieniem skóry i oprawą oczu. Przydadzą się zdjęcia sprzed farbowania i po nim."
+      ],
+      [
+        "Czy mogę pokazać odcień na zdjęciu z telefonu?",
+        "Tak. Zdjęcie pomoże mi zrozumieć, czy wolisz cieplejszy, czy chłodniejszy kierunek. Odcień ocenimy wspólnie na miejscu, bo wyświetlacze pokazują kolory różnie."
+      ],
+      [
+        "Ile czasu zajmie wyjazd z Tychów na Silky?",
+        "Na pierwszą wizytę przewiduję 130 minut. Z dojazdem autem w obie strony to około 3 godzin i 40 minut, zanim doliczysz parkowanie i dojście."
+      ]
+    ],
+    "related": [
+      "makijaz-permanentny-ust-tychy-kolor-i-korekta",
+      "Z Tychów na pigmentację ust"
+    ]
+  },
+  {
+    "slug": "oswiecim",
+    "city": "Oświęcim",
+    "origin": "z Oświęcimia",
+    "mins": 40,
+    "km": 31,
+    "svc": "dekoracyjna",
+    "guide": "kreska-permanentna-jak-wybrac-rodzaj",
+    "read": "Porównaj rodzaje kresek permanentnych",
+    "title": "Eyeliner permanentny | Z Oświęcimia do Bielska-Białej",
+    "description": "Eyeliner czy miękkie cieniowanie? Przyjrzyj się zakończeniu kreski. Gabinet Bogusławy Herdy w Bielsku-Białej. Sprawdź ceny i dojazd z Oświęcimia.",
+    "lead": "Eyeliner czy miękkie cieniowanie? Przyjrzyj się zakończeniu kreski.",
+    "kicker": "Bogusława Herda  ·  Kreska dekoracyjna",
+    "heading": "Makijaż permanentny oczu dla klientek z Oświęcimia",
+    "intro": "Rysujesz kreskę od środka powieki, a może zaczynasz tuż przy kąciku? Zanim wyruszysz z Oświęcimia, zrób zdjęcie swojego ulubionego eyelinera na oku. W Bielsku-Białej porównamy go z delikatnie cieniowaną linią.",
+    "cards": {
+      "home-kreski": {
+        "description": "Naszkicuję końcówkę eyelinera i razem sprawdzimy jej długość przy otwartym oku."
+      },
+      "home-brwi-cien": {
+        "description": "Jeśli lubisz wyrazisty eyeliner, pokażę Ci, jak stopniuję cień u nasady brwi."
+      },
+      "metody": {
+        "description": "Na portretach moich klientek porównasz, jak włoskowe brwi współgrają z eyelinerem."
+      },
+      "home-usta": {
+        "description": "Porozmawiajmy o tym, jak zwykle malujesz usta, kiedy mocniej podkreślasz oczy."
+      }
+    },
+    "photos": [
+      {
+        "src": "/images/galeria-10/oczy/oczy-13-800.webp",
+        "alt": "Kreska — wyraźniejszy kontur i cieniowanie",
+        "url": "/galeria/#galeria-kreski"
+      },
+      {
+        "src": "/images/galeria-10/oczy/oczy-15-800.webp",
+        "alt": "Kreski — porównanie dwóch ujęć",
+        "url": "/galeria/#galeria-kreski"
+      }
+    ],
+    "story": "Wszystko zmienia końcówka",
+    "copy": "Przy wyraźnej kresce spójrz na jej górną krawędź. Łagodnie roztarty pigment daje inne wrażenie niż precyzyjnie zakończony eyeliner. Na drugim zdjęciu zobaczysz, jak linia układa się z różnych perspektyw.",
+    "more": "Wstępny projekt obejrzymy przy otwartych oczach i rozluźnionym czole. Zanim podejmiesz decyzję, sprawdzimy, w którym miejscu najlepiej zakończyć kreskę przy Twoim układzie powieki.",
+    "rail": {
+      "text": "Przy dworcu PKP w Oświęcimiu możesz wsiąść do busa Konkret-Bus jadącego do Bielska-Białej przez Brzeszcze i Wilamowice. Jeśli myślisz o sobotniej wizycie, przed rezerwacją sprawdź kursy w obie strony na wybrany dzień.",
+      "url": "https://www.e-podroznik.pl/3394,73940,80176,rozklad-jazdy-busy-oswiecim-bielsko-biala.html",
+      "label": "Busy z Oświęcimia do Bielska-Białej"
+    },
+    "questions": [
+      [
+        "Czy eyeliner i cieniowanie różnią się ceną?",
+        "W cenniku obie wersje kreski dekoracyjnej kosztują 1100 zł. Przy wyborze skupimy się więc na tym, jak wyraźną krawędź i zakończenie chcesz widzieć."
+      ],
+      [
+        "Co pokazać na zdjęciu własnej kreski?",
+        "Zrób zdjęcie na wprost i drugie z lekko przymkniętym okiem. Pokażesz mi w ten sposób, jak wysoko prowadzisz końcówkę i ile powieki zajmuje linia."
+      ],
+      [
+        "Czy mogę zaplanować podróż z Oświęcimia w sobotę?",
+        "Najpierw sprawdź dostępne terminy w Booksy i rozkład powrotny na konkretną sobotę. Sama wizyta na kreskę dekoracyjną trwa około dwóch godzin."
+      ]
+    ]
+  }
+]

@@ -91,9 +91,8 @@
   }
 }
 
-/* Use the same photo selector as Kosmetologia on phones and tablets. */
-.bh-cover .bh-choose .bh-thumb {display:none}
-@media (max-width:1024px), (max-width:1366px) and (hover:none) and (pointer:coarse) {
+/* Shared photo selector on phones, tablets and desktops. */
+@media screen {
   .bh-cover .bh-tail {
     --thumb:39px;
     justify-content:space-between;align-items:flex-start;gap:8px;
@@ -122,6 +121,7 @@
   }
   .bh-cover .bh-choose button:first-child .bh-thumb {object-position:50% 32%}
   .bh-cover .bh-choose button[aria-pressed=true] {color:white}
+  .bh-cover .bh-choose button:hover .bh-thumb {opacity:1;transform:scale(1.06)}
   .bh-cover .bh-choose button[aria-pressed=true] .bh-thumb {
     opacity:1;transform:scale(1.06);outline:2px solid #ebdff1;outline-offset:3px;
   }
@@ -171,4 +171,14 @@
     }
     .bh-cover .bh-choose button {gap:11px;font-size:.78rem}
   }
+}
+
+@media (min-width:1025px) {
+  .bh-cover .bh-tail {padding-top:23px}
+  .bh-cover .bh-choose {gap:clamp(18px,2.8vw,44px);align-items:center}
+  .bh-cover .bh-choose button {min-width:0;justify-content:center}
+  .pmu-home .bh-cover {padding-bottom:132px}
+}
+@media(min-width:1025px) and (max-width:1190px){
+  body:has([data-cookie-consent]:not([hidden])) .bh-cover .bh-choose {gap:16px}
 }

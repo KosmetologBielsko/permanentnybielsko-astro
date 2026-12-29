@@ -1,0 +1,106 @@
+{
+  "silky": {
+    "name": "Brwi włoskowe Silky",
+    "price": "1400",
+    "minutes": 130,
+    "url": "/makijaz-permanentny-brwi/",
+    "booking": true,
+    "note": "W cenie jest jedna korekta po wygojeniu, do 3 miesięcy od zabiegu. Na tę wizytę zaplanuj osobny przyjazd."
+  },
+  "cien": {
+    "name": "Brwi metodą cienia",
+    "price": "1200",
+    "minutes": 120,
+    "url": "/makijaz-permanentny-brwi/",
+    "booking": true,
+    "note": "W cenie jest jedna korekta po wygojeniu, do 3 miesięcy od zabiegu. Na tę wizytę zaplanuj osobny przyjazd."
+  },
+  "hybryda": {
+    "name": "Brwi • włoski i cień",
+    "price": "1400",
+    "minutes": 130,
+    "url": "/makijaz-permanentny-brwi/",
+    "booking": true,
+    "note": "W cenie jest jedna korekta po wygojeniu, do 3 miesięcy od zabiegu. Na tę wizytę zaplanuj osobny przyjazd."
+  },
+  "usta": {
+    "name": "Makijaż permanentny ust",
+    "price": "1400",
+    "minutes": 120,
+    "url": "/makijaz-permanentny-ust/",
+    "booking": true,
+    "note": "W cenie jest jedna korekta po wygojeniu, do 3 miesięcy od zabiegu. Na tę wizytę zaplanuj osobny przyjazd."
+  },
+  "rzesy": {
+    "name": "Kreska zagęszczająca",
+    "price": "800",
+    "minutes": 120,
+    "url": "/makijaz-permanentny-oczu/",
+    "booking": true,
+    "note": "W cenie jest jedna korekta po wygojeniu, do 3 miesięcy od zabiegu. Na tę wizytę zaplanuj osobny przyjazd."
+  },
+  "dekoracyjna": {
+    "name": "Kreska dekoracyjna",
+    "price": "1100",
+    "minutes": 120,
+    "url": "/makijaz-permanentny-oczu/",
+    "booking": true,
+    "note": "W cenie jest jedna korekta po wygojeniu, do 3 miesięcy od zabiegu. Na tę wizytę zaplanuj osobny przyjazd."
+  },
+  "dolna": {
+    "name": "Kreska dolna",
+    "price": "500",
+    "minutes": 90,
+    "url": "/makijaz-permanentny-oczu/",
+    "booking": true,
+    "note": "W cenie jest jedna korekta po wygojeniu, do 3 miesięcy od zabiegu. Na tę wizytę zaplanuj osobny przyjazd."
+  },
+  "usuwanie": {
+    "name": "Laserowe usuwanie PMU",
+    "price": "200–400",
+    "minutes": 40,
+    "url": "/usuwanie-makijazu-permanentnego/",
+    "booking": false,
+    "note": "Cena jednej sesji wynosi 200–400 zł. Liczbę sesji i metodę ustalamy po ocenie pigmentacji."
+  },
+  "konsultacja": {
+    "name": "Konsultacja PMU",
+    "price": "50",
+    "minutes": 30,
+    "url": "/makijaz-permanentny-bielsko/#kwalifikacja-pmu",
+    "booking": true,
+    "note": "Osobna wizyta na ocenę wcześniejszego makijażu lub wybór odpowiedniej metody."
+  },
+  "odswbrwi": {
+    "name": "Odświeżenie brwi",
+    "price": "500–700",
+    "minutes": 60,
+    "url": "/poradnik/odswiezenie-makijazu-permanentnego-cena/",
+    "booking": true,
+    "note": "Cena dla makijażu wykonanego w moim gabinecie do 2 lat temu. Najpierw ocenię dotychczasową pigmentację."
+  },
+  "odswusta": {
+    "name": "Odświeżenie ust",
+    "price": "700",
+    "minutes": 60,
+    "url": "/poradnik/odswiezenie-makijazu-permanentnego-cena/",
+    "booking": true,
+    "note": "Cena dla makijażu wykonanego w moim gabinecie do 2 lat temu. Najpierw ocenię dotychczasową pigmentację."
+  },
+  "odswoczy": {
+    "name": "Odświeżenie kresek",
+    "price": "350–600",
+    "minutes": 60,
+    "url": "/poradnik/odswiezenie-makijazu-permanentnego-cena/",
+    "booking": true,
+    "note": "Cena dla makijażu wykonanego w moim gabinecie do 2 lat temu. Najpierw ocenię dotychczasową pigmentację."
+  },
+  "remover": {
+    "name": "Usuwanie PMU preparatem Bye-Bye",
+    "price": "200–400",
+    "minutes": 60,
+    "url": "/usuwanie-makijazu-permanentnego/",
+    "booking": false,
+    "note": "Kwota za jedną sesję. Metodę i liczbę spotkań dobierzemy po ocenie pigmentu."
+  }
+}

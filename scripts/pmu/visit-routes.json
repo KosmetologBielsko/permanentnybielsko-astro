@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Centrum",
+    "start": "Dworzec PKP, plac Oddziałów Młodzieży Powstańczej",
+    "km": 59,
+    "min": 60,
+    "map": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=50.256963%2C19.016535&destination=Barlickiego%205%2F23%2C%20Bielsko-Bia%C5%82a%2C%20Polska&destination_place_id=ChIJ-RfkM9-hFkcRoDQeFLxwpFc",
+    "source": "https://www.openstreetmap.org/way/149759730"
+  },
+  {
+    "name": "Ligota",
+    "start": "Stacja Katowice Ligota",
+    "km": 54,
+    "min": 60,
+    "map": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=50.226221%2C18.979065&destination=Barlickiego%205%2F23%2C%20Bielsko-Bia%C5%82a%2C%20Polska&destination_place_id=ChIJ-RfkM9-hFkcRoDQeFLxwpFc",
+    "source": "https://www.openstreetmap.org/node/2181332758"
+  },
+  {
+    "name": "Piotrowice",
+    "start": "Przystanek kolejowy Katowice Piotrowice",
+    "km": 52,
+    "min": 55,
+    "map": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=50.213226%2C18.97067&destination=Barlickiego%205%2F23%2C%20Bielsko-Bia%C5%82a%2C%20Polska&destination_place_id=ChIJ-RfkM9-hFkcRoDQeFLxwpFc",
+    "source": "https://www.openstreetmap.org/node/2183319562"
+  },
+  {
+    "name": "Brynów",
+    "start": "Centrum Przesiadkowe Brynów",
+    "km": 59,
+    "min": 60,
+    "map": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=50.227007%2C18.994412&destination=Barlickiego%205%2F23%2C%20Bielsko-Bia%C5%82a%2C%20Polska&destination_place_id=ChIJ-RfkM9-hFkcRoDQeFLxwpFc",
+    "source": "https://www.openstreetmap.org/way/882718703"
+  },
+  {
+    "name": "Podlesie",
+    "start": "Przystanek kolejowy Katowice Podlesie",
+    "km": 51,
+    "min": 55,
+    "map": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=50.182932%2C18.960523&destination=Barlickiego%205%2F23%2C%20Bielsko-Bia%C5%82a%2C%20Polska&destination_place_id=ChIJ-RfkM9-hFkcRoDQeFLxwpFc",
+    "source": "https://www.openstreetmap.org/node/2183370683"
+  },
+  {
+    "name": "Kostuchna",
+    "start": "Okolice ul. Sezamkowej",
+    "km": 49,
+    "min": 50,
+    "map": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=50.190083%2C18.98693&destination=Barlickiego%205%2F23%2C%20Bielsko-Bia%C5%82a%2C%20Polska&destination_place_id=ChIJ-RfkM9-hFkcRoDQeFLxwpFc",
+    "source": "https://www.openstreetmap.org/relation/2677851"
+  },
+  {
+    "name": "Os. Tysiąclecia",
+    "start": "Przystanek Osiedle Tysiąclecia Ułańska",
+    "km": 62,
+    "min": 60,
+    "map": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=50.28562%2C18.966911&destination=Barlickiego%205%2F23%2C%20Bielsko-Bia%C5%82a%2C%20Polska&destination_place_id=ChIJ-RfkM9-hFkcRoDQeFLxwpFc",
+    "source": "https://www.openstreetmap.org/node/11001780461"
+  },
+  {
+    "name": "Chorzów",
+    "start": "Rynek w Chorzowie",
+    "km": 64,
+    "min": 65,
+    "map": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=50.298573%2C18.953613&destination=Barlickiego%205%2F23%2C%20Bielsko-Bia%C5%82a%2C%20Polska&destination_place_id=ChIJ-RfkM9-hFkcRoDQeFLxwpFc",
+    "source": "https://www.openstreetmap.org/way/172035571"
+  },
+  {
+    "name": "Mysłowice",
+    "start": "Rynek w Mysłowicach",
+    "km": 61,
+    "min": 60,
+    "map": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=50.244725%2C19.139037&destination=Barlickiego%205%2F23%2C%20Bielsko-Bia%C5%82a%2C%20Polska&destination_place_id=ChIJ-RfkM9-hFkcRoDQeFLxwpFc",
+    "source": "https://www.openstreetmap.org/way/249638759"
+  },
+  {
+    "name": "Siemianowice Śląskie",
+    "start": "Urząd Miasta, ul. Jana Pawła II 10",
+    "km": 63,
+    "min": 65,
+    "map": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=50.305478%2C19.028173&destination=Barlickiego%205%2F23%2C%20Bielsko-Bia%C5%82a%2C%20Polska&destination_place_id=ChIJ-RfkM9-hFkcRoDQeFLxwpFc",
+    "source": "https://www.openstreetmap.org/node/9660179923"
+  }
+]
