@@ -22,7 +22,7 @@
    hero.dataset.area=a.area;
    photo.srcset=a.srcset;photo.src=a.src;photo.alt=a.alt;
    q('h1 span').textContent=a.first;q('h1 em').textContent=a.second;
-   q('h1').setAttribute('aria-label',a.first+' '+a.second+' · Bielsko-Biała');
+   q('h1').setAttribute('aria-label',[a.first,a.second,q('.for-town')?.textContent].filter(Boolean).join(' ')+' · Bielsko-Biała');
    q('.bh-desc').textContent=a.lead;
    q('.bh-effects').href=a.photos;
    q('.bh-fees').href=a.price;
