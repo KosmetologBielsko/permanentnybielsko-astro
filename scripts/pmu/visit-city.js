@@ -20,7 +20,7 @@ function fmt(m){return [m>=60?Math.floor(m/60)+' godz.':'',m%60?m%60+' min':''].
    q('#osm-start').href=route.source;
   }
   q('#czas').textContent=fmt(sv.minutes);
-  q('#cena').textContent=sv.price+(sv.priceMax?'–'+sv.priceMax:'')+' zł';
+  q('#cena').textContent=sv.price+' zł';
   q('#razem').textContent=fmt(mins*2+sv.minutes);
   q('#korekta').textContent=sv.note;
   q('#more').href=sv.url;

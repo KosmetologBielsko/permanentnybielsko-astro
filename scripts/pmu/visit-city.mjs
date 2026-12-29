@@ -14,7 +14,7 @@ const capital = s => s[0].toUpperCase()+s.slice(1);
 const external = 'target="_blank" rel="noopener noreferrer"';
 
 export function cityLinks(){
-  return `<details class="bh-trip bh-city-links"><summary>Zaplanuj wizytę w Bielsku-Białej. Wybierz miasto wyjazdu</summary>
+  return `<details class="bh-fold bh-city-links"><summary>Zaplanuj wizytę w Bielsku-Białej. Wybierz miasto wyjazdu</summary>
     <div class="bh-links">${cities.map(c=>`<a href="${pathFor(c)}">${esc(c.city)} →</a>`).join(' ')}</div></details>`;
 }
 

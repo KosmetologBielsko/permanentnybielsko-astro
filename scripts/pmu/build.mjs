@@ -344,7 +344,7 @@ function render(path,lang,a){
  if(a||guide)illustrate(main,path,lang);
  if(path===regional && lang==='pl'){
    const route=byClass(main,'bh-route');
-   if(route)after(route,cityLinks());
+   if(route)after(cls(route.parentNode,'bh-trip') ? route.parentNode : route,cityLinks());
    else append(main,cityLinks());
  }
  const headline=a?title(a.h1):guide?normalize(flat(tag(main,'h1'))):flat(titleNode);

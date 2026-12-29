@@ -91,6 +91,7 @@
   }
 }
 
+html:has(.pmu-home),body:has(.pmu-home) {overflow-x:clip}
 /* Shared photo selector on phones, tablets and desktops. */
 @media screen {
   .bh-cover .bh-tail {
