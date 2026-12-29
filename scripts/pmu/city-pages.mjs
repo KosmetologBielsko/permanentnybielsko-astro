@@ -33,7 +33,7 @@ const cities = [
     focus: 'kreski', heading: 'Jak wygląda kreska przy otwartym oku?',
     intro: 'Zacznij od zdjęcia całej twarzy. Dopiero potem przybliż linię rzęs. Jeśli na co dzień używasz tylko tuszu, porównaj subtelne zagęszczenie z kreską dekoracyjną. W gabinecie w Bielsku-Białej sprawdzimy rysunek, gdy patrzysz na wprost.',
     detail: 'Zobacz, jak porównywać kreski',
-    train: 'W zależności od miejsca wyjazdu porównaj połączenia z dworca w centrum Katowic, Ligoty, Piotrowic lub Podlesia. Sprawdź przystanki konkretnego pociągu do stacji Bielsko-Biała Główna.',
+    train: 'Sprawdź połączenia z dworca w centrum Katowic albo ze stacji Katowice Ligota, Katowice Piotrowice lub Katowice Podlesie. Upewnij się, że wybrany pociąg do stacji Bielsko-Biała Główna zatrzymuje się na Twojej stacji.',
     question: 'Czy przed wyjazdem z Katowic mogę pokazać swój eyeliner?',
     answer: 'Tak. Zrób zdjęcie z otwartymi oczami i drugie z przymkniętymi powiekami. Pokaż, gdzie zwykle kończysz linię. Jeśli masz już kreskę permanentną, poinformuj mnie o tym przed rezerwacją.',
     second: 'Na kolejnej wizycie ocenimy wygojoną linię przy nasadzie rzęs i jej zakończenie. Przy planowaniu powrotu do Katowic zostaw czas na rozmowę po zabiegu.',
@@ -42,7 +42,7 @@ const cities = [
 ];
 const treatments = [
   ['silky','Brwi Silky','Brwi metodą włoskową','metody','Zobacz brwi Silky'],
-  ['cien','Cień','Brwi metodą cienia','home-brwi-cien','Zobacz brwi cieniowane'],
+  ['cien','Brwi cieniem','Brwi metodą cienia','home-brwi-cien','Zobacz brwi cieniowane'],
   ['usta','Usta','Makijaż permanentny ust','home-usta','Zobacz pigmentację ust'],
   ['kreski','Kreski','Kreska zagęszczająca','home-kreski','Porównaj rodzaje kresek']
 ];
@@ -118,12 +118,12 @@ export function cityPages({base,load,save,resource,get,set,has,cls,children,tree
     inner(byClass(hero,'bh-desc'),esc(lead));
     const action=byClass(hero,'bh-effects');
     set(action,'href','#plan-pmu'); inner(action,'Ceny i dojazd');
-    set(byClass(hero,'bh-fees'),'href',pricingURL());
+    set(byClass(hero,'bh-fees'),'href',pricingURL(c.focus));
     for(const n of tree(hero))if(has(n,'data-slide')){
       const data=JSON.parse(get(n,'data-slide'));
       if(!data.area)data.lead=lead;
       data.photos='#plan-pmu';
-      data.price=pricingURL(data.area==='brwi'?'silky':data.area);
+      data.price=pricingURL(data.area==='brwi'?'silky':data.area||c.focus);
       set(n,'data-slide',JSON.stringify(data));
     }
     const offer=byId(main,'makijaz-permanentny');
@@ -207,8 +207,9 @@ export function cityPages({base,load,save,resource,get,set,has,cls,children,tree
   }
   save('/szukaj.json',JSON.stringify([...JSON.parse(load('/szukaj.json')),...pageList]));
   if(test){
-    const screens=all.map(c=>`<article><a href="${c.path}">${c.city}</a><iframe title="${c.city}" src="${c.path}"></iframe></article>`).join('');
-    save('/podglad-pmu/index.html',`<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Trzy miasta · Podgląd PMU</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#10241f;font:16px/1.4 system-ui}main{display:flex;justify-content:center;gap:2vw;padding:0 2vw}article{width:min(30vw,410px)}a{display:block;color:#126b65;font-size:18px;font-weight:650;padding:16px 0;text-align:center;text-underline-offset:5px}iframe{display:block;background:white;width:100%;height:min(89svh,880px);border:0;border-radius:20px;box-shadow:0 6px 20px #0001}@media(max-width:890px){main{flex-direction:column;align-items:center}article{width:min(94vw,420px)}iframe{height:80svh}}</style><main>${screens}</main></html>`);
+    const shortcuts=all.map(c=>`<a href="${c.path}">${c.city}</a>`).join('');
+    const screens=all.map(c=>`<article><a href="${c.path}">${c.city}</a><iframe title="${c.city}" loading="lazy" src="${c.path}"></iframe></article>`).join('');
+    save('/podglad-pmu/index.html',`<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Trzy miasta · Podgląd PMU</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#10241f;font:16px/1.4 system-ui}main{display:flex;justify-content:center;gap:2vw;padding:0 2vw}article{width:min(30vw,410px)}a{display:block;color:#126b65;font-size:18px;font-weight:650;padding:16px 0;text-align:center;text-underline-offset:5px}iframe{display:block;background:white;width:100%;height:min(89svh,880px);border:0;border-radius:20px;box-shadow:0 6px 20px #0001}nav{display:none}@media(max-width:890px){main{display:none}nav{display:block;max-width:520px;margin:9svh auto;padding:0 6vw}nav p{color:#45645b;font-size:16px;margin:0 0 32px}h1{font-size:clamp(28px,7vw,37px);line-height:1.13;letter-spacing:-.04em;margin:0 0 12px}a{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-top:1px solid #cddbd6;text-decoration:none;text-align:left}a:after{content:"→"}a:last-child{border-bottom:1px solid #cddbd6}}</style><nav aria-label="Wybór podstrony"><h1>Makijaż permanentny</h1><p>Wybierz miasto, żeby otworzyć podstronę na pełnym ekranie.</p>${shortcuts}</nav><main>${screens}</main></html>`);
   }
   console.log('PMU regional pages verified:',pageList.map(p=>p.href).join(', '));
   return pageList.map(p=>p.href);
