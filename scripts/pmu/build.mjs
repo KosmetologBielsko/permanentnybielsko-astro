@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {cityPages} from './city-pages.mjs';
 import {makeViews} from './views/views.mjs';
 import {booksy,locales,wording,booking,regional,routes} from './travel.mjs';
 import {guides} from './region.mjs';
@@ -374,7 +375,10 @@ for(const [i,lang] of locales.entries()){
  for(const a of extra)idx.push({title:title(a.h1),href:addr(a.path,lang),kind:t('Poradnik','Guide','Článek'),keywords:a.description+' '+(a.city||'')});
  save(addr('/szukaj.json',lang),JSON.stringify(idx));
 }
-const locations=locales.flatMap(l=>paths.map(p=>base+addr(p,l)));
+const pilotPaths=cityPages({
+ base, load:name=>read(join(root,name)), save,resource,get,set,has,cls,children,tree,first,tag,byClass,flat,inner,append,before,after,replace
+});
+const locations=[...locales.flatMap(l=>paths.map(p=>base+addr(p,l))),...pilotPaths.map(p=>base+p)];
 save('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locations.map(url=>'<url><loc>'+esc(url)+'</loc></url>').join('\n')+'\n</urlset>\n');
 save('/bh-global-2.js',resource('switch.js')+'\n'+resource('route.js')+'\n'+resource('live.js')+'\n'+resource('photography.js'));
 save('/bh-global-2.css',resource('switch.css')+'\n'+resource('site.css')+'\n'+resource('photography.css'));

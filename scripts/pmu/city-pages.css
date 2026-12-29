@@ -1,0 +1,49 @@
+.pmu-home[data-city-page] .bh-desc {max-width:42ch}
+.pmu-home .city-wrap {scroll-margin-top:94px;padding-block:clamp(12px,3vw,38px) 0}
+.pmu-home .city-wrap h2 {font-size:clamp(2rem,4vw,3.8rem);line-height:1.04;letter-spacing:-.055em;max-width:22ch;margin:12px 0 16px}
+.pmu-home .city-wrap p:not(.pmu-home-kicker) {font-size:clamp(1rem,1.3vw,1.14rem);line-height:1.56;color:var(--home-muted);max-width:62ch}
+.pmu-home .city-wrap .city-switch {margin:24px 0;display:flex;align-items:stretch;gap:18px;border-bottom:1px solid var(--home-line)}
+.pmu-home .city-wrap [hidden] {display:none!important}
+.pmu-home .city-switch button {color:#625958;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;line-height:1.3;font:inherit;font-weight:650;letter-spacing:-.02em;min-height:48px;padding:8px 10px 12px}
+.pmu-home .city-switch button[aria-pressed=true] {border-color:var(--home-teal);color:var(--home-teal)}
+.pmu-home .city-wrap :focus-visible {outline:3px solid #126b65;outline-offset:3px}
+.pmu-home .city-panel,.pmu-home .city-visit {display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.pmu-home .city-picture {display:block}
+.pmu-home .city-picture img {display:block;width:100%;height:auto;aspect-ratio:1.24;object-fit:cover;border-radius:20px}
+.pmu-home .city-panel h3 {font-size:clamp(1.6rem,2.7vw,2.55rem);letter-spacing:-.05em;line-height:1.1;margin-bottom:16px}
+.pmu-home .city-values dl>div {display:flex;gap:8px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--home-line);padding:11px 0;line-height:1.4}
+.pmu-home .city-values dt {color:var(--home-muted)}
+.pmu-home .city-values dd {font-weight:680;white-space:nowrap;letter-spacing:-.03em}
+.pmu-home .city-values dl>div:last-child :is(dt,dd) {font-weight:700;color:var(--home-teal);font-size:1.15rem}
+.pmu-home .city-wrap .city-values p {font-size:.875rem;line-height:1.5;margin:15px 0}
+.pmu-home .city-actions,.pmu-home .city-return {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 12px}
+.pmu-home .city-return {justify-content:space-between;margin:44px 0 18px;font-size:.925rem}
+.pmu-home .city-visit {margin-top:clamp(46px,6vw,90px);padding-top:clamp(36px,5vw,70px);border-top:1px solid var(--home-line);align-items:start}
+.pmu-home .city-wrap .city-visit p+a,.pmu-home .city-wrap .city-story p+a {display:inline-block;margin-top:18px}
+.pmu-home .city-qa details {border-bottom:1px solid var(--home-line)}
+.pmu-home .city-qa summary {position:relative;cursor:pointer;list-style:none;padding:20px 35px 20px 0;line-height:1.35;letter-spacing:-.025em;font-weight:650;font-size:1.075rem}
+.pmu-home .city-qa summary::-webkit-details-marker {display:none}
+.pmu-home .city-qa summary::after {position:absolute;content:'+';right:5px;top:15px;color:var(--home-teal);font-weight:400;font-size:1.4rem}
+.pmu-home .city-qa details[open] summary::after {content:'−'}
+.pmu-home .city-qa details p {padding-bottom:22px}
+.pmu-home .city-story {margin:clamp(44px,6vw,84px) 0 26px;background:#eff8f5;padding:clamp(26px,5vw,72px);border-radius:24px}
+.pmu-home .city-wrap .city-story p {max-width:68ch}
+.pmu-home .city-story h2 {font-size:clamp(1.85rem,3.2vw,3.2rem)}
+.pmu-home .city-existing {margin-block:20px}
+main .city-guide-cta {margin:24px auto;text-align:center;padding:18px}
+main .city-guide-cta a {display:inline-block;font-size:1rem;color:#126b65;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){
+  .pmu-home .city-panel,.pmu-home .city-visit {grid-template-columns:1fr;gap:22px}
+  .pmu-home .city-wrap {scroll-margin-top:76px}
+  .pmu-home .city-wrap .city-switch {justify-content:space-between;gap:3px;margin:12px 0 18px}
+  .pmu-home .city-switch button {padding:9px 3px;font-size:clamp(.875rem,3.7vw,1.05rem)}
+  .pmu-home .city-picture img {aspect-ratio:1.45;border-radius:15px}
+  .pmu-home .city-actions {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pmu-home .city-actions a {padding:12px 4px;line-height:1.3;font-size:.875rem;text-align:center}
+  .pmu-home .city-values dl {font-size:.945rem}
+  .pmu-home .city-qa summary {font-size:1rem}
+  .pmu-home .city-visit h2 {font-size:clamp(1.65rem,7.5vw,2.3rem);overflow-wrap:anywhere}
+  .pmu-home .city-wrap .city-values dl>div:last-child dd {font-size:1.05rem}
+  .pmu-home .city-story {border-radius:16px;padding:26px 19px}
+  .pmu-home .city-wrap .pmu-home-kicker {line-height:1.5;overflow-wrap:anywhere}
+}
