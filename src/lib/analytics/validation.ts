@@ -13,6 +13,7 @@ const ALLOWED_PROPERTY_KEYS: Record<string, Set<string>> = {
   page_view: new Set(['navigation_type']),
   cta_click: new Set(['cta_id', 'placement', 'service_key', 'is_cta']),
   booksy_click: new Set(['placement', 'service_key', 'is_cta', 'target_host']),
+  whatsapp_click: new Set(['placement', 'service_key']),
   phone_click: new Set(['placement', 'service_key', 'is_cta']),
   form_start: new Set(['form_id']),
   form_submit: new Set(['form_id']),

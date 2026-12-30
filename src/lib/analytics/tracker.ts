@@ -26,6 +26,7 @@ import type {
 } from './types';
 import { sanitizePath } from './url-sanitize';
 import { forgetVisitor, loadOrCreateVisitor } from './visitor';
+import { whatsappContact } from './whatsapp';
 import { visitServiceGroup } from './visit-actions';
 
 const TAB_STORAGE_KEY = 'pa_tab_v2';
@@ -523,6 +524,19 @@ export function initPermanentnyAnalytics(options: PermanentnyAnalyticsInit) {
     });
   }
 
+  // Check for cancellation after target handlers have run. Tracking never
+  // intercepts the external link and does not send anything to WhatsApp.
+  function whatsappClickHandler(event: MouseEvent): void {
+    if (event.defaultPrevented || !runtime || !canCollectClientAnalytics(getConsent())) return;
+    if (!(event.target instanceof Element)) return;
+    const anchor = event.target.closest<HTMLAnchorElement>('a');
+    if (!anchor || anchor.origin !== 'https://wa.me') return;
+    if (runtime.privacyClass === 'standard' && runtime.pageType === 'regional') rotateExpiredSessionIfNeeded();
+    const props = whatsappContact(anchor, runtime.privacyClass === 'standard'
+      ? runtime.selectedService ?? runtime.serviceKey : null);
+    if (props) track('whatsapp_click', runtime.privacyClass === 'standard' ? props : {});
+  }
+
   function clickHandler(event: MouseEvent): void {
     if (!runtime || !canCollectClientAnalytics(getConsent())) return;
     const target = event.target;
@@ -530,6 +544,8 @@ export function initPermanentnyAnalytics(options: PermanentnyAnalyticsInit) {
     const anchor = target.closest<HTMLAnchorElement>('a');
 
     if (anchor) {
+      // Handled separately on bubble, with no second outbound_click.
+      if (anchor.hostname === 'wa.me') return;
       const info = anchorTarget(anchor);
       const regional = runtime.privacyClass === 'standard' && runtime.pageType === 'regional' ? runtime : null;
       if (regional) rotateExpiredSessionIfNeeded();
@@ -753,6 +769,7 @@ export function initPermanentnyAnalytics(options: PermanentnyAnalyticsInit) {
   }
 
   document.addEventListener('click', clickHandler, true);
+  document.addEventListener('click', whatsappClickHandler);
   document.addEventListener('change', visitChangeHandler, true);
   window.addEventListener('error', jsErrorHandler);
   window.addEventListener('error', resourceErrorHandler, true);
@@ -784,6 +801,7 @@ export function initPermanentnyAnalytics(options: PermanentnyAnalyticsInit) {
       clearPageBindings();
       if (flushTimer != null) window.clearInterval(flushTimer);
       document.removeEventListener('click', clickHandler, true);
+      document.removeEventListener('click', whatsappClickHandler);
       document.removeEventListener('change', visitChangeHandler, true);
       window.removeEventListener('error', jsErrorHandler);
       window.removeEventListener('error', resourceErrorHandler, true);

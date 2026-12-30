@@ -22,6 +22,7 @@ export const EVENT_DICTIONARY: Record<AnalyticsEventName, EventDefinition> = {
   scroll_100: { name: 'scroll_100', emittedBy: 'client', stage: 'core', conversion: 'none', description: 'Viewport reached the end of document content.' },
   cta_click: { name: 'cta_click', emittedBy: 'client', stage: 'core', conversion: 'none', description: 'Explicit generic CTA only when no more specific event applies.' },
   booksy_click: { name: 'booksy_click', emittedBy: 'client', stage: 'core', conversion: 'primary', description: 'Outbound intent to Booksy; never a confirmed booking.' },
+  whatsapp_click: { name: 'whatsapp_click', emittedBy: 'client', stage: 'core', conversion: 'micro', description: 'WhatsApp contact intent only. No sent message or booking is inferred.' },
   phone_click: { name: 'phone_click', emittedBy: 'client', stage: 'core', conversion: 'primary', description: 'Activation of a tel: link.' },
   form_start: { name: 'form_start', emittedBy: 'client', stage: 'core', conversion: 'none', description: 'First form interaction; field values are never captured.' },
   form_submit: { name: 'form_submit', emittedBy: 'client', stage: 'core', conversion: 'primary', description: 'Confirmed successful form submission.' },

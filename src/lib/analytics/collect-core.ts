@@ -4,6 +4,7 @@ import { collectorPageCatalog } from './visit-catalog.server';
 import { visitServiceGroup } from './visit-actions';
 import { acquisitionSource, classifyAttributionContext } from './source-context';
 import type { NormalizedEvent, RawClientEventInput } from './types';
+import { whatsAppProperties } from './whatsapp';
 import { validateClientEvent } from './validation';
 import { isSameSiteHost } from './url-sanitize';
 
@@ -44,6 +45,13 @@ export function normalizeCollectedEvent(
   }
   const page = resolvePage(catalog, input.pagePath);
   const sensitive = page.privacyClass === 'sensitive';
+  if (input.eventName === 'whatsapp_click') {
+    // Source is attributed via the existing session, never via a destination link.
+    input.attributionContext = null;
+    const props = whatsAppProperties(input.eventProperties?.placement, input.eventProperties?.service_key);
+    if (!props && !sensitive) return { ok: false, errors: ['invalid_whatsapp_slot'] };
+    input.eventProperties = sensitive ? {} : props!;
+  }
   const cta = input.eventProperties?.cta_id;
   if (!sensitive && input.eventName === 'cta_click' && typeof cta === 'string' && cta.startsWith('city_')) {
     // Reconstruct regional properties from exact codes. Never persist free-form

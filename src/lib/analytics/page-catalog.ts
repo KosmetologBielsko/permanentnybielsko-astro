@@ -60,8 +60,13 @@ export function resolvePage(catalog: PageCatalog, path: string): PageDefinition 
   const exact = catalog.byPath.get(clean);
   if (exact) return exact;
 
-  if (clean.startsWith('/poradnik/') && clean !== '/poradnik/') {
-    const slug = clean.slice('/poradnik/'.length).replace(/\/$/, '') || 'unknown';
+  // Keep the original URL (and exact regional entries), but apply the same
+  // service and privacy classification in translated copies of a page.
+  const local = clean.replace(/^\/(en|cs)\//, '/');
+  const original = local !== clean && catalog.byPath.get(local);
+  if (original && original.pageType !== 'regional') return { ...original, path: clean };
+  if (local.startsWith('/poradnik/') && local !== '/poradnik/') {
+    const slug = local.slice('/poradnik/'.length).replace(/\/$/, '') || 'unknown';
     return {
       pageId: `guide:${slug}`,
       path: clean,

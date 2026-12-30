@@ -84,6 +84,7 @@ export type RawEventName =
   | 'cta_click'
   | 'booksy_click'
   | 'phone_click'
+  | 'whatsapp_click'
   | 'form_start'
   | 'form_submit'
   | 'instagram_click'
