@@ -5,6 +5,8 @@
  const chooser=q('.bh-choose'), buttons=Array.from(chooser.querySelectorAll('button'));
  const items=buttons.map(el=>JSON.parse(el.dataset.slide));
  const photo=q('.bh-art img');
+ const chat=q('.bh-whatsapp[data-areas]');
+ const topics=chat ? JSON.parse(chat.dataset.areas) : null;
  const still=matchMedia('(prefers-reduced-motion: reduce)');
  const notice=document.querySelector('[data-cookie-consent]');
  if(notice && window.ResizeObserver) {
@@ -26,6 +28,7 @@
    q('.bh-desc').textContent=a.lead;
    q('.bh-effects').href=a.photos;
    q('.bh-fees').href=a.price;
+   if(chat)chat.href=topics[a.area] || topics.default;
    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
    if(!still.matches && photo.animate)photo.animate([{opacity:.55,transform:'scale(1.02)'},{opacity:1,transform:'scale(1)'}],{duration:380,easing:'ease-out'});
  }

@@ -423,6 +423,41 @@ const czAssets={common:cityCSS,css:guideAsset('visit-czech.css'),js:guideAsset('
 save(czechEntry.href+'index.html',czechPage(read(join(root,'cs/index.html')),czAssets,
  {base,tree,get,set,cls,children,first,tag,byClass,flat,inner,append,before,after,replace}));
 locations.push(base+czechEntry.href);
+// Home pages also act as templates for regional pages. Add WhatsApp only
+// to the three home and three contact pages after finishing those copies.
+const whatsappCSS=guideAsset('whatsapp.css');
+const waIcon='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.1 17.4A9.6 9.6 0 1 1 7 20.25L2.3 21.6z"/><path fill="currentColor" stroke="none" d="M8.2 6.7c.5-.3 1.1-.2 1.3.2l1.1 2.5c.2.4-.2.8-.9 1.6-.2.2 0 .4.1.6a8.8 8.8 0 0 0 3.6 3.1c.3.1.4.1.6-.1l1-1.2c.2-.3.4-.3.7-.2l2.2 1.1c.3.2.3.4.3.8-.1 1.4-1.6 2.5-3 2.3-2.7-.4-5.7-2.4-7.5-5.3-1.4-2.1-1.1-4.1.5-5.4Z"/></svg>';
+for(const lang of locales){
+ const {t}=wording(lang);
+ const label=t('Zadaj pytanie na WhatsApp','Ask on WhatsApp','Zeptat se přes WhatsApp');
+ const text=t(
+  ['Dzień dobry, mam pytanie o makijaż permanentny','brwi','ust','oczu'],
+  ['Hello, I have a question about permanent makeup','permanent eyebrows','permanent lip makeup','permanent eyeliner'],
+  ['Dobrý den, mám dotaz na permanentní make-up','obočí','rtů','očí']
+ );
+ const chat=area=>{
+  const message=!area ? text[0] : lang==='en' ? 'Hello, I have a question about '+text[area] : text[0]+' '+text[area];
+  return 'https://wa.me/48730900125?text='+encodeURIComponent(message+'.');
+ };
+ for(const path of ['/','/kontakt/']){
+  const file=addr(path,lang)+'index.html';
+  const doc=parse(read(join(root,file)));
+  const homePage=path==='/';
+  const group=byClass(doc,homePage?'bh-hero-cta':'contact-hero-actions');
+  if(!group)throw new Error('Missing WhatsApp location '+file);
+  const topics=homePage?' data-areas="'+esc(JSON.stringify({default:chat(0),brwi:chat(1),usta:chat(2),kreski:chat(3)}))+'"':'';
+  const variant=homePage?'':' pmu-contact-secondary';
+  const link='<a class="bh-whatsapp'+variant+'" href="'+chat(0)+'" target="_blank" rel="noopener noreferrer"'+topics+'>'+waIcon+'<span>'+label+'</span></a>';
+  if(homePage)after(group,link);
+  else {
+   const lead=byClass(doc,'contact-hero-lead');
+   if(lead)inner(lead,t('Wybierz termin w Booksy, zadzwoń lub napisz. Pomogę Ci wybrać pierwszy krok.','Book on Booksy, call or send a message. I can help you choose the first step.','Vyberte si termín na Booksy, zavolejte nebo napište. Pomohu vám s prvním krokem.'));
+   before(byClass(group,'contact-hero-address'),link);
+  }
+  append(tag(doc,'head'),'<link rel="stylesheet" href="'+whatsappCSS+'">');
+  save(file,serialize(doc));
+ }
+}
 // The home page also serves as a template for cities. Add these editorial links
 // only after generating the regional pages, keeping them out of the navigation.
 if (!fs.existsSync(join(root,report2027.href,'index.html')) || locations.includes(base+report2027.href)) {
