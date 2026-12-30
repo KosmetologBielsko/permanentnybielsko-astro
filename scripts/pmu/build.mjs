@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {cities,cityPage,cityLinks,pathFor} from './visit-city.mjs';
+import {czechEntry,czechPage,addCzechTravel} from './visit-czech.mjs';
 import {makeViews} from './views/views.mjs';
 import {booksy,locales,wording,booking,regional,routes} from './travel.mjs';
 import {guides} from './region.mjs';
@@ -377,6 +378,9 @@ function render(path,lang,a){
  before(byClass(body,'pmu-search-open'),marker);
  views[path]?.({doc,main,path,lang,t,booksy,url:p=>addr(p,lang),routes,esc,
    get,set,has,cls,children,tree,first,tag,byClass,flat,inner,append,before,after,replace});
+ if(lang==='cs' && (path==='/'||path==='/kontakt/')){
+  addCzechTravel(main,{first,byClass,get,tag,after,insert,append});
+ }
  linkDirections(main);
  save(addr(path,lang)+'index.html',serialize(doc));
 }
@@ -387,6 +391,7 @@ for(const [i,lang] of locales.entries()){
  const idx=search.map(o=>{const tr=localizer(lang,o.href);return {...o,title:tr(o.title),keywords:tr(o.keywords),kind:o.kind==='Strona'?t('Strona','Page','Stránka'):t('Poradnik','Guide','Článek'),href:addr(o.href,lang)}});
  for(const a of extra)idx.push({title:title(a.h1),href:addr(a.path,lang),kind:t('Poradnik','Guide','Článek'),keywords:a.description+' '+(a.city||'')});
  if(lang==='pl')for(const c of cities)idx.push({title:c.title,href:pathFor(c),kind:'Strona',keywords:c.city+' '+c.description});
+ if(lang==='cs')idx.push(czechEntry);
  save(addr('/szukaj.json',lang),JSON.stringify(idx));
 }
 const locations=locales.flatMap(l=>paths.map(p=>base+addr(p,l)));
@@ -400,6 +405,12 @@ for(const c of cities){
  save(path+'index.html',html);
  locations.push(base+path);
 }
+// One Czech landing page for all three starting points, no generated language copies.
+if(locations.includes(base+czechEntry.href))throw new Error('Duplicate URL '+czechEntry.href);
+const czAssets={common:cityCSS,css:guideAsset('visit-czech.css'),js:guideAsset('visit-czech.js')};
+save(czechEntry.href+'index.html',czechPage(read(join(root,'cs/index.html')),czAssets,
+ {base,tree,get,set,cls,children,first,tag,byClass,flat,inner,append,before,after,replace}));
+locations.push(base+czechEntry.href);
 save('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locations.map(url=>'<url><loc>'+esc(url)+'</loc></url>').join('\n')+'\n</urlset>\n');
 save('/bh-global-2.js',resource('switch.js')+'\n'+resource('route.js')+'\n'+resource('live.js')+'\n'+resource('photography.js'));
 save('/bh-global-2.css',resource('switch.css')+'\n'+resource('site.css')+'\n'+resource('photography.css'));

@@ -7,17 +7,26 @@
  const block = wrapper.closest('.bh-block');
  const plans = new Map(Array.from(block.querySelectorAll('a[data-city-link="list"]'), a=>[a.textContent.trim(),a]));
  const contact = block.classList.contains('bh-contact');
+ const czechPlan = block.querySelector('a[data-cz-plan]');
  const plan = document.createElement('a');
  plan.className = 'bh-button';
  plan.dataset.cityLink = 'plan';
  const update = () => {
   const town = field.value;
-  const {estimate,province='śląskie'} = field.selectedOptions[0].dataset;
+  const {estimate,province='śląskie',czOrigin} = field.selectedOptions[0].dataset;
   const reg = ['Janów','Olsztyn'].includes(town) ? ', powiat częstochowski' : '';
   const params = new URL(link.dataset.map);
-  if(town !== 'Bielsko-Biała') params.searchParams.set('origin',town + reg + ', województwo ' + province + ', Polska');
+  if(czOrigin) params.searchParams.set('origin',town + ', Česko');
+  else if(town !== 'Bielsko-Biała') params.searchParams.set('origin',town + reg + ', województwo ' + province + ', Polska');
   output.textContent = estimate;
   link.href = params.href;
+  if(czOrigin && czechPlan){
+   plan.removeAttribute('data-city-link');
+   plan.href = czechPlan.pathname + '?odkud=' + encodeURIComponent(czOrigin) + '#dojazd';
+   plan.textContent = 'Cena a čas návštěvy · ' + town;
+   link.before(plan);
+   return;
+  }
   const city = plans.get(town);
   if (!city) {
    plan.remove();

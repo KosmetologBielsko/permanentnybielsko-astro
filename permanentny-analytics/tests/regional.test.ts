@@ -163,3 +163,21 @@ test('Regional interactions stay consent-gated, private and session-linked after
     }
   }
 });
+
+test('The Czech visit page is a distinct regional page, without adding speculative Polish equivalents', () => {
+  const path = '/cs/permanentni-make-up-cesky-tesin/';
+  const viewed = resolvePage(catalog, path + '?odkud=karvina#dojazd');
+  assert.equal(viewed.pageId, 'city:cesky-tesin');
+  assert.equal(viewed.pageType, 'regional');
+  assert.equal(viewed.path, path);
+  assert.notEqual(resolvePage(catalog, '/makijaz-permanentny-cesky-tesin/').pageType,'regional');
+  const result = normalizeCollectedEvent({
+    pagePath: path, eventName: 'cta_click', eventId: 'e_123456789',
+    eventVersion: 1, schemaVersion: '0.2', occurredAtClient: new Date().toISOString(),
+    pageViewId: 'pv_123456789', consent: { ...defaultConsent(), analytics: true }, environment: 'preview',
+    eventProperties: { cta_id:'city_service:usta', placement:'section:dojazd' },
+  });
+  assert.ok(result.ok);
+  assert.equal(result.event.pageId, viewed.pageId);
+  assert.equal(result.event.pageType,'regional');
+});

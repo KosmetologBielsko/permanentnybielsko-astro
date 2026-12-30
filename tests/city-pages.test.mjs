@@ -176,3 +176,50 @@ for (const c of cities) {
       faq.map(n => [text(tags([...walk(n)], 'summary')[0]), text(tags([...walk(n)], 'p')[0])]));
   });
 }
+
+const czPath = '/cs/permanentni-make-up-cesky-tesin/';
+test('Český Těšín has one indexable Czech URL, outside the menu, linked from both travel sections', options, () => {
+  const url = base + czPath;
+  const nodes = page(czPath);
+  const sitemap = read(join(output,'sitemap.xml'));
+  assert.equal(sitemap.split('<loc>'+url+'</loc>').length - 1, 1);
+  assert.equal(sitemap.split('permanentni-make-up-cesky-tesin').length - 1, 1);
+  assert.equal(attr(tags(nodes,'html')[0],'lang'),'cs');
+  assert.deepEqual(tags(nodes,'link').filter(n => attr(n,'rel')==='canonical').map(n=>attr(n,'href')),[url]);
+  assert.match(text(tags(nodes,'h1')[0]), /Českého Těšína/);
+  assert.doesNotMatch(attr(nodes.find(n=>attr(n,'name')==='robots'),'content'),/noindex/i);
+  assert.ok(JSON.parse(read(join(output,'cs/szukaj.json'))).some(item=>item.href===czPath));
+  assert.equal(section(nodes,'pytania').filter(n=>n.tagName==='summary').length,7);
+  assert.match(attr(tags(section(nodes,'dlaczego'),'img')[0],'src'),/wicemistrzostwo-2023/);
+  assert.equal(nodes.filter(n=>has(n,'data-slide')).length,4);
+  assert.ok(tags(section(nodes,'powrot-do-natury'),'source').length);
+  assert.ok(section(nodes,'pa-rollout-config').length);
+  for(const p of [czPath,'/cs/','/cs/kontakt/','/','/kontakt/']){
+    for(const n of page(p).filter(n=>['header','nav','footer'].includes(n.tagName))){
+      assert.ok(!links([...walk(n)]).includes(czPath));
+    }
+  }
+  for(const p of ['/cs/','/cs/kontakt/']){
+    const source=page(p);
+    assert.deepEqual(source.filter(n=>has(n,'data-cz-plan')).map(n=>attr(n,'href')),[czPath]);
+    assert.deepEqual(source.filter(n=>has(n,'data-cz-origin')).map(text),['Český Těšín','Třinec','Karviná']);
+  }
+  for (const href of links(nodes)) checkUrl(czPath,href);
+});
+
+test('All Czech visit options share the service catalogue and use real local images', options, () => {
+  const nodes=page(czPath);
+  const cfg=JSON.parse(attr(nodes.find(n=>has(n,'data-visit')),'data-visit'));
+  assert.deepEqual(Object.keys(cfg.services).sort(),Object.keys(services).sort());
+  assert.deepEqual(tags(section(nodes,'zabieg'),'option').map(n=>attr(n,'value')),Object.keys(cfg.services));
+  assert.deepEqual(tags(section(nodes,'start-point'),'option').map(n=>attr(n,'value')),Object.keys(cfg.towns));
+  for (const [k,v] of Object.entries(cfg.services)){
+    assert.equal(v.min,services[k].minutes);
+    assert.equal(v.booking,services[k].booking);
+    assert.equal(v.price.replace(/\s+zł$/,''),services[k].price);
+    assert.equal(v.czk.replace(/\s|Kč/g,''),services[k].price.split('–').map(x=>Math.round(Number(x)*5.536)).join('–'));
+    checkUrl(czPath,v.url);
+  }
+  for (const collection of cfg.sets) for (const image of collection.images) checkUrl(czPath,image);
+  for (const node of nodes.filter(n=>n.tagName==='img'&&has(n,'src'))) checkUrl(czPath,attr(node,'src'));
+});

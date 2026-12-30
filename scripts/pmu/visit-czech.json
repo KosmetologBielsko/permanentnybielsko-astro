@@ -1,0 +1,82 @@
+{
+  "towns": {
+    "tesin": [
+      "Český Těšín",
+      "Z Českého Těšína",
+      38,
+      30,
+      "Za hranicí můžete pokračovat po silnici S52 směrem na Bielsko-Białou. V mapě je už nastavená adresa salonu."
+    ],
+    "trinec": [
+      "Třinec",
+      "Z Třince",
+      42,
+      40,
+      "Při cestě z Třince porovnejte v mapě trasu přes Český Těšín s variantou přes Třanovice."
+    ],
+    "karvina": [
+      "Karviná",
+      "Z Karviné",
+      41,
+      50,
+      "Z Karviné se můžete vydat po silnici I/67 směrem na Chotěbuz. Před odjezdem si zkontrolujte aktuální trasu přes hranici."
+    ]
+  },
+  "labels": {
+    "silky": "Vláskování obočí Silky",
+    "cien": "Pudrové obočí",
+    "hybryda": "Vláskování a stínování",
+    "usta": "Permanentní make-up rtů",
+    "rzesy": "Zvýraznění linie řas",
+    "dekoracyjna": "Dekorativní oční linka",
+    "dolna": "Spodní oční linka",
+    "konsultacja": "Konzultace PMU",
+    "odswbrwi": "Oživení barvy obočí",
+    "odswusta": "Oživení barvy rtů",
+    "odswoczy": "Oživení očních linek",
+    "usuwanie": "Odstranění PMU laserem",
+    "remover": "Odstranění PMU přípravkem Bye-Bye"
+  },
+  "sets": [
+    {
+      "key": "silky",
+      "images": [
+        "/images/galeria-10/silky/silky-02-800.webp",
+        "/images/galeria-10/silky/silky-12-800.webp"
+      ],
+      "name": "Silky",
+      "title": "Chloupky, nebo jemný stín?",
+      "copy": "Na fotografiích techniky Silky si všimněte směru jednotlivých tahů u kořene nosu. Pak přepněte na stínování a porovnejte, jak plný působí celý oblouk."
+    },
+    {
+      "key": "cien",
+      "images": [
+        "/images/galeria-10/cien/cien-02-800.webp",
+        "/images/galeria-10/cien/cien-15-800.webp"
+      ],
+      "name": "Stínování",
+      "title": "Jemnější začátek obočí",
+      "copy": "Podívejte se, jak se mění sytost barvy od začátku obočí ke konci. Při návrhu se domluvíme, jak výrazné stínování je vám příjemné."
+    },
+    {
+      "key": "usta",
+      "images": [
+        "/images/galeria-10/usta/usta-04-800.webp",
+        "/images/galeria-10/usta/usta-05-800.webp"
+      ],
+      "name": "Rty",
+      "title": "Jaký odstín si přejete?",
+      "copy": "Při prohlížení fotografií si všímejte barvy i přechodu mezi rty a pokožkou. Na konzultaci si můžete přinést svou oblíbenou rtěnku."
+    },
+    {
+      "key": "rzesy",
+      "images": [
+        "/images/galeria-10/oczy/oczy-02-800.webp",
+        "/images/galeria-10/oczy/oczy-13-800.webp"
+      ],
+      "name": "Linky",
+      "title": "Jak jemná má být linka?",
+      "copy": "Podívejte se, kolik místa linka zabírá mezi řasami a jak končí u vnějšího koutku. Přesný tvar vždy navrhnu podle vašich očí."
+    }
+  ]
+}
