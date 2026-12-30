@@ -7,6 +7,7 @@ import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {cities,cityPage,cityLinks,pathFor} from './visit-city.mjs';
 import {czechEntry,czechPage,addCzechTravel,addCzechVisitLink} from './visit-czech.mjs';
+import {answers,answersPage,linkAnswers} from './answers.mjs';
 import {makeViews} from './views/views.mjs';
 import {booksy,locales,wording,booking,regional,routes} from './travel.mjs';
 import {guides} from './region.mjs';
@@ -403,7 +404,7 @@ for(const [i,lang] of locales.entries()){
  for(const a of extra)idx.push({title:title(a.h1),href:addr(a.path,lang),kind:t('Poradnik','Guide','Článek'),keywords:a.description+' '+(a.city||'')});
  if(lang==='pl')for(const c of cities)idx.push({title:c.title,href:pathFor(c),kind:'Strona',keywords:c.city+' '+c.description});
  if(lang==='cs')idx.push(czechEntry);
- if(lang==='pl')idx.push(report2027);
+ if(lang==='pl')idx.push(report2027,answers);
  save(addr('/szukaj.json',lang),JSON.stringify(idx));
 }
 const locations=locales.flatMap(l=>paths.map(p=>base+addr(p,l)));
@@ -484,6 +485,28 @@ for (const [path, section, label] of [
  if (!paragraph) throw new Error('Missing context for report link on '+path);
  append(paragraph, ' <a href="'+report2027.href+'" data-report-link="2027" style="color:inherit;text-decoration:underline;text-underline-offset:.2em;font-weight:650">'+esc(label)+'</a>');
  save(file,serialize(doc));
+}
+// Standalone answer library and in-context links. Keep it out of global navigation.
+const readPage=path=>read(join(root,path,'index.html'));
+if(fs.existsSync(join(root,answers.href,'index.html'))||locations.includes(base+answers.href))throw Error('Duplicate answers URL');
+save(answers.href+'index.html',answersPage(readPage('/'),{
+ base,tree,get,set,cls,children,first,tag,byClass,flat,inner,append,replace,resource,guideAsset,waIcon
+}));
+locations.push(base+answers.href);
+linkAnswers({readPage,save,first,byClass,tag,cls,get,append});
+
+// Limit the floating shortcut to the approved pages with an inline chat link.
+const floatCSS=guideAsset('whatsapp-float.css'),floatJS=guideAsset('whatsapp-float.js');
+for(const path of [...locales.flatMap(lang=>[addr('/',lang),addr('/kontakt/',lang)]),answers.href]){
+ const doc=parse(readPage(path));
+ const locale=get(tag(doc,'html'),'lang').split('-')[0];
+ const {t}=wording(locale);
+ const label=t('Zadaj pytanie na WhatsApp','Ask on WhatsApp','Zeptat se přes WhatsApp');
+ const href=get(byClass(tag(doc,'main'),'bh-whatsapp'),'href');
+ if(!href?.startsWith('https://wa.me/48730900125?'))throw new Error('Missing chat link on '+path);
+ append(tag(doc,'head'),'<link rel="stylesheet" href="'+floatCSS+'"><script defer src="'+floatJS+'"></script>');
+ append(tag(doc,'body'),'<a hidden class="bh-wa-float" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="'+label+'" title="'+label+'">'+waIcon+'</a>');
+ save(path+'index.html',serialize(doc));
 }
 save('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locations.map(url=>'<url><loc>'+esc(url)+'</loc></url>').join('\n')+'\n</urlset>\n');
 save('/bh-global-2.js',resource('switch.js')+'\n'+resource('route.js')+'\n'+resource('live.js')+'\n'+resource('photography.js'));

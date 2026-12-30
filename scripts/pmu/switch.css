@@ -16,6 +16,7 @@
   .bph-header .bph-header-shell:has(> .bph-languages) { width:calc(100% - 24px); gap:6px; }
   .bph-header .bph-header-shell .bph-desktop > a,
   .bph-header .bph-header-shell .bph-services summary { padding-inline:4px; font-size:.75rem; }
+  .bph-header .bph-header-shell .bph-service-links > a { font-size:.75rem; }
 }
 @media (max-width:899.98px), (max-width:1024px) and (orientation:portrait) {
   .bph-header .bph-header-shell {
