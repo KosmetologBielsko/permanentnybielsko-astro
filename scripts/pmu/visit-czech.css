@@ -93,3 +93,24 @@ body .bph-header .bph-header-shell:has(> .pmu-search-open:not([hidden])){grid-te
 body .bph-header .bph-header-shell > .pmu-search-open,body .bph-header .bph-header-shell > .bph-menu-toggle{min-width:36px;width:36px;padding:0;justify-content:center}
 body .bph-header .bph-header-shell > .bph-booksy{min-width:auto;padding:0 9px}
 }
+
+/* The shared Czech lead form is also rendered on the two new travel pages. */
+.pmu-home .cz-contact{margin-top:0;align-items:start}
+.pmu-home .cz-contact .pmu-lead-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;background:#eff8f5;border-radius:22px;padding:clamp(20px,3vw,40px);min-width:0;color:#142d28}
+.cz-contact .pmu-lead-form :is(.pmu-form-heading,.pmu-lead-wide,.pmu-lead-consent,.pmu-lead-privacy,.pmu-lead-submit,.pmu-lead-status){grid-column:1/-1}
+.cz-contact .pmu-form-heading{display:grid;gap:6px;line-height:1.55;font-size:.95rem}
+.cz-contact .pmu-form-heading strong{font-size:1.35rem;letter-spacing:-.02em}
+.cz-contact label{display:flex;flex-direction:column;justify-content:space-between;gap:7px;min-width:0;font:600 .94rem/1.4 Inter,Arial,sans-serif}
+.cz-contact .pmu-lead-form :is(input:not([type=hidden],[type=checkbox]),select,textarea){display:block;font:400 1rem/1.45 Inter,Arial,sans-serif;box-sizing:border-box;min-width:0;width:100%;border:1px solid #8eb3aa;background:#fff;color:#173a33;border-radius:9px;padding:12px 10px;text-overflow:ellipsis}
+.cz-contact .pmu-lead-form textarea{resize:vertical;min-height:96px}
+.cz-contact .pmu-lead-form :is(input,textarea):focus-visible{outline:3px solid #b88d55;outline-offset:3px}
+.cz-contact .pmu-lead-form .pmu-lead-hidden{display:none!important}
+.cz-contact .pmu-lead-consent{flex-direction:row;align-items:flex-start;justify-content:start;gap:10px;font-weight:450}
+.cz-contact input[type=checkbox]{flex-shrink:0;width:19px;height:19px;margin:2px 0;accent-color:#126b65}
+.pmu-home .cz-contact form :is(p.pmu-lead-privacy,p.pmu-lead-status){margin:0;font-size:.95rem}
+.pmu-home .cz-contact form p.pmu-lead-privacy a{font-size:.875rem}
+.cz-contact button[type=submit]{padding:16px;border:0;border-radius:10px;background:#126b65;color:white;font:650 1rem/1.4 Inter,Arial,sans-serif;cursor:pointer}
+.cz-contact button[type=submit]:hover{background:#0d534d}
+.cz-contact button[type=submit]:disabled{opacity:.7;cursor:progress}
+@media(max-width:1024px){.pmu-home .cz-contact .pmu-lead-form{grid-template-columns:1fr}}
+@media(max-width:850px){.pmu-home .local-story.cz-contact{grid-template-columns:1fr;gap:14px}}

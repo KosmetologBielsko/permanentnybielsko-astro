@@ -15,3 +15,12 @@ main .cz-route a.cz-go:hover span,main .cz-route a.cz-more:hover{text-decoration
  main.pmu-price .cz-route{margin-bottom:24px}
 }
 main .cz-route a:focus-visible{outline:2px solid var(--czg);outline-offset:3px}
+main .cz-route .cz-copy{margin-right:auto}
+main .cz-route a.cz-go{white-space:nowrap}
+@media(max-width:1040px){
+ main .cz-route{display:flex;gap:2px 20px;justify-content:flex-start}
+ main .cz-route .cz-copy{width:100%}
+ main .cz-route a.cz-go,main .cz-route a.cz-more{margin-left:0}
+ main .cz-route a.cz-more{flex-basis:100%}
+}
+@media(max-width:380px){main .cz-route{column-gap:13px}}

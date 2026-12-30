@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {cities,cityPage,cityLinks,pathFor} from './visit-city.mjs';
-import {czechEntry,czechPage,addCzechTravel,addCzechVisitLink} from './visit-czech.mjs';
+import {czechEntries,czechPage,addCzechTravel,addCzechVisitLink} from './visit-czech.mjs';
 import {answers,answersPage,linkAnswers} from './answers.mjs';
 import {makeViews} from './views/views.mjs';
 import {booksy,locales,wording,booking,regional,routes} from './travel.mjs';
@@ -402,7 +402,7 @@ for(const [i,lang] of locales.entries()){
  const idx=search.map(o=>{const tr=localizer(lang,o.href);return {...o,title:tr(o.title),keywords:tr(o.keywords),kind:o.kind==='Strona'?t('Strona','Page','Stránka'):t('Poradnik','Guide','Článek'),href:addr(o.href,lang)}});
  for(const a of extra)idx.push({title:title(a.h1),href:addr(a.path,lang),kind:t('Poradnik','Guide','Článek'),keywords:a.description+' '+(a.city||'')});
  if(lang==='pl')for(const c of cities)idx.push({title:c.title,href:pathFor(c),kind:'Strona',keywords:c.city+' '+c.description});
- if(lang==='cs')idx.push(czechEntry);
+ if(lang==='cs')idx.push(...czechEntries.map(city=>city.entry));
  if(lang==='pl')idx.push(report2027,answers);
  save(addr('/szukaj.json',lang),JSON.stringify(idx));
 }
@@ -417,12 +417,18 @@ for(const c of cities){
  save(path+'index.html',html);
  locations.push(base+path);
 }
-// One Czech landing page for all three starting points, no generated language copies.
-if(locations.includes(base+czechEntry.href))throw new Error('Duplicate URL '+czechEntry.href);
+// Render each departure city from the same localized home and form components.
 const czAssets={common:cityCSS,css:guideAsset('visit-czech.css'),js:guideAsset('visit-czech.js')};
-save(czechEntry.href+'index.html',czechPage(read(join(root,'cs/index.html')),czAssets,
- {base,tree,get,set,cls,children,first,tag,byClass,flat,inner,append,before,after,replace}));
-locations.push(base+czechEntry.href);
+const czHome=read(join(root,'cs/index.html'));
+const czOffer=read(join(root,'cs/makijaz-permanentny-bielsko/index.html'));
+for(const city of czechEntries){
+ const path=city.entry.href;
+ if(locations.includes(base+path))throw new Error('Duplicate URL '+path);
+ const html=czechPage(city,czHome,czOffer,czAssets,
+  {base,tree,get,set,cls,children,first,tag,byClass,flat,inner,append,before,after,replace});
+ save(path+'index.html',html);
+ locations.push(base+path);
+}
 // Home pages also act as templates for regional pages. Add WhatsApp only
 // to the three home and three contact pages after finishing those copies.
 const whatsappCSS=guideAsset('whatsapp.css');

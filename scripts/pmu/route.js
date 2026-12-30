@@ -7,7 +7,7 @@
  const block = wrapper.closest('.bh-block');
  const plans = new Map(Array.from(block.querySelectorAll('a[data-city-link="list"]'), a=>[a.textContent.trim(),a]));
  const contact = block.classList.contains('bh-contact');
- const czechPlan = block.querySelector('a[data-cz-plan]');
+ const czechPlans = new Map(Array.from(block.querySelectorAll('a[data-cz-plan]'), a=>[a.dataset.czPlan,a]));
  const plan = document.createElement('a');
  plan.className = 'bh-button';
  const update = () => {
@@ -19,10 +19,11 @@
   else if(town !== 'Bielsko-Biała') params.searchParams.set('origin',town + reg + ', województwo ' + province + ', Polska');
   output.textContent = estimate;
   link.href = params.href;
-  if(czOrigin && czechPlan){
+  const czechPlan = czechPlans.get(czOrigin);
+  if(czechPlan){
    plan.removeAttribute('data-city-link');
    plan.dataset.analyticsCta = czechPlan.dataset.analyticsCta;
-   plan.href = czechPlan.pathname + '?odkud=' + encodeURIComponent(czOrigin) + '#dojazd';
+   plan.href = czechPlan.pathname + '#dojazd';
    plan.textContent = 'Cena a čas návštěvy · ' + town;
    link.before(plan);
    return;

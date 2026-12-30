@@ -1,6 +1,6 @@
 (() => {
   const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-  const {towns,services:srv,sets,booksy,form}=JSON.parse(q('.local-calc').dataset.visit);
+  const {towns,services:srv,sets,booksy,form,gallery:initialGallery}=JSON.parse(q('.local-calc').dataset.visit);
   const origin=q('#start-point'),service=q('#zabieg');
   const fmt=m=>[m>=60?Math.floor(m/60)+' h':'',m%60?m%60+' min':''].filter(Boolean).join(' ');
   const requested=new URLSearchParams(location.search).get('odkud');
@@ -30,6 +30,8 @@
    q('#pl-name').textContent=v.pl;
    const cta=q('#booking');
    cta.href=v.booking?booksy:form;
+   if(v.booking)cta.target='_blank';
+   else cta.removeAttribute('target');
    cta.textContent=v.booking?'Volné termíny na Booksy':'Zeptat se před rezervací';
    q('#more').href=v.url;
    q('#more').textContent=v.category==='talk'?'Napsat předem':'O zákroku';
@@ -57,9 +59,9 @@
   all('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{
    const img=b.querySelector('img');zoomImg.src=img.src;zoomImg.alt=img.alt;zoom.showModal();
   }));
-  zoom.addEventListener('click',e=>{if(e.target!==zoomImg)zoom.close()});gallery(0);
+  zoom.addEventListener('click',e=>{if(e.target!==zoomImg)zoom.close()});gallery(initialGallery);
   const selectedHero=()=>JSON.parse(q('[data-slide][aria-pressed="true"]').dataset.slide);
-  q('.bh-effects').addEventListener('click',()=>{const slide=selectedHero();gallery(slide.area?sets.findIndex(g=>g.key===slide.service):0)});
+  q('.bh-effects').addEventListener('click',()=>{const slide=selectedHero();gallery(slide.area?sets.findIndex(g=>g.key===slide.service):initialGallery)});
   function choose(key){service.value=key;service.dispatchEvent(new Event('change',{bubbles:true}))}
   all('[data-plan]').forEach(a=>a.addEventListener('click',()=>choose(a.dataset.plan)));
   all('.bh-fees,.trip-quick').forEach(a=>a.addEventListener('click',()=>{const s=selectedHero();if(s.area)choose(s.service)}));

@@ -14,6 +14,11 @@ const host = 'https://www.permanentnybielsko.com';
 const map = 'https://www.google.com/maps/dir/?origin=private-coordinates&destination=private-address';
 const book = 'https://booksy.com/booking';
 const catalog = withVisitCities(visitSlugs);
+const czechPages = [
+  { slug: 'cesky-tesin', cta: 'cs_tesin_plan' },
+  { slug: 'trinec', cta: 'cs_trinec_plan' },
+  { slug: 'karvina', cta: 'cs_karvina_plan' },
+].map(city => ({ ...city, path: `/cs/permanentni-make-up-${city.slug}/` }));
 
 test('Browser and collector resolve every published regional slug, without matching other PMU pages', () => {
   for (const slug of visitSlugs) {
@@ -50,6 +55,12 @@ class MockElement {
 class MockSelect extends MockElement {
   constructor(public value: string, public id = 'zabieg') { super('', '[data-visit]'); }
 }
+class MockDocument extends EventTarget {
+  // Node's EventTarget requires the options object to remove a capture listener.
+  override removeEventListener(...[type, handler, options]: Parameters<EventTarget['removeEventListener']>) {
+    super.removeEventListener(type, handler, typeof options === 'boolean' ? { capture: options } : options);
+  }
+}
 function storage() {
   const values = new Map<string,string>();
   return {
@@ -62,7 +73,7 @@ function storage() {
 test('Regional interactions stay consent-gated, private and session-linked after navigating to pricing', async () => {
   const entries: RawClientEventInput[] = [];
   let consent = defaultConsent();
-  const document = Object.assign(new EventTarget(), {
+  const document = Object.assign(new MockDocument(), {
     readyState: 'complete', referrer: 'https://www.google.com/', documentElement: { scrollHeight: 9000 },
     querySelectorAll: () => [],
   });
@@ -151,18 +162,36 @@ test('Regional interactions stay consent-gated, private and session-linked after
       '/cs/makijaz-permanentny-brwi/', '/cs/makijaz-permanentny-ust/', '/cs/makijaz-permanentny-oczu/'];
     for (const source of linksToCzechPlan) {
       go(source);
-      for (const suffix of ['', '#dojazd', '?odkud=karvina#dojazd']) {
-        const link = new MockElement('/cs/permanentni-make-up-cesky-tesin/' + suffix, '[data-analytics-cta]');
-        link.dataset.analyticsCta = 'cs_tesin_plan';
+      for (const { path, cta } of czechPages) {
+        const link = new MockElement(path + '#dojazd', '[data-analytics-cta]');
+        link.dataset.analyticsCta = cta;
         send('click', link);
       }
       await tracker.flush();
       const actions = entries.filter(e => e.pagePath === source && e.eventName !== 'page_view');
       assert.deepEqual(actions.map(e => [e.eventName, e.eventProperties?.cta_id]),
-        Array(3).fill(['cta_click','cs_tesin_plan']));
+        czechPages.map(({ cta }) => ['cta_click', cta]));
       for (const action of actions) assert.ok(normalizeCollectedEvent(action).ok);
     }
-    assert.doesNotMatch(JSON.stringify(entries), /private-address|private-coordinates|invalid-selection|48000000000|odkud|karvina/);
+    for (const { path, slug } of czechPages) {
+      go(path + '?odkud=private-origin#dojazd');
+      send('change', new MockSelect('private-origin', 'start-point'));
+      send('change', new MockSelect('usta'));
+      click(map, '#open-map');
+      click(book);
+      click('tel:+48000000000');
+      await tracker.flush();
+      const actions = entries.filter(e => e.pagePath === path);
+      assert.deepEqual(actions.map(e => e.eventProperties?.cta_id ?? e.eventName),
+        ['page_view', 'city_service:usta', 'city_map', 'booksy_click', 'phone_click']);
+      for (const action of actions) {
+        const result = normalizeCollectedEvent(action);
+        assert.ok(result.ok);
+        assert.equal(result.event.pageId, 'city:' + slug);
+        assert.equal(result.event.pageType, 'regional');
+      }
+    }
+    assert.doesNotMatch(JSON.stringify(entries), /private-address|private-coordinates|invalid-selection|48000000000|odkud|private-origin/);
     const count = entries.length;
     consent=defaultConsent();
     tracker.refreshConsent();
@@ -179,20 +208,15 @@ test('Regional interactions stay consent-gated, private and session-linked after
   }
 });
 
-test('The Czech visit page is a distinct regional page, without adding speculative Polish equivalents', () => {
-  const path = '/cs/permanentni-make-up-cesky-tesin/';
-  const viewed = resolvePage(catalog, path + '?odkud=karvina#dojazd');
-  assert.equal(viewed.pageId, 'city:cesky-tesin');
-  assert.equal(viewed.pageType, 'regional');
-  assert.equal(viewed.path, path);
-  assert.notEqual(resolvePage(catalog, '/makijaz-permanentny-cesky-tesin/').pageType,'regional');
-  const result = normalizeCollectedEvent({
-    pagePath: path, eventName: 'cta_click', eventId: 'e_123456789',
-    eventVersion: 1, schemaVersion: '0.2', occurredAtClient: new Date().toISOString(),
-    pageViewId: 'pv_123456789', consent: { ...defaultConsent(), analytics: true }, environment: 'preview',
-    eventProperties: { cta_id:'city_service:usta', placement:'section:dojazd' },
+for (const { slug, path } of czechPages) {
+  test(`Czech regional page ${slug} is resolved by path, independently of legacy departure parameters`, () => {
+    const viewed = resolvePage(catalog, path + '?odkud=karvina#dojazd');
+    assert.equal(viewed.pageId, 'city:' + slug);
+    assert.equal(viewed.pageType, 'regional');
+    assert.equal(viewed.serviceKey, 'pmu');
+    assert.equal(viewed.privacyClass, 'standard');
+    assert.equal(viewed.path, path);
+    assert.notEqual(resolvePage(catalog, `/makijaz-permanentny-${slug}/`).pageType, 'regional');
+    assert.notEqual(resolvePage(catalog, path.replace('/cs/', '/en/')).pageType, 'regional');
   });
-  assert.ok(result.ok);
-  assert.equal(result.event.pageId, viewed.pageId);
-  assert.equal(result.event.pageType,'regional');
-});
+}
