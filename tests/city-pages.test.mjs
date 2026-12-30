@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { parse } from 'parse5';
 
 const output = '.vercel/output/static';
@@ -202,9 +203,63 @@ test('Český Těšín has one indexable Czech URL, outside the menu, linked fro
   for(const p of ['/cs/','/cs/kontakt/']){
     const source=page(p);
     assert.deepEqual(source.filter(n=>has(n,'data-cz-plan')).map(n=>attr(n,'href')),[czPath]);
+    const marked = tags(source,'a').filter(n=>attr(n,'data-analytics-cta')==='cs_tesin_plan');
+    assert.deepEqual(marked.map(n=>attr(n,'href')),[czPath,czPath+'#dojazd']);
+    assert.ok(marked.every(n=>!has(n,'data-city-link')));
     assert.deepEqual(source.filter(n=>has(n,'data-cz-origin')).map(text),['Český Těšín','Třinec','Karviná']);
   }
   for (const href of links(nodes)) checkUrl(czPath,href);
+});
+
+test('Changing departure updates a single plan link and never mixes Czech and Polish tracking', options, () => {
+  for (const p of ['/cs/','/cs/kontakt/','/','/kontakt/']) {
+    const nodes = page(p);
+    const intro = nodes.find(n=>has(n,'data-cz-plan'));
+    const plans = nodes.filter(n=>attr(n,'data-city-link')==='list').map(n=>({
+      textContent:text(n), href:attr(n,'href'), dataset:{origin:attr(n,'data-origin')},
+    }));
+    const block = {
+      classList:{contains:()=>p.endsWith('/kontakt/')},
+      querySelectorAll:()=>plans,
+      querySelector:()=>intro && {pathname:attr(intro,'href'), dataset:{analyticsCta:attr(intro,'data-analytics-cta')}},
+    };
+    const visible = new Set();
+    const plan = {
+      dataset:{},remove(){visible.delete(this)},
+      removeAttribute(name){delete this.dataset[name==='data-city-link'?'cityLink':'analyticsCta']},
+    };
+    const map = {dataset:{map:'https://www.google.com/maps/dir/'},before:a=>visible.add(a)};
+    const wrapper = {closest:()=>block,querySelector:s=>s==='[data-map]'?map:{}};
+    const field = Object.assign(new EventTarget(),{closest:()=>wrapper});
+    const select = town=>{
+      const option = tags(section(nodes,'bh-origin'),'option').find(n=>attr(n,'value')===town);
+      assert.ok(option,town);
+      field.value=town;
+      field.selectedOptions=[{dataset:{czOrigin:attr(option,'data-cz-origin'),estimate:attr(option,'data-estimate')}}];
+      field.dispatchEvent(new Event('change'));
+    };
+    const window=new EventTarget();
+    const document={getElementById:()=>field,querySelector:()=>null,createElement:()=>plan};
+    select('Katowice');
+    runInNewContext(read('scripts/pmu/route.js'),{window,document,URL});
+    if (intro) {
+      for (const [key,[town]] of Object.entries(data('visit-czech.json').towns)) {
+        select(town);
+        window.dispatchEvent(new Event('pageshow'));
+        assert.equal(visible.size,1);
+        assert.equal(plan.href,czPath+'?odkud='+key+'#dojazd');
+        assert.deepEqual(plan.dataset,{analyticsCta:'cs_tesin_plan'});
+        select('Katowice');
+        assert.equal(visible.size,0);
+        assert.ok(!plan.dataset.analyticsCta);
+      }
+    } else {
+      assert.equal(visible.size,1);
+      assert.equal(plan.href,'/makijaz-permanentny-katowice/'+(p==='/'?'':'#dojazd'));
+      assert.deepEqual(plan.dataset,{cityLink:'plan'});
+      assert.ok(!nodes.some(n=>attr(n,'data-analytics-cta')==='cs_tesin_plan'));
+    }
+  }
 });
 
 test('All Czech visit options share the service catalogue and use real local images', options, () => {

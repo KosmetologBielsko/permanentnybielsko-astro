@@ -40,7 +40,7 @@ export function addCzechTravel(main,{first,byClass,get,tag,after,insert,append})
  insert(field,0,'<optgroup label="Česko">'+choices+'</optgroup>');
  after(tag(intro,'p'),'<div class="bh-links"><a data-cz-plan data-analytics-cta="cs_tesin_plan" href="'+path+'">Ceny a cesta z Českého Těšína, Třince a Karviné</a></div>');
  const credits=byClass(intro,'bh-sources');
- append(credits,'<small>Česko · <a href="'+path+'#dojazd">Orientační časy jízdy mezi městy podle Rome2Rio</a></small>');
+ append(credits,'<small>Česko · <a data-analytics-cta="cs_tesin_plan" href="'+path+'#dojazd">Orientační časy jízdy mezi městy podle Rome2Rio</a></small>');
 }
 
 export function czechPage(home,assets,{base,tree,get,set,cls,children,first,tag,byClass,flat,inner,append,before,after,replace}){

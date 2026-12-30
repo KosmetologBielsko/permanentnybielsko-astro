@@ -147,7 +147,20 @@ test('Regional interactions stay consent-gated, private and session-linked after
       const bad = normalizeCollectedEvent({...ctas[0],eventProperties:{cta_id}});
       assert.equal(bad.ok,false);
     }
-    assert.doesNotMatch(JSON.stringify(entries), /private-address|private-coordinates|invalid-selection|48000000000/);
+    for (const source of ['/cs/', '/cs/kontakt/']) {
+      go(source);
+      for (const suffix of ['', '#dojazd', '?odkud=karvina#dojazd']) {
+        const link = new MockElement('/cs/permanentni-make-up-cesky-tesin/' + suffix, '[data-analytics-cta]');
+        link.dataset.analyticsCta = 'cs_tesin_plan';
+        send('click', link);
+      }
+      await tracker.flush();
+      const actions = entries.filter(e => e.pagePath === source && e.eventName !== 'page_view');
+      assert.deepEqual(actions.map(e => [e.eventName, e.eventProperties?.cta_id]),
+        Array(3).fill(['cta_click','cs_tesin_plan']));
+      for (const action of actions) assert.ok(normalizeCollectedEvent(action).ok);
+    }
+    assert.doesNotMatch(JSON.stringify(entries), /private-address|private-coordinates|invalid-selection|48000000000|odkud|karvina/);
     const count = entries.length;
     consent=defaultConsent();
     tracker.refreshConsent();

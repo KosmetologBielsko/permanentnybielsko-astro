@@ -10,7 +10,6 @@
  const czechPlan = block.querySelector('a[data-cz-plan]');
  const plan = document.createElement('a');
  plan.className = 'bh-button';
- plan.dataset.cityLink = 'plan';
  const update = () => {
   const town = field.value;
   const {estimate,province='śląskie',czOrigin} = field.selectedOptions[0].dataset;
@@ -22,11 +21,14 @@
   link.href = params.href;
   if(czOrigin && czechPlan){
    plan.removeAttribute('data-city-link');
+   plan.dataset.analyticsCta = czechPlan.dataset.analyticsCta;
    plan.href = czechPlan.pathname + '?odkud=' + encodeURIComponent(czOrigin) + '#dojazd';
    plan.textContent = 'Cena a čas návštěvy · ' + town;
    link.before(plan);
    return;
   }
+  plan.removeAttribute('data-analytics-cta');
+  plan.dataset.cityLink = 'plan';
   const city = plans.get(town);
   if (!city) {
    plan.remove();
