@@ -71,7 +71,6 @@ function localizer(lang,path) {
   if(lang==='en'&&/^5,0(\s|$)/.test(orig))return raw.replace('5,0','5.0');
   const update=edited.find(r=>orig.startsWith(r[0]));
   let result=update?.[1]||(idx?words.get(orig)?.[idx-1]:null)||orig;
-  if(orig.startsWith('Zapytaj o zabieg, stare PMU, cenę')&&idx)result+=idx===1?' Replies may be in Polish.':' Odpovědi mohou být v polštině.';
   if(orig==='Najważniejsze bez powtarzania.')return '';
   if(path==='/poradnik/')result=result.replace(/\b61\b/g,String(paths.filter(x=>x.startsWith('/poradnik/')&&x!=='/poradnik/'&&x!=='/poradnik/wydarzenia/').length));
   if(lang==='pl')result=result.replace(/Ponad 1200 opinii|1200\+ opinii/g,'Prawie 1300 opinii');
@@ -428,7 +427,7 @@ locations.push(base+czechEntry.href);
 // to the three home and three contact pages after finishing those copies.
 const whatsappCSS=guideAsset('whatsapp.css');
 const waIcon='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.1 17.4A9.6 9.6 0 1 1 7 20.25L2.3 21.6z"/><path fill="currentColor" stroke="none" d="M8.2 6.7c.5-.3 1.1-.2 1.3.2l1.1 2.5c.2.4-.2.8-.9 1.6-.2.2 0 .4.1.6a8.8 8.8 0 0 0 3.6 3.1c.3.1.4.1.6-.1l1-1.2c.2-.3.4-.3.7-.2l2.2 1.1c.3.2.3.4.3.8-.1 1.4-1.6 2.5-3 2.3-2.7-.4-5.7-2.4-7.5-5.3-1.4-2.1-1.1-4.1.5-5.4Z"/></svg>';
-for(const lang of locales){
+function whatsapp(lang){
  const {t}=wording(lang);
  const label=t('Zadaj pytanie na WhatsApp','Ask on WhatsApp','Zeptat se přes WhatsApp');
  const text=t(
@@ -436,19 +435,32 @@ for(const lang of locales){
   ['Hello, I have a question about permanent makeup','permanent eyebrows','permanent lip makeup','permanent eyeliner'],
   ['Dobrý den, mám dotaz na permanentní make-up','obočí','rtů','očí']
  );
+ const link=message=>'https://wa.me/48730900125?text='+encodeURIComponent(message+'.');
  const chat=area=>{
   const message=!area ? text[0] : lang==='en' ? 'Hello, I have a question about '+text[area] : text[0]+' '+text[area];
-  return 'https://wa.me/48730900125?text='+encodeURIComponent(message+'.');
+  return link(message);
  };
+ const areas={default:chat(0),brwi:chat(1),usta:chat(2),kreski:chat(3)};
+ const services={
+  'makijaz-permanentny-brwi':areas.brwi,
+  'makijaz-permanentny-ust':areas.usta,
+  'makijaz-permanentny-oczu':areas.kreski,
+  'usuwanie-makijazu-permanentnego':link(t('Dzień dobry, mam pytanie o usuwanie makijażu permanentnego','Hello, I have a question about permanent makeup removal','Dobrý den, mám dotaz na odstranění permanentního make-upu')),
+  'szkolenie-makijaz-permanentny':link(t('Dzień dobry, mam pytanie o szkolenie z makijażu permanentnego','Hello, I have a question about permanent makeup training','Dobrý den, mám dotaz na kurz permanentního make-upu'))
+ };
+ return {t,label,areas,services};
+}
+const whatsappByLang=new Map(locales.map(lang=>[lang,whatsapp(lang)]));
+for(const [lang,{t,label,areas}] of whatsappByLang){
  for(const path of ['/','/kontakt/']){
   const file=addr(path,lang)+'index.html';
   const doc=parse(read(join(root,file)));
   const homePage=path==='/';
   const group=byClass(doc,homePage?'bh-hero-cta':'contact-hero-actions');
   if(!group)throw new Error('Missing WhatsApp location '+file);
-  const topics=homePage?' data-areas="'+esc(JSON.stringify({default:chat(0),brwi:chat(1),usta:chat(2),kreski:chat(3)}))+'"':'';
+  const topics=homePage?' data-areas="'+esc(JSON.stringify(areas))+'"':'';
   const variant=homePage?'':' pmu-contact-secondary';
-  const link='<a class="bh-whatsapp'+variant+'" href="'+chat(0)+'" target="_blank" rel="noopener noreferrer"'+topics+'>'+waIcon+'<span>'+label+'</span></a>';
+  const link='<a class="bh-whatsapp'+variant+'" href="'+areas.default+'" target="_blank" rel="noopener noreferrer"'+topics+'>'+waIcon+'<span>'+label+'</span></a>';
   if(homePage)after(group,link);
   else {
    const lead=byClass(doc,'contact-hero-lead');
@@ -495,18 +507,33 @@ save(answers.href+'index.html',answersPage(readPage('/'),{
 locations.push(base+answers.href);
 linkAnswers({readPage,save,first,byClass,tag,cls,get,append});
 
-// Limit the floating shortcut to the approved pages with an inline chat link.
+// Run after localisation and page generation. Include the legacy routes and
+// the error page without adding either to search or rewriting verification files.
 const floatCSS=guideAsset('whatsapp-float.css'),floatJS=guideAsset('whatsapp-float.js');
-for(const path of [...locales.flatMap(lang=>[addr('/',lang),addr('/kontakt/',lang)]),answers.href]){
- const doc=parse(readPage(path));
+for(const filename of fs.readdirSync(root,{recursive:true})){
+ const file=filename.replaceAll('\\','/');
+ if(file!=='404.html' && file!=='index.html' && !file.endsWith('/index.html'))continue;
+ const doc=parse(read(join(root,file)));
  const locale=get(tag(doc,'html'),'lang').split('-')[0];
- const {t}=wording(locale);
- const label=t('Zadaj pytanie na WhatsApp','Ask on WhatsApp','Zeptat se přes WhatsApp');
- const href=get(byClass(tag(doc,'main'),'bh-whatsapp'),'href');
- if(!href?.startsWith('https://wa.me/48730900125?'))throw new Error('Missing chat link on '+path);
+ const {t,label,areas,services}=whatsappByLang.get(locale);
+ const slug=file.replace(/^(?:cs|en)\//,'').replace(/\/index\.html$/,'');
+ const href=services[slug] || areas.default;
+ const guide=first(doc,n=>has(n,'data-guide-wa'));
+ if(guide){
+  const copy=t('Napisz do gabinetu na WhatsAppie. Zapytaj o zabieg, cenę lub przygotowanie do wizyty.',
+   'Message the studio on WhatsApp about treatments, prices or how to prepare for your appointment.',
+   'Napište nám přes WhatsApp. Zeptejte se na ošetření, cenu nebo přípravu na návštěvu.');
+  inner(tag(guide.parentNode,'p'),esc(copy));
+  set(guide,'href',href);
+  inner(guide,waIcon+'<span>'+t('Napisz na WhatsApp','Message us on WhatsApp','Napsat přes WhatsApp')+'</span>');
+ }
+ // Regional landing pages have a treatment selector but no inline chat.
+ const regional=byClass(doc,'bh-cover') && !byClass(doc,'bh-whatsapp');
+ const topics=regional?' data-areas="'+esc(JSON.stringify(areas))+'"':'';
+ if(byClass(doc,'bh-wa-float')||first(doc,n=>has(n,'data-pmu-assistant')||has(n,'data-pmu-assistant-open')))throw Error('Duplicate chat control on '+file);
  append(tag(doc,'head'),'<link rel="stylesheet" href="'+floatCSS+'"><script defer src="'+floatJS+'"></script>');
- append(tag(doc,'body'),'<a hidden class="bh-wa-float" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="'+label+'" title="'+label+'">'+waIcon+'</a>');
- save(path+'index.html',serialize(doc));
+ append(tag(doc,'body'),'<a class="bh-wa-float"'+topics+' href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="'+label+'" title="'+label+'">'+waIcon+'</a>');
+ save(file,serialize(doc));
 }
 save('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locations.map(url=>'<url><loc>'+esc(url)+'</loc></url>').join('\n')+'\n</urlset>\n');
 save('/bh-global-2.js',resource('switch.js')+'\n'+resource('route.js')+'\n'+resource('live.js')+'\n'+resource('photography.js'));

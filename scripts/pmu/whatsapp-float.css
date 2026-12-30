@@ -19,7 +19,7 @@ body > a.bh-wa-float {
   touch-action:manipulation;
 }
 body > a.bh-wa-float[hidden],
-body:has([data-cookie-consent]:not([hidden]),[data-pmu-assistant].is-open,dialog[open],input:focus,textarea:focus) > a.bh-wa-float {
+body:has([data-cookie-consent]:not([hidden]),[data-menu-button][aria-expanded="true"],#shb-popup:not([hidden]),#mobile-navigation:not([hidden]),dialog[open],input:focus,textarea:focus,select:focus) > a.bh-wa-float {
   display:none;
 }
 body > a.bh-wa-float svg { width:58%; height:58%; pointer-events:none; }
@@ -31,9 +31,15 @@ body > a.bh-wa-float:focus-visible {
 }
 @media (max-width:760px), (max-height:550px) {
   body > a.bh-wa-float { --wa-size:48px; --wa-gap:16px; }
+  main.pmu-gallery .rg .rg-hint { padding-inline:clamp(40px,12vw,55px); }
+  main.pmu-landing.pmu-removal a.removal-scroll,
+  main.pmu-landing.pmu-training a.training-hero-contact { width:calc(100% - 60px); gap:8px; }
+}
+@media (max-width:760px) and (max-height:750px) {
+  .bh-career-event p { padding-right:52px; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  body > a.bh-wa-float::before {
+  body > a.bh-wa-float:not(.bh-wa-settled)::before {
     content:"";
     position:absolute;
     inset:-1px;

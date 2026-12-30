@@ -2,7 +2,6 @@
 import StudioInvitation from '../components/StudioInvitation.astro';
 import "../styles/global.css";
 import { siteConfig, getCanonicalUrl, getOgImageUrl } from "../config/site";
-import AssistantWidget from "../components/AssistantWidget.astro";
 import SilkyPopup from "../components/SilkyPopup.astro";
 import GoogleAdsTag from "../components/GoogleAdsTag.astro";
 import CookieConsent from "../components/CookieConsent.astro";
@@ -161,7 +160,6 @@ const structuredDataJson = JSON.stringify(allStructuredData).replace(/</g, "\\u0
 
     {isPoradnikArticle && showGuideSocial && <PoradnikSocialBridge />}
 
-    <AssistantWidget inlineLauncher={(isPoradnikArticle || pagePath === "/" || pagePath === "/poradnik" || pagePath === "/cennik-makijaz-permanentny" || pagePath === "/galeria" || pagePath === "/kontakt" || pagePath === "/makijaz-permanentny-bielsko" || pagePath === "/makijaz-permanentny-brwi" || pagePath === "/makijaz-permanentny-ust" || pagePath === "/makijaz-permanentny-oczu" || pagePath === "/usuwanie-makijazu-permanentnego" || pagePath === "/szkolenie-makijaz-permanentny") && inlineGuideAssistant} />
     {showSilkyPopup && <SilkyPopup />}
     <PermanentnyAnalytics />
     <CookieConsent />

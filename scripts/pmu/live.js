@@ -110,45 +110,4 @@
     watchText(lead.querySelector('button[type="submit"]'), key => labels.get(key));
     watchText(lead.querySelector('[data-pmu-lead-status]'), key => labels.get(key));
   }
-
-  const messages = find('[data-pmu-assistant] [data-messages]');
-  if (!messages) return;
-  const actions = new Map([
-    ['Zobacz brwi permanentne', t('Explore permanent brows', 'Permanentní make-up obočí')],
-    ['Zobacz usta permanentne', t('Explore permanent lip makeup', 'Permanentní make-up rtů')],
-    ['Zobacz kreski permanentne', t('Explore permanent eyeliner', 'Permanentní oční linky')],
-    ['Zobacz usuwanie PMU', t('Explore PMU removal', 'Odstranění PMU')],
-    ['Zobacz cennik', t('See prices', 'Zobrazit ceník')],
-    ['Zobacz galerię', t('View gallery', 'Zobrazit galerii')],
-    ['Kontakt z gabinetem', t('Contact the studio', 'Kontaktovat salon')],
-    ['Zobacz szkolenia', t('View courses', 'Zobrazit kurzy')]
-  ]);
-  // Only localise controls and the application's exact built-in status messages.
-  // Never rewrite a visitor's input, history, prompts, AI replies or server requests.
-  const localiseMessage = item => {
-    if (!item.matches?.('.pmu-assistant__message--assistant')) return;
-    for (const action of item.querySelectorAll('.pmu-assistant__action')) {
-      const label = actions.get(action.textContent);
-      if (label) action.textContent = label;
-      const href = action.getAttribute('href');
-      if (href && href.startsWith('/')) action.setAttribute('href', localPath(href));
-    }
-    const p = item.querySelector('.pmu-assistant__text > p:only-child');
-    if (!p) return;
-    if (item.classList.contains('pmu-assistant__message--loading')) {
-      p.textContent = t('Writing a reply…', 'Připravuji odpověď…');
-    } else if (p.textContent === 'Nie udało mi się przygotować odpowiedzi.') {
-      p.textContent = t('I couldn’t prepare a reply.', 'Odpověď se mi nepodařilo připravit.');
-    } else if (p.textContent === 'Asystent chwilowo nie może odpowiedzieć. Proszę skorzystać z Booksy albo zadzwonić do gabinetu.') {
-      const booking = p.querySelector('[data-assistant-link="booksy"]');
-      p.replaceChildren(
-        t('The assistant is temporarily unavailable. Please use ', 'Asistent je dočasně nedostupný. Použijte prosím '),
-        booking || 'Booksy', t(' or call the studio.', ' nebo zavolejte do salonu.')
-      );
-    }
-  };
-  for (const item of messages.children) localiseMessage(item);
-  new MutationObserver(changes => {
-    for (const change of changes) change.addedNodes.forEach(localiseMessage);
-  }).observe(messages, { childList: true });
 })();

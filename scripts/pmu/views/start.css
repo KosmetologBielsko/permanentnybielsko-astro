@@ -183,3 +183,23 @@ html:has(.pmu-home),body:has(.pmu-home) {overflow-x:clip}
 @media(min-width:1025px) and (max-width:1190px){
   body:has([data-cookie-consent]:not([hidden])) .bh-cover .bh-choose {gap:16px}
 }
+
+/* Reserve the space above the copy for the portrait, even with the cookie
+   panel visible. Only the original home portrait uses this crop. */
+@media (max-width:579px), (max-width:760px) and (min-height:551px), (max-width:1024px) and (orientation:portrait) {
+  body .pmu-home .bh-cover[data-area=""]:has(#bh-scene > .bh-whatsapp[data-areas]) {
+    --portrait-fade:min(40vw, 260px);
+    padding-top:var(--bh-offset);
+  }
+  .pmu-home .bh-cover[data-area=""]:has(#bh-scene > .bh-whatsapp[data-areas]) .bh-art {
+    position:relative; inset:auto; flex:1 0 clamp(138px,43vw,480px);
+    margin-inline:calc(0px - var(--bh-gutter)); overflow:visible;
+  }
+  .pmu-home .bh-cover[data-area=""]:has(#bh-scene > .bh-whatsapp[data-areas]) .bh-art img {
+    position:absolute; inset:0 0 auto; height:calc(100% + var(--portrait-fade)); object-position:50% 79%;
+  }
+  body .pmu-home .bh-cover[data-area=""]:has(#bh-scene > .bh-whatsapp[data-areas]) .bh-art::after {
+    top:calc(100% - min(20vw,132px)); bottom:calc(-3px - var(--portrait-fade));
+    background:linear-gradient(180deg,transparent 0%,rgba(16,36,31,.68) 34%,#10241f 99%);
+  }
+}
