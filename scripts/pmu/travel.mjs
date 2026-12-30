@@ -6,7 +6,7 @@ export const routes=read('roads.json').map(([city,m,s])=>({city,km:Math.round(m/
 export const url=t=>'/poradnik/'+t.slug+'/';
 export const booksy='https://booksy.com/pl-pl/104871_boguslawa-herda-permanentny-make-up_salon-kosmetyczny_12680_bielsko-biala';
 export const locales=['pl','en','cs'];
-export function wording(lang) {
+export function wording(lang,cityPlans=[]) {
  const t=(...a)=>a[locales.indexOf(lang)];
  const hub=t('Makijaż permanentny na Śląsku','Permanent makeup in Silesia','Permanentní make-up ve Slezsku');
  const lead=t('Klientki przyjeżdżają do mnie z całej Polski. Jeśli rozważasz dojazd do Bielska-Białej, zacznij od zdjęć wygojonych prac. Zobacz, jak brwi, usta i kreski wyglądają z bliska i na tle całej twarzy.','Clients travel to my studio from all over Poland. If you’re considering a trip to Bielsko-Biała, start with healed results. Look at brows, lips and eyeliner both close up and in the context of the whole face.','Přijíždějí za mnou klientky z celého Polska. Pokud zvažujete cestu do města Bielsko-Biała, prohlédněte si nejdřív zahojené výsledky. Podívejte se na obočí, rty a oční linky zblízka i v kontextu celého obličeje.');
@@ -30,15 +30,20 @@ export function wording(lang) {
  function cards(){return '<div class="bh-cards">'+items.map(([name,href,copy])=>'<a href="'+href+'"><span>'+name+'</span><strong>'+copy+' →</strong></a>').join('')+'</div>'}
  const access='<p>'+t('Na ul. Barlickiego obowiązuje strefa płatnego parkowania. Zostaw sobie czas na znalezienie miejsca. Jeśli jedziesz koleją, sprawdź połączenie do stacji Bielsko-Biała Główna.','Barlickiego Street is in the paid parking zone. Allow time to find a space. For the train, look up connections to Bielsko-Biała Główna.','Ulice Barlickiego je v zóně placeného parkování. Nechte si čas na hledání místa. Pokud jedete vlakem, ověřte si spojení do stanice Bielsko-Biała Główna.')+'</p><div class="bh-links"><a href="https://mzd.bielsko.pl/obszar-strefy/">'+t('Strefa parkowania','Parking zone','Parkovací zóna')+' ↗</a><a href="https://www.kolejeslaskie.pl/liniowy-rozklad-jazdy-linie/?ksl_route=S5">'+t('Rozkład S5','S5 timetable','Jízdní řád S5')+' ↗</a></div>';
  function planner(city='Katowice'){
-  const selected=routes.find(r=>r.city===city);
+  // Keep the 75 Silesian routes used by the regional guide and price list intact.
+  const extra=cityPlans.filter(c=>!routes.some(r=>r.city===c.city))
+   .map(c=>({city:c.city,km:c.km,min:c.mins,province:['kety','oswiecim'].includes(c.slug)?'małopolskie':'śląskie'}));
+  const options=extra.length?[...routes,...extra].sort((a,b)=>a.city.localeCompare(b.city,'pl')):routes;
+  const selected=options.find(r=>r.city===city);
+  const credits=extra.length?'<small>Kęty i Oświęcim · <a href="https://www.verymap.net/distances/3096328-3103402/kety/bielsko-biala/">Verymap – Kęty</a> · <a href="https://www.verymap.net/distances/3089658-3103402/oswiecim/bielsko-biala/">Verymap – Oświęcim</a></small>':'';
   return `<div class="bh-route">
     <label for="bh-origin">${label}</label>
-    <select id="bh-origin" autocomplete="off">${routes.map(r=>`<option value="${r.city}" data-estimate="${travel(r)}"${r===selected?' selected':''}>${r.city}</option>`).join('')}</select>
+    <select id="bh-origin" autocomplete="off">${options.map(r=>`<option value="${r.city}" data-estimate="${travel(r)}"${r.province?` data-province="${r.province}"`:''}${r===selected?' selected':''}>${r.city}</option>`).join('')}</select>
     <output for="bh-origin" aria-live="polite">${travel(selected)}</output>
     <p>${destination}</p>
     <a class="bh-button" data-map="${map}" href="${map}&amp;origin=${encodeURIComponent(city+', województwo śląskie, Polska')}">${mapLink} ↗</a>
     <small>${t('W jedną stronę, bez korków i parkowania.','One way, excluding traffic and parking.','Jedním směrem, bez kolon a parkování.')}</small>
-    <details class="bh-sources"><summary>${t('Jak liczymy czas przejazdu?','How is travel time estimated?','Jak odhadujeme čas jízdy?')}</summary><small>${notes}</small><small>${source} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://project-osrm.org/">OSRM</a> · <a href="https://www.geonames.org/">GeoNames</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></details>
+    <details class="bh-sources"><summary>${t('Jak liczymy czas przejazdu?','How is travel time estimated?','Jak odhadujeme čas jízdy?')}</summary><small>${notes}</small><small>${source} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://project-osrm.org/">OSRM</a> · <a href="https://www.geonames.org/">GeoNames</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>${credits}</details>
   </div>`;
  }
  const beauty=`<aside class="bh-beauty"><div><span class="bh-label">Bogusława Herda</span><h2>${t('Poznaj też gabinet kosmetologii','Explore my skincare studio','Poznejte také mé kosmetické studio')}</h2><p>${t('O pielęgnacji twarzy i ciała piszę też na stronie gabinetu kosmetologii.','I also write about face and body care on my skincare website.','O péči o obličej a tělo píšu také na webu svého kosmetického studia.')}</p></div><a href="https://kosmetologiabielsko.com/" hreflang="pl">kosmetologiabielsko.com ↗</a></aside>`;
@@ -47,6 +52,7 @@ export function wording(lang) {
  const reviews=`<div class="bh-proof"><span aria-hidden="true">★★★★★</span>${trust}</div>`;
  function panel(mode,city,rating=''){
   const home=mode==='home',intro=home||mode==='hub',region=mode==='region',contactPage=mode==='contact';
+  const directory=cityPlans.length?`<div class="bh-city-plans"><strong>Wybierz miasto, by zobaczyć plan wizyty</strong><div>${cityPlans.map(c=>`<a data-city-link="list" data-origin="${c.origin}" href="${c.href}">${c.city}</a>`).join(' ')}</div></div>`:'';
   const toggle=home ? '<span class="pmu-event-toggle" aria-hidden="true">+</span>' : '';
   const reviewBlock=home && rating
     ? `<div class="bh-visit-reviews"><div class="pmu-mobile-rating">${rating}</div>${trust}</div>`
@@ -58,7 +64,7 @@ export function wording(lang) {
   const name=home?'pmu-slask':contactPage?'przyjazd':'dojazd-pmu';
   const start=`<section class="bh-block bh-${mode}" id="${name}" aria-labelledby="${name}-title">`;
   const heading=s=>`<h2 id="${name}-title">${s}</h2>`;
-  if(intro)return `${start}${photo}<div class="bh-intro"><span class="bh-label">${t('Z wizytą w Bielsku-Białej','Visiting Bielsko-Biała','Návštěva v Bílsku-Bělé')}</span>${heading(hub)}<p>${compact}</p>${reviewBlock}${faqRoutes(city)}${related}</div></section>`;
+  if(intro)return `${start}${photo}<div class="bh-intro"><span class="bh-label">${t('Z wizytą w Bielsku-Białej','Visiting Bielsko-Biała','Návštěva v Bílsku-Bělé')}</span>${heading(hub)}<p>${compact}</p>${reviewBlock}${faqRoutes(city)}${related}${directory}</div></section>`;
   if(contactPage){
    const studio=`<picture class="bh-visit-photo"><img loading="lazy" decoding="async" width="540" height="675" src="/_astro/gabinet21.C6aqxMgW_19Uctb.webp" alt="${t('Bogusława Herda w gabinecie przy ul. Barlickiego','Bogusława Herda at her Barlickiego Street studio','Bogusława Herda ve studiu v ulici Barlickiego')}"></picture>`;
    const rail='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M12 3v8M9 18l-3 4m9-4 3 4M8 14.5h2m4 0h2"/></svg>';
@@ -68,7 +74,7 @@ export function wording(lang) {
     ${faqRoutes(city)}
     <details class="bh-fold"><summary>${rail}${t('Parking i dojazd pociągiem','Parking and train connections','Parkování a cesta vlakem')}</summary>${access}</details>
     <details class="bh-fold" id="plan-wizyty"><summary>${calendar}${t('Jak zaplanować wizytę?','Planning your appointment','Jak naplánovat návštěvu?')}</summary><div class="bh-plan"></div></details>
-    ${related}</div></section>`
+    ${related}${directory}</div></section>`
   }
   if(region)return `${start}<div class="bh-grid"><div><span class="bh-label">${destination}</span>${heading(t('Samochodem lub pociągiem','By car or train','Autem nebo vlakem'))}${access}<div class="bh-links"><a href="/kontakt/#przyjazd">${contact} →</a></div></div><div>${faqRoutes(city,true)}</div></div>${cards()}</section>`;
   const invite=t('Przed rezerwacją obejrzyj zdjęcia moich prac i porównaj je z efektem, jaki chcesz uzyskać. Gdy już wybierzesz zabieg, ustalimy termin pierwszej wizyty i korekty.','Before booking, compare my portfolio with the result you have in mind. Once you choose a treatment, we can plan your first visit and touch-up.','Před rezervací porovnejte mé práce s výsledkem, který si přejete. Až si vyberete zákrok, domluvíme se na termínu první návštěvy i korekce.');

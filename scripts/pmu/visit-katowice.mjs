@@ -21,11 +21,13 @@ export const previous = `<div class="old-work">
 </div>
 </div>`;
 
-export const directions = `<div class="travel-notes">
-<details><summary>Przyjeżdżam pociągiem z Katowic</summary>
+const katowiceTrain = `<details><summary>Przyjeżdżam pociągiem z Katowic</summary>
 <p>Na linii S5 sprawdź połączenie ze stacji Katowice, Katowice Ligota, Katowice Piotrowice lub Katowice Podlesie. Wybierz kurs do stacji Bielsko-Biała Główna. Przed wyjazdem sprawdź postoje i ewentualną komunikację zastępczą.</p>
 <div class="story-links"><a href="https://www.kolejeslaskie.pl/liniowy-rozklad-jazdy-linie/?ksl_route=S5">Linia S5</a><a href="https://www.kolejeslaskie.pl/utrudnienia/utrudnienia-dlugoterminowe/linia/s5/">Zmiany na trasie</a><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=Bielsko-Bia%C5%82a%20G%C5%82%C3%B3wna&amp;destination=Barlickiego%205%2F23%2C%20Bielsko-Bia%C5%82a%2C%20Polska&amp;destination_place_id=ChIJ-RfkM9-hFkcRoDQeFLxwpFc">Pieszo z dworca</a></div>
-</details>
+</details>`;
+
+export const directions = (publicTransit=katowiceTrain) => `<div class="travel-notes">
+${publicTransit}
 <details><summary>Gdzie zaparkować przy gabinecie?</summary>
 <p>Ulica Barlickiego jest w strefie płatnego parkowania. Sprawdź na mapie miasta, gdzie zostawić samochód, i zaplanuj krótki spacer do numeru 5. Jeśli to Twoja pierwsza wizyta, zapisz numer lokalu 23.</p>
 <div class="story-links"><a href="https://mzd.bielsko.pl/obszar-strefy/">Mapa strefy i parkomatów</a><a href="/kontakt/#kontakt-dojazd">Kontakt i dojazd</a></div></details></div>`;

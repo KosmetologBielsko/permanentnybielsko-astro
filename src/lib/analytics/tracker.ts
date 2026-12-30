@@ -26,6 +26,7 @@ import type {
 } from './types';
 import { sanitizePath } from './url-sanitize';
 import { forgetVisitor, loadOrCreateVisitor } from './visitor';
+import { visitServiceGroup } from './visit-actions';
 
 const TAB_STORAGE_KEY = 'pa_tab_v2';
 const TECHNICAL_EVENTS = new Set<RawEventName>(['js_error', 'resource_error', 'web_vital']);
@@ -43,6 +44,7 @@ interface LinkedRuntime extends RuntimePage {
   visitor: VisitorState;
   session: SessionState;
   tabId: string;
+  selectedService?: string;
 }
 
 interface AggregateRuntime extends RuntimePage {
@@ -214,7 +216,7 @@ export function initPermanentnyAnalytics(options: PermanentnyAnalyticsInit) {
   ): RawClientEventInput | null {
     if (!runtime || !consentStillAllowsCollection()) return null;
     const consent = getConsent();
-    const linked = runtime.privacyClass === 'standard';
+    const linked = runtime.privacyClass === 'standard' ? runtime : null;
 
     return {
       eventId: createId('e'),
@@ -222,10 +224,10 @@ export function initPermanentnyAnalytics(options: PermanentnyAnalyticsInit) {
       eventVersion: 1,
       schemaVersion: ANALYTICS_CONFIG.schemaVersion,
       occurredAtClient: new Date().toISOString(),
-      visitorId: linked ? runtime.visitor.visitorId : null,
-      sessionId: linked ? runtime.session.sessionId : null,
+      visitorId: linked?.visitor.visitorId ?? null,
+      sessionId: linked?.session.sessionId ?? null,
       pageViewId: runtime.pageViewId,
-      tabId: linked ? runtime.tabId : null,
+      tabId: linked?.tabId ?? null,
       pagePath: runtime.pagePath,
       consent,
       eventProperties: properties,
@@ -274,6 +276,7 @@ export function initPermanentnyAnalytics(options: PermanentnyAnalyticsInit) {
     try { localStorage.setItem('pa_session_v2', JSON.stringify(session)); } catch {}
 
     runtime.session = session;
+    runtime.selectedService = undefined;
     runtime.pageViewId = createId('pv');
 
     const context = buildAttributionContext(
@@ -502,6 +505,24 @@ export function initPermanentnyAnalytics(options: PermanentnyAnalyticsInit) {
     startWebVitals();
   }
 
+  function visitChangeHandler(event: Event): void {
+    if (runtime?.privacyClass !== 'standard' || runtime.pageType !== 'regional' ||
+        !canCollectClientAnalytics(getConsent())) return;
+    const select = event.target;
+    if (!(select instanceof HTMLSelectElement) || select.id !== 'zabieg' ||
+        !select.closest('[data-visit]')) return;
+    // Both the comparison shortcuts and the dropdown trigger this one change.
+    // The initial option and the starting point are never read on page load.
+    rotateExpiredSessionIfNeeded();
+    const group = visitServiceGroup(select.value);
+    runtime.selectedService = group;
+    if (!group) return;
+    track('cta_click', {
+      cta_id: `city_service:${select.value}`, placement: 'section:dojazd',
+      service_key: group, is_cta: true,
+    });
+  }
+
   function clickHandler(event: MouseEvent): void {
     if (!runtime || !canCollectClientAnalytics(getConsent())) return;
     const target = event.target;
@@ -510,8 +531,12 @@ export function initPermanentnyAnalytics(options: PermanentnyAnalyticsInit) {
 
     if (anchor) {
       const info = anchorTarget(anchor);
-      const placement = inferPlacement(anchor);
-      const serviceKey = anchor.dataset.serviceKey || runtime.serviceKey || undefined;
+      const regional = runtime.privacyClass === 'standard' && runtime.pageType === 'regional' ? runtime : null;
+      if (regional) rotateExpiredSessionIfNeeded();
+      const placement = regional && anchor.closest('.bh-cover') ? 'hero' : inferPlacement(anchor);
+      const serviceKey = regional
+        ? regional.selectedService ?? 'pmu'
+        : anchor.dataset.serviceKey || runtime.serviceKey || undefined;
 
       if (info.protocol === 'tel:') {
         track('phone_click', { placement, service_key: serviceKey, is_cta: true });
@@ -539,6 +564,29 @@ export function initPermanentnyAnalytics(options: PermanentnyAnalyticsInit) {
 
       const siteRoot = ANALYTICS_CONFIG.siteHostname.replace(/^www\./, '');
       const internal = !!info.host && (info.host === location.hostname || info.host === siteRoot || info.host.endsWith(`.${siteRoot}`));
+      const fromPlanner = runtime.pageType === 'home' || runtime.pageType === 'contact';
+      if (runtime.privacyClass === 'standard' && !event.defaultPrevented) {
+        if (info.protocol === 'https:' && isHost(info.host, 'google.com') && info.path === '/maps/dir/' &&
+            ((regional && anchor.matches('#open-map, .mapline a')) || (fromPlanner && anchor.matches('a[data-map]')))) {
+          track('cta_click', { cta_id: 'city_map', placement, service_key: serviceKey, is_cta: true });
+          return;
+        }
+        if (internal && info.path && (fromPlanner || runtime.pageType === 'guide')) {
+          const city = resolvePage(catalog, info.path);
+          const kind = anchor.dataset.cityLink;
+          const slot = fromPlanner && (kind === 'plan' || kind === 'list')
+            ? `${runtime.pageType}:${kind}`
+            : runtime.pageType === 'guide' && kind === 'guide' ? 'guide:local'
+            : runtime.pageType === 'guide' && anchor.closest('.bh-city-links') ? 'guide:hub' : null;
+          if (slot && city.pageType === 'regional') {
+            track('cta_click', {
+              cta_id: `city_link:${city.pageId.slice('city:'.length)}`,
+              placement: slot, service_key: serviceKey, is_cta: true,
+            });
+            return;
+          }
+        }
+      }
       if (info.host && !internal) {
         track('outbound_click', {
           placement,
@@ -705,6 +753,7 @@ export function initPermanentnyAnalytics(options: PermanentnyAnalyticsInit) {
   }
 
   document.addEventListener('click', clickHandler, true);
+  document.addEventListener('change', visitChangeHandler, true);
   window.addEventListener('error', jsErrorHandler);
   window.addEventListener('error', resourceErrorHandler, true);
   window.addEventListener('unhandledrejection', rejectionHandler);
@@ -735,6 +784,7 @@ export function initPermanentnyAnalytics(options: PermanentnyAnalyticsInit) {
       clearPageBindings();
       if (flushTimer != null) window.clearInterval(flushTimer);
       document.removeEventListener('click', clickHandler, true);
+      document.removeEventListener('change', visitChangeHandler, true);
       window.removeEventListener('error', jsErrorHandler);
       window.removeEventListener('error', resourceErrorHandler, true);
       window.removeEventListener('unhandledrejection', rejectionHandler);

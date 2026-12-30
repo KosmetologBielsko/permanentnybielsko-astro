@@ -1,7 +1,7 @@
 import { ANALYTICS_CONFIG } from './config';
 import { normalizeCollectedEvent } from './collect-core';
 import { semanticDedupeKey } from './dedupe';
-import { DEFAULT_PAGE_CATALOG, type PageCatalog } from './page-catalog';
+import type { PageCatalog } from './page-catalog';
 import type { AnalyticsStorage } from './storage';
 import { safeStorageError } from './storage-error';
 
@@ -85,12 +85,11 @@ export async function handleCollectRequest(request: Request, deps: CollectHandle
   let accepted = 0;
   let duplicates = 0;
   let rejected = 0;
-  const catalog = deps.pageCatalog ?? DEFAULT_PAGE_CATALOG;
 
   for (const raw of events) {
     const input = deps.environment && raw && typeof raw === 'object'
       ? { ...raw, environment: deps.environment } : raw;
-    const normalized = normalizeCollectedEvent(input, catalog);
+    const normalized = normalizeCollectedEvent(input, deps.pageCatalog);
     if (!normalized.ok) {
       rejected += 1;
       try {

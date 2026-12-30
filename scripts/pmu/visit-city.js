@@ -12,7 +12,8 @@ function fmt(m){return [m>=60?Math.floor(m/60)+' godz.':'',m%60?m%60+' min':''].
   if(start){
    const route=trips[Number(start.value)];
    mins=route.min;
-   q('#from-name').textContent=(Number(start.value)<7?'Katowice · ':'')+route.name;
+   const group=start.selectedOptions[0].closest('optgroup');
+   q('#from-name').textContent=(group?.label==='Katowice'?'Katowice · ':'')+route.name;
    q('#from-point').textContent=route.start;
    q('#from-dist').textContent='ok. '+route.km+' km · '+route.min+' min w jedną stronę';
    q('#roadtime').textContent=fmt(mins*2);
@@ -29,6 +30,13 @@ function fmt(m){return [m>=60?Math.floor(m/60)+' godz.':'',m%60?m%60+' min':''].
  }
  refresh();el.onchange=refresh;
  if(start)start.onchange=refresh;
+ document.querySelectorAll('#dlaczego a[data-plan]').forEach(link=>{
+  link.addEventListener('click',event=>{
+   if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   el.value=link.dataset.plan;
+   el.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+ });
  window.addEventListener('pageshow',refresh);
  document.querySelectorAll('.old-options details,.travel-notes details').forEach(d=>{
   d.addEventListener('toggle',()=>{

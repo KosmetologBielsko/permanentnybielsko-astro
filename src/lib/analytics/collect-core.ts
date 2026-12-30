@@ -1,5 +1,7 @@
 import { ANALYTICS_CONFIG } from './config';
-import { DEFAULT_PAGE_CATALOG, resolvePage, type PageCatalog } from './page-catalog';
+import { resolvePage, type PageCatalog } from './page-catalog';
+import { collectorPageCatalog } from './visit-catalog.server';
+import { visitServiceGroup } from './visit-actions';
 import { acquisitionSource, classifyAttributionContext } from './source-context';
 import type { NormalizedEvent, RawClientEventInput } from './types';
 import { validateClientEvent } from './validation';
@@ -23,7 +25,7 @@ function sensitiveProperties(event: RawClientEventInput): Record<string, unknown
 
 export function normalizeCollectedEvent(
   raw: unknown,
-  catalog: PageCatalog = DEFAULT_PAGE_CATALOG,
+  catalog: PageCatalog = collectorPageCatalog,
   now = new Date(),
 ): NormalizeResult {
   const validation = validateClientEvent(raw, now.getTime());
@@ -42,6 +44,32 @@ export function normalizeCollectedEvent(
   }
   const page = resolvePage(catalog, input.pagePath);
   const sensitive = page.privacyClass === 'sensitive';
+  const cta = input.eventProperties?.cta_id;
+  if (!sensitive && input.eventName === 'cta_click' && typeof cta === 'string' && cta.startsWith('city_')) {
+    // Reconstruct regional properties from exact codes. Never persist free-form
+    // travel input, a map URL, coordinates, or labels from the dropdown.
+    const props = input.eventProperties!;
+    const planner = page.pageType === 'home' || page.pageType === 'contact';
+    const key = cta.slice('city_service:'.length);
+    const group = cta.startsWith('city_service:') && visitServiceGroup(key);
+    if (group && page.pageType === 'regional') {
+      input.eventProperties = { cta_id: cta, placement: 'section:dojazd', service_key: group, is_cta: true };
+    } else if (cta === 'city_map' && (planner || page.pageType === 'regional')) {
+      const placement = page.pageType === 'home' ? 'section:pmu-slask'
+        : page.pageType === 'contact' ? 'section:przyjazd' : 'section:dojazd';
+      input.eventProperties = { cta_id: cta, placement, is_cta: true };
+    } else if (cta.startsWith('city_link:') && (planner || page.pageType === 'guide')) {
+      const slug = cta.slice('city_link:'.length);
+      const target = catalog.byPath.get(`/makijaz-permanentny-${slug}/`);
+      const slots = planner ? [`${page.pageType}:plan`, `${page.pageType}:list`] : ['guide:hub', 'guide:local'];
+      if (target?.pageType !== 'regional' || typeof props.placement !== 'string' || !slots.includes(props.placement)) {
+        return { ok: false, errors: ['invalid_city_link'] };
+      }
+      input.eventProperties = { cta_id: cta, placement: props.placement, is_cta: true };
+    } else {
+      return { ok: false, errors: ['invalid_city_action'] };
+    }
+  }
 
   let source = null;
   let medium = null;

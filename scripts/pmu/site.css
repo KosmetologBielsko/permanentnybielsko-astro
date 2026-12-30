@@ -164,6 +164,20 @@ main .bh-home .bh-fold>summary::after {content:none}
 main .bh-home .bh-fold>summary>.pmu-event-toggle {margin-left:auto;line-height:1.65;letter-spacing:-.015rem}
 main .bh-block .bh-fold .bh-route {color:var(--bh-ink);padding:0 0 14px}
 main .bh-block .bh-route label {margin-top:5px}
+main .bh-block .bh-route [data-city-link="plan"] {margin:14px 0 8px;text-wrap:balance}
+main .bh-block .bh-route [data-city-link="plan"] + a[data-map] {
+ min-height:44px;background:transparent;color:var(--bh-green);border-color:var(--bh-edge);padding:10px
+}
+main .bh-block .bh-route [data-city-link="plan"] + a[data-map]:hover {background:#e8f3ee}
+main .bh-block .bh-city-plans {margin-top:22px}
+main .bh-block .bh-city-plans strong {display:block;font-size:.925rem;font-weight:650;line-height:1.45;margin-bottom:12px}
+main .bh-block .bh-city-plans>div {display:flex;flex-flow:row wrap;gap:7px}
+main .bh-block .bh-city-plans a {
+ display:inline-flex;align-items:center;font-size:.84rem;font-weight:610;min-height:37px;
+ padding:6px 12px;border-radius:8px;max-width:100%;background:#edf5f1;color:#165e56
+}
+main .bh-block .bh-city-plans a:hover {background:#dceee6;text-decoration:none}
+@media(pointer:coarse){main .bh-block .bh-city-plans a {min-height:44px}}
 main .bh-block .bh-sources {margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 main .bh-block .bh-sources summary {width:fit-content;font:550 .77rem/1.4 Inter,system-ui,sans-serif;border:0;padding:10px 0;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:3px;color:#375950}
 main .bh-block .bh-sources summary::before,main .bh-block .bh-sources summary::after {content:none}

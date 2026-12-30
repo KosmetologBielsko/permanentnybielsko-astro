@@ -8,6 +8,7 @@ const data = file => JSON.parse(readFileSync(new URL(file,import.meta.url),'utf8
 export const cities = data('visit-cities.json');
 const trips = data('visit-routes.json');
 const services = data('visit-services.json');
+const workPhoto = data('photos.json').photos.gabinet26;
 export const pathFor = c => '/makijaz-permanentny-'+c.slug+'/';
 const duration = m => [m>=60 ? Math.floor(m/60)+' godz.' : '',m%60 ? m%60+' min' : ''].filter(Boolean).join(' ');
 const capital = s => s[0].toUpperCase()+s.slice(1);
@@ -37,59 +38,101 @@ function faq(c){
   </section>`;
 }
 
-function getThere(c){
+function comparison(c){
+ const {label,headline,copy,extra,alternative}=c.comparison;
+ const choices=[c.svc,alternative].map(key=>{
+   const service=services[key];
+   return `<a href="#dojazd" data-plan="${esc(key)}"><span>${esc(service.name)}</span><strong>${esc(service.price)} zł · ${service.minutes} min <span aria-hidden="true">→</span></strong></a>`;
+ }).join('');
+ return `<section class="local-story why" id="dlaczego">
+   <div class="story-copy">
+    <p class="pmu-home-kicker">Bogusława Herda · ${esc(label)}</p>
+    <h2>${esc(headline)}</h2><p>${esc(copy)}</p><p>${esc(extra)}</p>
+    <div class="compare"><b>Porównaj przed wizytą</b>${choices}</div>
+    <div class="story-links"><a href="#prace">Zobacz moje prace</a><a href="#dojazd">Sprawdź cenę i czas wizyty</a></div>
+   </div>
+   <figure class="bh-work">
+    <img src="${esc(workPhoto.src)}" width="800" height="1200" loading="lazy" decoding="async" alt="Bogusława Herda podczas pracy w gabinecie">
+    <figcaption>Bogusława Herda<span>Bielsko-Biała · Barlickiego 5/23</span></figcaption>
+   </figure>
+  </section>`;
+}
+
+function mapFrom(origin){
+ const map=new URL(trips[0].map);
+ map.searchParams.set('origin',origin);
+ return map.href;
+}
+
+function departures(c){
+ if(c.slug==='katowice')return trips;
+ if(!c.nearby)return [];
+ return [
+   {name:c.city,start:'Wyjazd z miejscowości',km:c.km,min:c.mins,map:mapFrom(c.city+', województwo śląskie, Polska'),source:c.source},
+   ...c.nearby.map(({name,km,min,origin,source})=>({name,km,min,map:mapFrom(origin),source,start:'Orientacyjny punkt wyjazdu'}))
+ ];
+}
+
+function getThere(c,routes){
  const osm='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://project-osrm.org/">OSRM</a>';
- if(c.slug==='katowice'){
-   const points=(start,end)=>trips.slice(start,end).map((t,i)=>`<option value="${start+i}">${esc(t.name)} · ${t.min} min</option>`).join('');
-   const t=trips[0];
-   return `<h2 id="trasa-tytul">Z Katowic do&nbsp;Bielska-Białej</h2>
+ const geonames='<a href="https://www.geonames.org/">GeoNames</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>';
+ const title=`<h2 id="trasa-tytul">${esc(capital(c.origin))}<br>do Bielska-Białej</h2>`;
+ if(routes.length){
+   const kat=c.slug==='katowice';
+   const points=(start,end)=>routes.slice(start,end).map((t,i)=>`<option value="${start+i}">${esc(t.name)} · ${t.min} min</option>`).join('');
+   const t=routes[0];
+   const description=kat?'To orientacyjny przejazd samochodem z wybranego punktu do okolicy gabinetu. Czas zaokrąglam w górę do 5 minut. Sprawdź bieżący ruch, podając w mapach swój adres.':'Czas i odległość są orientacyjne. Dla punktów w okolicy korzystam ze współrzędnych GeoNames i tras OSRM. Sprawdź bieżący ruch, podając w mapach swój adres. Uwzględnij parkowanie i dojście do gabinetu.';
+   return `${kat?'<h2 id="trasa-tytul">Z Katowic do&nbsp;Bielska-Białej</h2>':title}
    <p class="street">Przyjmuję przy <strong>ul. Barlickiego 5/23</strong>, w pobliżu Galerii Sfera. Wybierz miejsce wyjazdu i zabieg, żeby obliczyć czas wizyty z podróżą w obie strony.</p>
    <label for="start-point">Skąd jedziesz samochodem?</label>
    <div class="select-frame"><select id="start-point">
-    <optgroup label="Katowice">${points(0,7)}</optgroup><optgroup label="Okolice Katowic">${points(7)}</optgroup>
+    ${kat?`<optgroup label="Katowice">${points(0,7)}</optgroup><optgroup label="Okolice Katowic">${points(7)}</optgroup>`:points(0)}
    </select></div>
    <div class="journey" aria-live="polite">
-    <div><i></i><div><strong id="from-name">Katowice · ${esc(t.name)}</strong><small id="from-point">${esc(t.start)}</small></div></div>
+    <div><i></i><div><strong id="from-name">${kat?'Katowice · ':''}${esc(t.name)}</strong><small id="from-point">${esc(t.start)}</small></div></div>
     <div><span class="time-line" id="from-dist">ok. ${t.km} km · ${t.min} min w jedną stronę</span></div>
     <div><i></i><div><strong>Bielsko-Biała · Gabinet</strong><small>ul. Barlickiego 5/23</small></div></div>
    </div>
    <a id="open-map" href="${esc(t.map)}" ${external}>Otwórz trasę w Mapach Google</a>
    <details class="trip-source"><summary>Jak wyliczam czas przejazdu?</summary>
-   <p>To orientacyjny przejazd samochodem z wybranego punktu do okolicy gabinetu. Czas zaokrąglam w górę do 5 minut. Sprawdź bieżący ruch, podając w mapach swój adres.</p>
-   <a href="${t.source}" id="osm-start">Punkt startowy</a> · ${osm}</details>`;
+   <p>${description}</p>
+   <a href="${esc(t.source)}" id="osm-start">Punkt startowy</a> · ${osm}${kat?'':' · '+geonames}</details>`;
  }
  const malopolska=['kety','oswiecim'].includes(c.slug);
- const map=new URL(trips[0].map);
- map.searchParams.set('origin',c.city+', województwo '+(malopolska?'małopolskie':'śląskie')+', Polska');
- const credit=malopolska?`<a href="https://www.verymap.net/distances/${c.slug==='kety'?'3096328-3103402/kety':'3089658-3103402/oswiecim'}/bielsko-biala/">Verymap</a>`:osm+' · <a href="https://www.geonames.org/">GeoNames</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>';
- return `<h2 id="trasa-tytul">${esc(capital(c.origin))}<br>do Bielska-Białej</h2>
+ const map=mapFrom(c.city+', województwo '+(malopolska?'małopolskie':'śląskie')+', Polska');
+ const credit=malopolska?`<a href="https://www.verymap.net/distances/${c.slug==='kety'?'3096328-3103402/kety':'3089658-3103402/oswiecim'}/bielsko-biala/">Verymap</a>`:osm+' · '+geonames;
+ return `${title}
    <p class="distance"><b>ok. ${c.km} km</b> <i></i> ${c.mins} min samochodem</p>
    <p class="street">ul. Barlickiego 5/23, Bielsko-Biała<br>Deptak w pobliżu Galerii Sfera</p>
-   <p class="mapline"><a href="${esc(map.href)}" ${external}>Wyznacz trasę ${esc(c.origin)}</a> <a href="/kontakt/">Wejście i parking</a></p>
+   <p class="mapline"><a href="${esc(map)}" ${external}>Wyznacz trasę ${esc(c.origin)}</a> <a href="/kontakt/">Wejście i parking</a></p>
    <p class="rail">${esc(c.rail.text)}</p><a class="train" href="${esc(c.rail.url)}" ${external}>${esc(c.rail.label)}</a>
    <details class="trip-source"><summary>Jak liczę czas dojazdu?</summary><p>To orientacyjny przejazd autem między miejscowościami w jedną stronę. Nie obejmuje korków, parkowania ani dojścia do gabinetu. Sprawdź aktualną trasę ze swojego adresu.</p>${credit}</details>`;
 }
 
 function planner(c){
  const kat=c.slug==='katowice',v=services[c.svc];
+ const routes=departures(c),expanded=routes.length>0;
  const options=keys=>keys.map(k=>`<option value="${k}"${k===c.svc?' selected':''}>${esc(services[k].name)}</option>`).join('');
  const basic=['silky','cien','hybryda','usta','rzesy','dekoracyjna','dolna'];
- const list=kat?`<optgroup label="Makijaż permanentny">${options(basic)}</optgroup>
+ const list=expanded?`<optgroup label="Makijaż permanentny">${options(basic)}</optgroup>
    <optgroup label="Konsultacja i odświeżenie">${options(['konsultacja','odswbrwi','odswusta','odswoczy'])}</optgroup>
    <optgroup label="Usuwanie">${options(['usuwanie','remover'])}</optgroup>`:options([...basic,'usuwanie']);
- const settings={services,trips:kat?trips:[],booksy};
- return `<section class="local-trip${kat?' plan-kat':''}" id="dojazd" aria-labelledby="trasa-tytul">
-  <div class="trip-info"><p class="pmu-home-kicker">Dojazd do gabinetu</p>${getThere(c)}</div>
+ const settings={services,trips:routes,booksy};
+ const transit=kat?undefined:`<details><summary>Dojazd komunikacją publiczną</summary>
+    <p>${esc(c.rail.text)}</p>
+    <div class="story-links"><a class="train" href="${esc(c.rail.url)}" ${external}>${esc(c.rail.label)}</a></div></details>`;
+ return `<section class="local-trip${kat?' plan-kat':expanded?' plan-city':''}" id="dojazd" aria-labelledby="trasa-tytul">
+  <div class="trip-info"><p class="pmu-home-kicker">Dojazd do gabinetu</p>${getThere(c,routes)}</div>
   <div class="local-calc" data-start="${c.mins}" data-visit="${esc(JSON.stringify(settings))}">
-   <p class="pmu-home-kicker">${kat?'Zaplanuj wizytę':'Plan pierwszej wizyty'}</p><h3>Ile czasu zarezerwować?</h3>
+   <p class="pmu-home-kicker">${expanded?'Zaplanuj wizytę':'Plan pierwszej wizyty'}</p><h3>Ile czasu zarezerwować?</h3>
    <label for="zabieg">Wybierz zabieg</label><div class="select-frame"><select id="zabieg">${list}</select></div>
    <dl aria-live="polite"><div><dt>Przejazd w obie strony</dt><dd id="roadtime">${duration(c.mins*2)}</dd></div>
    <div><dt>W gabinecie</dt><dd id="czas">${duration(v.minutes)}</dd></div><div><dt>Cena zabiegu</dt><dd id="cena">${v.price} zł</dd></div>
    <div class="sum"><dt>Łącznie ok.</dt><dd id="razem">${duration(c.mins*2+v.minutes)}</dd></div></dl>
-   ${kat?'<p class="buffer">Dolicz czas na korki, parking i dojście.</p>':''}<p id="korekta" aria-live="polite">${esc(v.note)}</p>
+   ${expanded?'<p class="buffer">Dolicz czas na korki, parking i dojście.</p>':''}<p id="korekta" aria-live="polite">${esc(v.note)}</p>
    <a class="lc-main" id="booking" href="${v.booking?booksy:'/kontakt/'}" ${external}>${v.booking?'Sprawdź terminy w Booksy':'Zapytaj o konsultację'}</a>
    <p class="lc-links"><a id="more" href="${v.url}">O zabiegu</a><a href="/cennik-makijaz-permanentny/">Pełny cennik</a></p>
-  </div>${kat?directions:''}</section>`;
+  </div>${expanded?directions(transit):''}</section>`;
 }
 
 // Work from the current Polish home so asset hashes, shared navigation,
@@ -117,6 +160,9 @@ export function cityPage(c,home,css,js,{base,tree,get,set,cls,children,first,tag
  entities.push({'@context':'https://schema.org','@type':'WebPage','@id':canonical+'#webpage',url:canonical,
    name:c.title,description:c.description,inLanguage:'pl-PL',isPartOf:{'@id':base+'/#website'},
    about:{'@id':base+'/#localbusiness'},author:{'@id':base+'/#person'}});
+ if(c.comparison)entities.push({'@context':'https://schema.org','@type':'FAQPage','@id':canonical+'#pytania',
+   isPartOf:{'@id':canonical+'#webpage'},inLanguage:'pl-PL',
+   mainEntity:c.questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))});
  json.childNodes[0].value=JSON.stringify(entities).replaceAll('<','\\u003c');
  append(head,`<link rel="stylesheet" href="${css}"><script defer src="${js}"></script>`);
  const langs=byClass(doc,'bph-languages');
@@ -156,6 +202,9 @@ export function cityPage(c,home,css,js,{base,tree,get,set,cls,children,first,tag
    if(!award)throw Error('Missing World PMU 2023 award image');
    set(award,'alt','Bogusława Herda z nagrodą za wicemistrzostwo świata PMU w Monachium w 2023 roku');
    before(section,why(serializeOuter(award)));
+   replace(old,previous);
+ }else if(c.comparison){
+   before(section,comparison(c));
    replace(old,previous);
  }else inner(tag(old,'p'),'Jeśli widzisz jeszcze poprzedni pigment, porozmawiajmy o nim przed rezerwacją. Przyda się aktualne zdjęcie w świetle dziennym.');
  const expert=byId('autorytet'), exp=byId('home-doswiadczenie');

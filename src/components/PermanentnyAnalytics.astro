@@ -1,5 +1,6 @@
 ---
 import { analyticsEnvironment, collectorEnabled } from '../lib/analytics/rollout';
+import { visitSlugs } from '../lib/analytics/visit-catalog.server';
 
 const deploymentEnv = process.env.VERCEL_ENV ?? import.meta.env.VERCEL_ENV;
 const rollout = {
@@ -9,12 +10,14 @@ const rollout = {
     VERCEL_ENV: deploymentEnv,
   }),
   environment: analyticsEnvironment(deploymentEnv),
+  visitSlugs,
 };
 ---
 <script id="pa-rollout-config" type="application/json" is:inline set:html={JSON.stringify(rollout)}></script>
 <script>
   import { initPermanentnyAnalytics } from "../lib/analytics/tracker";
   import { readConsentSnapshot } from "../lib/analytics/consent";
+  import { withVisitCities } from "../lib/analytics/page-catalog";
 
   declare global {
     interface Window {
@@ -22,7 +25,7 @@ const rollout = {
     }
   }
 
-  // Only public switches and the deployment label are serialized by the server.
+  // Public switches, deployment label and the list of city URL slugs.
   const rollout = JSON.parse(document.getElementById("pa-rollout-config")?.textContent ?? '{}');
   const enabled = rollout.enabled === true;
 
@@ -31,6 +34,7 @@ const rollout = {
       getConsent: () => readConsentSnapshot(),
       endpoint: "/api/analytics/collect",
       environment: rollout.environment,
+      pageCatalog: withVisitCities(rollout.visitSlugs ?? []),
     });
   }
 </script>

@@ -13,6 +13,18 @@ export function createPageCatalog(definitions: PageDefinition[]): PageCatalog {
   };
 }
 
+export function withVisitCities(slugs: readonly string[]): PageCatalog {
+  const byPath = new Map(DEFAULT_PAGE_CATALOG.byPath);
+  for (const slug of slugs) {
+    const path = `/makijaz-permanentny-${slug}/`;
+    if (!/^[a-z]+(?:-[a-z]+)*$/.test(slug) || byPath.has(path)) continue;
+    byPath.set(path, {
+      pageId: `city:${slug}`, path, pageType: 'regional', serviceKey: 'pmu', privacyClass: 'standard',
+    });
+  }
+  return { byPath };
+}
+
 const SENSITIVE_GUIDE_SLUGS = new Set([
   'botoks-a-makijaz-permanentny-brwi',
   'kwas-hialuronowy-w-ustach-a-makijaz-permanentny',

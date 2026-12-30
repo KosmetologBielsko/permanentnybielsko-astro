@@ -246,8 +246,11 @@ function linkDirections(main){
  }
 }
 
+// Only the Polish home and contact pages feature the city directory.
+const cityPlans=cities.map(c=>({...c,href:pathFor(c)})).sort((a,b)=>a.city.localeCompare(b.city,'pl'));
 function render(path,lang,a){
- const {t,panel,beauty,hub}=wording(lang);
+ const showPlans=lang==='pl' && (path==='/' || path==='/kontakt/');
+ const {t,panel,beauty,hub}=wording(lang,showPlans?cityPlans:[]);
  const doc=parse(pages.get(a?'/poradnik/metoda-piorkowa-brwi/':path));
  const main=tag(doc,'main'),head=tag(doc,'head'),body=tag(doc,'body');
  const tr=localizer(lang,path);
@@ -346,6 +349,11 @@ function render(path,lang,a){
    const route=byClass(main,'bh-route');
    if(route)after(cls(route.parentNode,'bh-trip') ? route.parentNode : route,cityLinks());
    else append(main,cityLinks());
+ }
+ if(lang==='pl' && a?.city){
+   const plan=cityPlans.find(c=>c.city===a.city);
+   const trip=byClass(main,'bh-town');
+   if(plan && trip)after(tag(trip,'p'),`<div class="bh-links"><a data-city-link="guide" href="${plan.href}#dojazd">Zaplanuj dojazd ${esc(plan.origin)} →</a></div>`);
  }
  const headline=a?title(a.h1):guide?normalize(flat(tag(main,'h1'))):flat(titleNode);
  schema(doc,path,lang,tr,a,canonical,headline,get(meta('description'),'content'));

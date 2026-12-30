@@ -4,13 +4,28 @@
  const wrapper = field.closest('.bh-route');
  const output = wrapper.querySelector('output');
  const link = wrapper.querySelector('[data-map]');
+ const block = wrapper.closest('.bh-block');
+ const plans = new Map(Array.from(block.querySelectorAll('a[data-city-link="list"]'), a=>[a.textContent.trim(),a]));
+ const contact = block.classList.contains('bh-contact');
+ const plan = document.createElement('a');
+ plan.className = 'bh-button';
+ plan.dataset.cityLink = 'plan';
  const update = () => {
   const town = field.value;
+  const {estimate,province='śląskie'} = field.selectedOptions[0].dataset;
   const reg = ['Janów','Olsztyn'].includes(town) ? ', powiat częstochowski' : '';
   const params = new URL(link.dataset.map);
-  if(town !== 'Bielsko-Biała') params.searchParams.set('origin',town + reg + ', województwo śląskie, Polska');
-  output.textContent = field.selectedOptions[0].dataset.estimate;
+  if(town !== 'Bielsko-Biała') params.searchParams.set('origin',town + reg + ', województwo ' + province + ', Polska');
+  output.textContent = estimate;
   link.href = params.href;
+  const city = plans.get(town);
+  if (!city) {
+   plan.remove();
+   return;
+  }
+  plan.href = city.href + (contact ? '#dojazd' : '');
+  plan.textContent = (contact ? 'Dojazd i czas wizyty ' : 'Zaplanuj wizytę ') + city.dataset.origin + ' →';
+  link.before(plan);
  };
  update();
  field.addEventListener('change',update);

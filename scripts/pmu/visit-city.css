@@ -93,6 +93,11 @@ html,body{overflow-x:clip}
 @media (max-width:520px){.pmu-home .local-trip h2{font-size:clamp(1.7rem,7.3vw,2.1rem)}}
 .pmu-home :is(#dlaczego,#makijaz-permanentny,#prace,#dojazd,#pytania,#autorytet){scroll-margin-top:calc(var(--studio-top,74px) + 10px)}
 .pmu-home .local-story.why{border-top:0;padding-top:18px;margin:0 0 25px;border-bottom:1px solid #e8dfde;grid-template-columns:1.18fr 1fr}
+.pmu-home .story-copy .compare{display:grid;margin:18px 0 25px;line-height:1.55}
+.pmu-home .compare>b{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;color:#25665d;margin-bottom:8px}
+.pmu-home .compare a{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:12px 0;border-top:1px solid #d5e4de}
+.pmu-home .compare a:hover,.pmu-home .compare a:focus-visible{background:#edf5f2}
+.pmu-home .compare strong{white-space:nowrap}
 .why .bh-work{margin:0;position:relative;overflow:hidden;border-radius:21px;width:100%;isolation:isolate}
 .why .bh-work img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 49%;display:block}
 .bh-work figcaption{position:absolute;inset:auto 0 0;padding:95px 28px 25px;background:linear-gradient(transparent,rgba(8,27,23,.88));font-weight:680;line-height:1.25;font-size:clamp(1.06rem,1.55vw,1.41rem);letter-spacing:-.02em;color:white}
@@ -109,10 +114,10 @@ html,body{overflow-x:clip}
 .old-options summary:after,.travel-notes summary:after{content:'+';color:#126b65;font-size:1.55rem;font-weight:430}
 .old-options details[open] summary:after,.travel-notes details[open] summary:after{content:'−'}
 .old-options summary::-webkit-details-marker,.travel-notes summary::-webkit-details-marker{display:none}
-.pmu-home .local-trip.plan-kat{align-items:center;row-gap:32px;padding-bottom:38px}
-.pmu-home .plan-kat .street{margin-bottom:20px!important}
-.plan-kat .trip-info label{font-size:.93rem;font-weight:650;color:#234039;display:block;margin-bottom:6px}
-.plan-kat .trip-info select{appearance:none;display:block;background:white;width:100%;font-size:1rem;font-family:inherit;font-weight:640;letter-spacing:-.015em;color:#142d28;padding:15px 34px 15px 14px;border:1px solid #8db4ac;border-radius:10px;cursor:pointer;text-overflow:ellipsis}
+.pmu-home .local-trip:is(.plan-kat,.plan-city){align-items:center;row-gap:32px;padding-bottom:38px}
+.pmu-home :is(.plan-kat,.plan-city) .street{margin-bottom:20px!important}
+:is(.plan-kat,.plan-city) .trip-info label{font-size:.93rem;font-weight:650;color:#234039;display:block;margin-bottom:6px}
+:is(.plan-kat,.plan-city) .trip-info select{appearance:none;display:block;background:white;width:100%;font-size:1rem;font-family:inherit;font-weight:640;letter-spacing:-.015em;color:#142d28;padding:15px 34px 15px 14px;border:1px solid #8db4ac;border-radius:10px;cursor:pointer;text-overflow:ellipsis}
 .journey{margin:25px 0 20px;line-height:1.35;color:#1b3631}
 .journey>div{display:flex;align-items:start;gap:15px;position:relative}
 .journey>div i{display:block;flex:none;width:13px;height:13px;margin-top:5px;border:2px solid #126b65;border-radius:50%;background:white}
@@ -131,7 +136,7 @@ html,body{overflow-x:clip}
  .pmu-home .old-work{gap:27px}
  .pmu-home .local-story.why{padding-top:30px}
  .why .bh-work img{aspect-ratio:1;object-position:50% 50%}
- .pmu-home .local-trip.plan-kat{padding-bottom:0}
+ .pmu-home .local-trip:is(.plan-kat,.plan-city){padding-bottom:0}
  .travel-notes details:last-child{border-bottom:1px solid #dddeda}
  .pmu-home .local-faq{padding-top:35px}
 }

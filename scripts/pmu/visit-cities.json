@@ -101,6 +101,7 @@
   },
   {
     "slug": "czechowice-dziedzice",
+    "source": "https://www.geonames.org/3101076/",
     "city": "Czechowice-Dziedzice",
     "origin": "z Czechowic-Dziedzic",
     "mins": 20,
@@ -160,7 +161,60 @@
       [
         "Ile czasu zarezerwować na cieniowanie z dojazdem?",
         "Z Czechowic-Dziedzic to orientacyjnie 40 minut jazdy w obie strony i 2 godziny w gabinecie. Dolicz czas na dojście od samochodu lub ze stacji."
+      ],
+      [
+        "Czy na konsultacji muszę od razu zarezerwować zabieg?",
+        "Możesz wrócić do domu, przemyśleć wybór metody i dopiero wtedy zdecydować o terminie."
+      ],
+      [
+        "Ile kosztuje osobna rozmowa o moich brwiach?",
+        "Konsultacja PMU kosztuje 50 zł. Możemy podczas niej porównać metody i omówić Twoje oczekiwania."
+      ],
+      [
+        "Co zrobić, jeśli po obejrzeniu rysunku wolę węższe brwi?",
+        "Pokaż mi, gdzie łuk wydaje Ci się za szeroki. Poprawię szkic i wspólnie obejrzymy go jeszcze raz przed pigmentacją."
+      ],
+      [
+        "Czy korekta brwi wiąże się z dopłatą?",
+        "W cenie cieniowania brwi jest jedna korekta po wygojeniu, do trzech miesięcy od zabiegu. Na to spotkanie zaplanuj osobny przyjazd."
       ]
+    ],
+    "comparison": {
+      "label": "Pierwsza pigmentacja",
+      "alternative": "konsultacja",
+      "headline": "Którą część swoich brwi lubisz najbardziej?",
+      "copy": "Jeśli na co dzień dorysowujesz tylko końcówkę brwi, pokaż mi, gdzie przykładasz kredkę. Przy pierwszej pigmentacji możemy zachować gęsty początek łuku, a cień dodać tam, gdzie brakuje włosków.",
+      "extra": "Z Czechowic-Dziedzic masz do mnie około 13 km. Wolisz dać sobie czas na decyzję? Zacznijmy od rozmowy o kształcie i kolorze. Półgodzinna konsultacja z dojazdem autem w obie strony zajmie Ci około 70 minut. Dolicz czas na parking i dojście."
+    },
+    "nearby": [
+      {
+        "name": "Ligota",
+        "km": 13,
+        "min": 20,
+        "origin": "49.89856,18.9509",
+        "source": "https://www.geonames.org/3093433/"
+      },
+      {
+        "name": "Bronów",
+        "km": 14,
+        "min": 20,
+        "origin": "49.87782,18.92103",
+        "source": "https://www.geonames.org/3102555/"
+      },
+      {
+        "name": "Zabrzeg",
+        "km": 16,
+        "min": 20,
+        "origin": "49.91619,18.94292",
+        "source": "https://www.geonames.org/3080984/"
+      },
+      {
+        "name": "Goczałkowice-Zdrój",
+        "km": 16,
+        "min": 20,
+        "origin": "49.94454,18.96927",
+        "source": "https://www.geonames.org/3099095/"
+      }
     ]
   },
   {
@@ -293,6 +347,7 @@
   },
   {
     "slug": "cieszyn",
+    "source": "https://www.geonames.org/3101321/",
     "city": "Cieszyn",
     "origin": "z Cieszyna",
     "mins": 30,
@@ -352,7 +407,60 @@
       [
         "Jak wrócić do Cieszyna po wizycie?",
         "Jeśli jedziesz autobusem, sprawdź kurs powrotny z Wałowej w Bielsku-Białej. Do dwóch godzin cieniowania dolicz spokojne dojście z Barlickiego na przystanek."
+      ],
+      [
+        "Mam gęste brwi z jedną jaśniejszą przerwą. Co Ci pokazać?",
+        "Rozczesz włoski tak jak zwykle i wskaż, w którym miejscu prześwituje skóra. Ocenimy, jak duży fragment łuku wymaga podkreślenia."
+      ],
+      [
+        "Czy przy projektowaniu brwi warto założyć okulary?",
+        "Jeśli nosisz je na co dzień, zabierz je ze sobą. Obejrzymy rysunek również w oprawkach i sprawdzimy, gdzie wypada górna linia łuku."
+      ],
+      [
+        "O ile droższe jest połączenie włosków i cienia?",
+        "Różnica wynosi 200 zł. Cieniowanie kosztuje 1200 zł, a technika łączona 1400 zł."
+      ],
+      [
+        "Mam jeszcze pigment po poprzednim zabiegu. Jaki termin wybrać?",
+        "Zadzwoń przed rezerwacją. Jeśli potrzebna będzie osobna ocena dawnego makijażu, na konsultację przeznaczę 30 minut."
       ]
+    ],
+    "comparison": {
+      "label": "Cień czy włoski",
+      "alternative": "hybryda",
+      "headline": "Gdzie najczęściej poprawiasz brwi w ciągu dnia?",
+      "copy": "Zanim odłożysz pędzelek, zobacz, gdzie po raz drugi nakładasz cień. Właśnie tam możemy zacząć projekt brwi pudrowych. Pokażę Ci na rysunku, jak zmienia się wyraz twarzy, kiedy lekko poszerzamy albo skracamy końcówkę.",
+      "extra": "Jeśli jedziesz do mnie prosto z zajęć w Cieszynie, sprawdź odjazd z przystanku Cieszyn UŚ przy Bielskiej. Przy wyborze terminu uwzględnij przejazd przez Skoczów i spacer od Wałowej do gabinetu na deptaku."
+    },
+    "nearby": [
+      {
+        "name": "Hażlach",
+        "km": 40,
+        "min": 35,
+        "origin": "49.80714,18.65178",
+        "source": "https://www.geonames.org/3098033/"
+      },
+      {
+        "name": "Dębowiec",
+        "km": 31,
+        "min": 30,
+        "origin": "49.81406,18.72062",
+        "source": "https://www.geonames.org/3100515/"
+      },
+      {
+        "name": "Goleszów",
+        "km": 33,
+        "min": 35,
+        "origin": "49.7358,18.73675",
+        "source": "https://www.geonames.org/3098959/"
+      },
+      {
+        "name": "Zebrzydowice",
+        "km": 50,
+        "min": 50,
+        "origin": "49.87793,18.61127",
+        "source": "https://www.geonames.org/3080369/"
+      }
     ]
   },
   {
@@ -549,6 +657,7 @@
   },
   {
     "slug": "tychy",
+    "source": "https://www.geonames.org/3082914/",
     "city": "Tychy",
     "origin": "z Tychów",
     "mins": 45,
@@ -608,11 +717,71 @@
       [
         "Ile czasu zajmie wyjazd z Tychów na Silky?",
         "Na pierwszą wizytę przewiduję 130 minut. Z dojazdem autem w obie strony to około 3 godzin i 40 minut, zanim doliczysz parkowanie i dojście."
+      ],
+      [
+        "Czy mogę pokazać, jak układam brwi żelem?",
+        "Tak. Przyda mi się zwłaszcza porównanie, jak układają się włoski przed użyciem żelu i po nim."
+      ],
+      [
+        "Co jeśli chcę zachować przerwy między włoskami?",
+        "Zaznaczmy je przy rysunku. Zobaczymy, w których miejscach wystarczy kilka kresek i gdzie zostawić więcej przestrzeni."
+      ],
+      [
+        "Ile kosztują brwi Silky razem z korektą?",
+        "Cena wynosi 1400 zł. Obejmuje jedną korektę po wygojeniu, w ciągu trzech miesięcy od zabiegu."
+      ],
+      [
+        "Wracam do Żwakowa. Co wpisać w wyszukiwarce połączeń?",
+        "Jako stację docelową wpisz Tychy Żwaków. Sprawdź, czy wybrany pociąg z Bielska-Białej Głównej ma tam postój."
       ]
     ],
     "related": [
       "makijaz-permanentny-ust-tychy-kolor-i-korekta",
       "Z Tychów na pigmentację ust"
+    ],
+    "comparison": {
+      "label": "Brwi Silky",
+      "alternative": "cien",
+      "headline": "Jak układają się Twoje włoski, kiedy odkładasz szczoteczkę?",
+      "copy": "Zaczesujesz brwi do góry, a po chwili kilka włosków wraca na swoje miejsce? Właśnie ten szczegół przyda mi się przy projektowaniu brwi Silky. Sprawdzę, gdzie włoski zmieniają kierunek i jak poprowadzić między nimi delikatne kreski.",
+      "extra": "Jeśli wracasz do Tychów pociągiem, wybierz najpierw dogodny kurs powrotny. Od godziny odjazdu odejmij czas na spacer z Barlickiego na dworzec i 2 godziny 10 minut na spotkanie ze mną. Zostaw też niewielki zapas."
+    },
+    "nearby": [
+      {
+        "name": "Żwaków",
+        "km": 36,
+        "min": 40,
+        "origin": "50.10793,18.96482",
+        "source": "https://www.geonames.org/3079933/"
+      },
+      {
+        "name": "Paprocany",
+        "km": 36,
+        "min": 40,
+        "origin": "50.09526,18.99416",
+        "source": "https://www.geonames.org/3089479/"
+      },
+      {
+        "name": "Urbanowice",
+        "km": 43,
+        "min": 40,
+        "origin": "50.11667,19.06667",
+        "source": "https://www.geonames.org/3082772/"
+      },
+      {
+        "name": "Kobiór",
+        "km": 30,
+        "min": 30,
+        "origin": "50.06089,18.93468",
+        "source": "https://www.geonames.org/3095958/"
+      },
+      {
+        "name": "Bieruń",
+        "km": 39,
+        "min": 35,
+        "origin": "50.09,19.09291",
+        "source": "https://www.geonames.org/3103365/"
+      }
     ]
   },
   {

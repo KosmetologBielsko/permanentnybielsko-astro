@@ -5,6 +5,7 @@ export type PrivacyScope = 'pseudonymous' | 'aggregate_only';
 export type PageType =
   | 'home'
   | 'service'
+  | 'regional'
   | 'guide'
   | 'gallery'
   | 'pricing'
