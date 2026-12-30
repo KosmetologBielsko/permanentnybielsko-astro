@@ -15,6 +15,13 @@ import {edits} from './corrections.mjs';
 const lib=dirname(fileURLToPath(import.meta.url));
 const root=process.argv[2]||'.vercel/output/static';
 const base='https://www.permanentnybielsko.com';
+// The report is published in Polish only. Add it after building the translated index.
+const report2027 = {
+ href: '/raport-makijaz-permanentny-2027/',
+ title: 'Raport PMU 2027 – Linergistka na lata',
+ kind: 'Poradnik',
+ keywords: 'makijaż permanentny w liczbach statystyki odświeżenia brwi usta kreski usuwanie pigmentu 2025 2026 2027'
+};
 const read=p=>fs.readFileSync(p,'utf8');
 const resource=name=>read(join(lib,name));
 const save=(name,body)=>{const file=join(root,name);fs.mkdirSync(dirname(file),{recursive:true});fs.writeFileSync(file,body)};
@@ -396,6 +403,7 @@ for(const [i,lang] of locales.entries()){
  for(const a of extra)idx.push({title:title(a.h1),href:addr(a.path,lang),kind:t('Poradnik','Guide','Článek'),keywords:a.description+' '+(a.city||'')});
  if(lang==='pl')for(const c of cities)idx.push({title:c.title,href:pathFor(c),kind:'Strona',keywords:c.city+' '+c.description});
  if(lang==='cs')idx.push(czechEntry);
+ if(lang==='pl')idx.push(report2027);
  save(addr('/szukaj.json',lang),JSON.stringify(idx));
 }
 const locations=locales.flatMap(l=>paths.map(p=>base+addr(p,l)));
@@ -415,6 +423,28 @@ const czAssets={common:cityCSS,css:guideAsset('visit-czech.css'),js:guideAsset('
 save(czechEntry.href+'index.html',czechPage(read(join(root,'cs/index.html')),czAssets,
  {base,tree,get,set,cls,children,first,tag,byClass,flat,inner,append,before,after,replace}));
 locations.push(base+czechEntry.href);
+// The home page also serves as a template for cities. Add these editorial links
+// only after generating the regional pages, keeping them out of the navigation.
+if (!fs.existsSync(join(root,report2027.href,'index.html')) || locations.includes(base+report2027.href)) {
+ throw new Error('Missing or duplicate PMU report');
+}
+locations.push(base+report2027.href);
+for (const [path, section, label] of [
+ ['/', 'pmu-slask', 'Raport PMU 2027. Jak wybrać linergistkę na lata?'],
+ ['/poradnik/', 'dojazd-pmu', 'Raport PMU 2027. Które zabiegi rezerwowano najczęściej?'],
+ ['/poradnik/odswiezenie-makijazu-permanentnego-cena/', 'kiedy-warto', 'Od 143 do 181 odświeżeń. Zobacz dane z lat 2025 i 2026'],
+ ['/poradnik/brwi-permanentne-po-latach/', 'po-latach', 'Odświeżenia i usuwanie pigmentu w liczbach. Raport PMU 2027'],
+ ['/poradnik/makijaz-permanentny-slask/', 's3', 'Wybór linergistki i planowanie powrotu. Raport PMU 2027']
+]) {
+ const file = path+'index.html';
+ const doc = parse(read(join(root,file)));
+ const part = first(doc,n=>get(n,'id')===section);
+ const block = byClass(part,'bh-intro') || byClass(part,'expert-legacy-copy') || byClass(part,'expert-article-heading') || part;
+ const paragraph = first(block,n=>n.tagName==='p' && !cls(n,'section-kicker') && !cls(n,'old-brows-kicker'));
+ if (!paragraph) throw new Error('Missing context for report link on '+path);
+ append(paragraph, ' <a href="'+report2027.href+'" data-report-link="2027" style="color:inherit;text-decoration:underline;text-underline-offset:.2em;font-weight:650">'+esc(label)+'</a>');
+ save(file,serialize(doc));
+}
 save('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locations.map(url=>'<url><loc>'+esc(url)+'</loc></url>').join('\n')+'\n</urlset>\n');
 save('/bh-global-2.js',resource('switch.js')+'\n'+resource('route.js')+'\n'+resource('live.js')+'\n'+resource('photography.js'));
 save('/bh-global-2.css',resource('switch.css')+'\n'+resource('site.css')+'\n'+resource('photography.css'));

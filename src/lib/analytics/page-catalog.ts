@@ -81,6 +81,7 @@ export function resolvePage(catalog: PageCatalog, path: string): PageDefinition 
 }
 
 export const DEFAULT_PAGE_CATALOG = createPageCatalog([
+  { pageId: 'guide:raport-makijaz-permanentny-2027', path: '/raport-makijaz-permanentny-2027/', pageType: 'guide', serviceKey: 'pmu', privacyClass: 'standard' },
   { pageId: 'city:cesky-tesin', path: '/cs/permanentni-make-up-cesky-tesin/', pageType: 'regional', serviceKey: 'pmu', privacyClass: 'standard' },
   { pageId: 'home', path: '/', pageType: 'home', serviceKey: 'pmu', privacyClass: 'standard' },
   { pageId: 'service:pmu', path: '/makijaz-permanentny-bielsko/', pageType: 'service', serviceKey: 'pmu', privacyClass: 'standard' },

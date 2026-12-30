@@ -1,0 +1,238 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../config/site';
+import '../styles/pmu-report-2027.css';
+const canonicalPath = '/raport-makijaz-permanentny-2027/';
+const canonical = siteConfig.siteUrl + canonicalPath;
+const title = 'Raport PMU 2027 – makijaż permanentny w liczbach | Linergistka na lata';
+const description = 'Porównanie 987 wpisów zabiegowych jednego pracownika z 2025 i 2026 roku. Odświeżenia, brwi, usta, kreski i usuwanie pigmentu oraz scenariusz na 2027 rok.';
+const ogImage = '/images/raport-pmu-2027/portret.webp';
+const report = {
+  '@context': 'https://schema.org',
+  '@type': ['Report', 'Article'],
+  '@id': canonical + '#raport',
+  headline: 'Linergistka na lata. Raport PMU 2027',
+  url: canonical,
+  mainEntityOfPage: canonical,
+  inLanguage: 'pl-PL',
+  datePublished: '2026-12-30',
+  dateModified: '2026-12-30',
+  image: siteConfig.siteUrl + ogImage,
+  author: { '@type': 'Organization', name: 'Redakcja PermanentnyBielsko.com', url: siteConfig.siteUrl + '/' },
+  publisher: { '@id': siteConfig.siteUrl + '/#localbusiness' },
+  isPartOf: { '@id': siteConfig.siteUrl + '/#website' },
+  description,
+  hasPart: [
+    { '@type': 'WebPageElement', name: 'Porównanie rezerwacji z lat 2025 i 2026', url: canonical + '#wyniki' },
+    { '@type': 'WebPageElement', name: 'Scenariusz na 2027 rok', url: canonical + '#trend' },
+    { '@type': 'WebPageElement', name: 'Metodologia', url: canonical + '#metodologia' }
+  ]
+};
+---
+<Layout {title} {description} {canonicalPath} {ogImage} ogImageAlt="Bogusława Herda wśród paproci" ogType="article" structuredData={report}>
+<main data-pagefind-body class="pmu-report">
+<div id="bh-site">
+<header class="site-header" data-site-header>
+<div data-navigation>
+<div class="site-header__inner">
+<a href="/" class="site-header__logo"><img alt="Bogusława Herda – Makijaż permanentny" width="600" height="132" src="/images/logo-boguslawa-herda-pmu-desktop.webp" decoding="async"></a>
+<nav class="desktop-nav" aria-label="Menu główne"><a class="" href="/makijaz-permanentny-bielsko/">Makijaż permanentny</a>
+<details class="services-dropdown">
+<summary>Zabiegi <svg aria-hidden="true" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"></path></svg></summary>
+<div class="quickdrop"><a class="" href="/makijaz-permanentny-brwi/">Brwi permanentne</a><a class="" href="/makijaz-permanentny-ust/">Usta permanentne</a><a class="" href="/makijaz-permanentny-oczu/">Kreski permanentne</a><a class="" href="/usuwanie-makijazu-permanentnego/">Usuwanie pigmentu</a></div></details><a class="" href="/galeria/">Galeria</a><a class="" href="/o-mnie/">O mnie</a><a class="" href="/poradnik/">Poradnik</a><a class="" href="/kontakt/">Kontakt</a></nav>
+<div class="site-header__actions"><button type="button" class="site-search-trigger site-search-trigger--header" aria-label="Szukaj w raporcie" aria-controls="wyszukaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5.5 5.5"/></svg><span class="site-search-trigger__label">Szukaj</span></button>
+<a class="site-header__booksy" href="https://booksy.com/pl-pl/104871_boguslawa-herda-permanentny-make-up_salon-kosmetyczny_12680_bielsko-biala" target="_blank" rel="noopener noreferrer"><span class="site-header__booksy-full">Umów wizytę</span><span class="site-header__booksy-short">Rezerwuj</span></a>
+<button aria-controls="mobile-navigation" aria-expanded="false" aria-label="Otwórz menu" class="site-header__menu-button" type="button"><span></span><span></span></button></div></div>
+<nav id="mobile-navigation" class="mobile-navigation" hidden aria-label="Menu mobilne"><a class="" href="/makijaz-permanentny-bielsko/">Makijaż permanentny</a><a class="" href="/makijaz-permanentny-brwi/">Brwi permanentne</a><a class="" href="/makijaz-permanentny-ust/">Usta permanentne</a><a class="" href="/makijaz-permanentny-oczu/">Kreski permanentne</a><a class="" href="/usuwanie-makijazu-permanentnego/">Usuwanie pigmentu</a><a class="" href="/galeria/">Galeria</a><a class="" href="/o-mnie/">O mnie</a><a class="" href="/poradnik/">Poradnik</a><a class="" href="/kontakt/">Kontakt</a></nav></div></header>
+<div class="bh-showcase">
+<section class="home-frames" aria-labelledby="bh-heading">
+<div class="frame-backdrop" aria-hidden="true">
+<div class="frame-image current"><img fetchpriority="high" width="900" height="900" src="/images/raport-pmu-2027/portret.webp" alt="Portret wśród paproci"></div>
+<div class="frame-image"><img fetchpriority="low" decoding="async" src="/images/galeria-10/silky/silky-01-800.webp" alt="Naturalny rysunek brwi"></div>
+<div class="frame-image"><img fetchpriority="low" decoding="async" src="/images/galeria-10/usta/usta-07-800.webp" alt="Makijaż permanentny ust"></div>
+<div class="frame-image"><img fetchpriority="low" decoding="async" src="/images/galeria-10/oczy/oczy-08-800.webp" alt="Kreska przy linii rzęs"></div></div>
+<div class="frame-content"><p class="bh-kicker">Raport PMU 2027 · Dane jednego pracownika</p>
+<div aria-live="polite" aria-atomic="true" class="frame-caption"><h1 id="bh-heading"><span>Linergistka</span><br><em>na lata</em></h1>
+<p class="frame-lead"><span>143 odświeżenia w 2025 r. i 181 w 2026 r.</span><br><span>Jak wybrać osobę, do której chcesz wracać?</span></p></div>
+<div class="frame-actions"><a class="bh-button" href="#wyniki"><span>Porównaj lata</span> <span aria-hidden="true">↓</span></a><a class="bh-button bh-glass" href="#wybor"><span>Jak wybrać?</span> <span aria-hidden="true">→</span></a></div></div>
+<div class="frame-tail">
+<div aria-label="Wybierz temat" class="frame-switch" role="group"><a href="#wyniki" data-slide="0" role="button" aria-pressed="true"><img alt="" src="/images/raport-pmu-2027/portret-mini.webp"><span>Raport</span></a><a href="#pigmentacja-brwi" data-slide="1" role="button" aria-pressed="false"><img alt="" src="/images/raport-pmu-2027/brwi.webp"><span>Brwi</span></a><a href="#pigmentacja-ust" data-slide="2" role="button" aria-pressed="false"><img alt="" src="/images/raport-pmu-2027/usta.webp"><span>Usta</span></a><a href="#pigmentacja-oczu" data-slide="3" role="button" aria-pressed="false"><img alt="" src="/images/raport-pmu-2027/kreski.webp"><span>Kreski</span></a></div><a class="frame-pricing" href="#metodologia">Metodologia <span aria-hidden="true">→</span></a></div>
+</section>
+<div class="bh-review-story" id="odswiezenie">
+<section class="bh-reviews bh-wrap">
+<p class="bh-kicker">Jedna osoba wykonująca zabiegi · 2025–2026</p>
+<div class="bh-rating"><strong>181</strong><div><b>odświeżeń w 2026 r.</b><span>143 w 2025 r. · wzrost o 26,6%</span></div></div>
+<h2>Do kogo zechcesz wrócić za&nbsp;dwa lata?</h2>
+<p>Makijaż permanentny to decyzja na lata. Zanim powierzysz komuś swoje brwi, usta czy kreskę na powiece, zapytaj, jak oceni efekt po wygojeniu i kiedy doradzi, żeby z kolejną pigmentacją jeszcze poczekać. Tak buduje się zaufanie, które ma znaczenie także wtedy, gdy do gabinetu wracasz z daleka.</p>
+<p>W 2026 roku 162 wpisy dotyczyły odświeżenia do dwóch lat, a 19 odświeżenia po innym salonie. Te liczby pokazują zainteresowanie odnowieniem makijażu. Nie da się z nich wyliczyć odsetka powrotów do tej samej linergistki.</p>
+<a class="bh-link" href="https://booksy.com/pl-pl/104871_boguslawa-herda-permanentny-make-up_salon-kosmetyczny_12680_bielsko-biala#business-reviews" data-booksy-reviews target="_blank" rel="noopener noreferrer">Przeczytaj opinie na Booksy <span aria-hidden="true">↗</span></a>
+</section>
+<figure class="bh-film"><a class="bh-poster" aria-label="Otwórz film Powrót do natury" href="/video/boguslawa-herda-pmu-home-video-light.mp4" target="_blank" rel="noopener noreferrer"><img alt="Kadr z filmu Powrót do natury" loading="lazy" src="/video/powrot-do-natury-okladka-kwiaty.webp"><span aria-hidden="true" class="bh-play"><svg fill="currentColor" height="28" viewBox="0 0 24 28" width="25"><path d="M4 2.5a1 1 0 0 1 1.52-.85l17 11.5a1 1 0 0 1 0 1.7l-17 11.5A1 1 0 0 1 4 25.5Z"/></svg></span><span class="bh-caption">Powrót do natury <span>Obejrzyj film ↗</span></span></a></figure></div>
+<section class="results bh-new" id="wyniki">
+<div class="bh-wrap match">
+<div class="words"><p class="bh-kicker">Raport PMU · 2025 i 2026</p>
+<h2>Co wybierano <em>najczęściej?</em></h2>
+<p>W obu latach na pierwszym miejscu były odświeżenia. Drugie miejsce zajęła pigmentacja brwi, a trzecie usuwanie pigmentu. W 2025 roku dzieliły je 32 wpisy, a rok później już tylko 3.</p>
+<div class="sample"><div><strong>416</strong><span>wpisów w 2025 r.</span></div><div><strong>571</strong><span>wpisów w 2026 r.</span></div></div>
+<p class="scope">Anonimowy przykład jednego pracownika. Porównujemy wpisy zabiegowe w rezerwacjach. Jedna osoba mogła zarezerwować kilka wizyt.</p>
+<a href="#trend" class="bh-link">Scenariusz na 2027 <span>↓</span></a><a href="#metodologia" class="bh-link">Metodologia <span>↓</span></a></div>
+<div class="diagram">
+<div class="key"><b>2025</b><b>2026</b><span>Różnica</span></div>
+<details class="rankrow" id="odswiezenia">
+<summary><span class="rlabel">Odświeżenia</span><span class="plot"><span class="bar y0"><span class="report-sr">2025 r. </span><span class="rail"><span style="width:79.006%"></span></span><b>143</b><span>34,4%</span></span><span class="bar y1"><span class="report-sr">2026 r. </span><span class="rail"><span style="width:100.000%"></span></span><b>181</b><span>31,7%</span></span></span><span class="diff">+38</span><i aria-hidden="true"></i></summary>
+<div class="explain">
+<table><thead>
+<tr><th scope="col">Usługa</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead><tbody>
+<tr><th scope="row">Odświeżenie do 2 lat</th><td>129</td><td>162</td></tr>
+<tr><th scope="row">Odświeżenie po innym salonie</th><td>14</td><td>19</td></tr></tbody></table><p>W obu latach odświeżenia zajęły pierwsze miejsce. Ich udział wśród wszystkich wpisów zmalał, choć liczba wzrosła o 38.</p></div></details>
+<details class="rankrow" id="pigmentacja-brwi">
+<summary><span class="rlabel">Pigmentacja brwi</span><span class="plot"><span class="bar y0"><span class="report-sr">2025 r. </span><span class="rail"><span style="width:57.459%"></span></span><b>104</b><span>25,0%</span></span><span class="bar y1"><span class="report-sr">2026 r. </span><span class="rail"><span style="width:65.193%"></span></span><b>118</b><span>20,7%</span></span></span><span class="diff">+14</span><i aria-hidden="true"></i></summary>
+<div class="explain">
+<table><thead>
+<tr><th scope="col">Usługa</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead><tbody>
+<tr><th scope="row">Cieniowanie</th><td>68</td><td>81</td></tr>
+<tr><th scope="row">Metoda włoskowa</th><td>36</td><td>29</td></tr>
+<tr><th scope="row">Włoski i cień</th><td>—</td><td>8</td></tr></tbody></table><p>Cieniowanie pozostało najczęściej rezerwowaną techniką brwi. W 2025 roku nie było osobnej pozycji dla techniki łączonej.</p></div></details>
+<details class="rankrow" id="usuwanie">
+<summary><span class="rlabel">Usuwanie pigmentu</span><span class="plot"><span class="bar y0"><span class="report-sr">2025 r. </span><span class="rail"><span style="width:39.779%"></span></span><b>72</b><span>17,3%</span></span><span class="bar y1"><span class="report-sr">2026 r. </span><span class="rail"><span style="width:63.536%"></span></span><b>115</b><span>20,1%</span></span></span><span class="diff">+43</span><i aria-hidden="true"></i></summary>
+<div class="explain">
+<table><thead>
+<tr><th scope="col">Usługa</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead><tbody>
+<tr><th scope="row">Laser</th><td>59</td><td>86</td></tr>
+<tr><th scope="row">Remover</th><td>13</td><td>29</td></tr></tbody></table><p>Usuwanie pigmentu odnotowało największy przyrost liczbowy. Przybyło 27 wpisów dotyczących lasera i 16 dotyczących removera.</p></div></details>
+<details class="rankrow" id="korekty">
+<summary><span class="rlabel">Korekty</span><span class="plot"><span class="bar y0"><span class="report-sr">2025 r. </span><span class="rail"><span style="width:20.994%"></span></span><b>38</b><span>9,1%</span></span><span class="bar y1"><span class="report-sr">2026 r. </span><span class="rail"><span style="width:43.646%"></span></span><b>79</b><span>13,8%</span></span></span><span class="diff">+41</span><i aria-hidden="true"></i></summary>
+<div class="explain">
+<table><thead>
+<tr><th scope="col">Usługa</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead><tbody>
+<tr><th scope="row">Korekta brwi</th><td>26</td><td>44</td></tr>
+<tr><th scope="row">Korekta oczu</th><td>7</td><td>19</td></tr>
+<tr><th scope="row">Korekta ust</th><td>5</td><td>16</td></tr></tbody></table><p>Korekty liczymy osobno. Mogą być elementem wcześniej zaplanowanego zabiegu.</p></div></details>
+<details class="rankrow" id="pigmentacja-oczu">
+<summary><span class="rlabel">Kreski permanentne</span><span class="plot"><span class="bar y0"><span class="report-sr">2025 r. </span><span class="rail"><span style="width:18.785%"></span></span><b>34</b><span>8,2%</span></span><span class="bar y1"><span class="report-sr">2026 r. </span><span class="rail"><span style="width:23.757%"></span></span><b>43</b><span>7,5%</span></span></span><span class="diff">+9</span><i aria-hidden="true"></i></summary>
+<div class="explain">
+<table><thead>
+<tr><th scope="col">Usługa</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead><tbody>
+<tr><th scope="row">Zagęszczenie linii rzęs</th><td>19</td><td>30</td></tr>
+<tr><th scope="row">Kreska dolna + (dwie pozycje)</th><td>6</td><td>8</td></tr>
+<tr><th scope="row">Kreska dekoracyjna</th><td>5</td><td>3</td></tr>
+<tr><th scope="row">Kreska dolna</th><td>4</td><td>2</td></tr></tbody></table><p>W obu latach najczęściej wybierano zagęszczenie linii rzęs. Dwie skrócone nazwy „Kreska dolna +” zsumowaliśmy w każdym roku.</p></div></details>
+<details class="rankrow" id="pigmentacja-ust">
+<summary><span class="rlabel">Pigmentacja ust</span><span class="plot"><span class="bar y0"><span class="report-sr">2025 r. </span><span class="rail"><span style="width:13.812%"></span></span><b>25</b><span>6,0%</span></span><span class="bar y1"><span class="report-sr">2026 r. </span><span class="rail"><span style="width:19.337%"></span></span><b>35</b><span>6,1%</span></span></span><span class="diff">+10</span><i aria-hidden="true"></i></summary>
+<div class="explain">
+<table><thead>
+<tr><th scope="col">Usługa</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead><tbody>
+<tr><th scope="row">Makijaż permanentny ust</th><td>25</td><td>35</td></tr></tbody></table><p>Przybyło 10 wpisów, a udział pigmentacji ust w obu zestawieniach wynosił około 6%.</p></div></details><small>Rozwiń wiersz, aby zobaczyć poszczególne usługi. Długość paska pokazuje liczbę wpisów, a procent ich udział w danym roku.</small></div>
+</div>
+</section>
+<section class="bh-pmu">
+<div class="bh-wrap bh-pmu-inner">
+<div class="bh-pmu-intro"><p class="bh-kicker">Brwi, usta i kreski · 2026</p>
+<h2>Najczęściej<br><span>wybierano brwi.</span></h2><p>Spośród 196 wpisów o pigmentacji brwi, oczu i ust aż 118 dotyczyło brwi. Kreski pojawiły się 43 razy, a usta 35. Wśród technik brwi najpopularniejsze było cieniowanie (81 wpisów).</p></div>
+<div class="bh-pmu-photos"><a href="#pigmentacja-brwi"><img alt="Cieniowanie brwi" loading="lazy" src="/images/raport-pmu-2027/brwi.webp"><span>Brwi <span aria-hidden="true">→</span></span></a><a href="#pigmentacja-ust"><img alt="Makijaż permanentny ust" loading="lazy" src="/images/raport-pmu-2027/usta.webp"><span>Usta <span aria-hidden="true">→</span></span></a><a href="#pigmentacja-oczu"><img alt="Górna kreska permanentna" loading="lazy" src="/images/raport-pmu-2027/kreski.webp"><span>Kreski <span aria-hidden="true">→</span></span></a></div>
+<div class="bh-pmu-actions"><a class="bh-button bh-wide" href="/galeria/">Obejrzyj galerię prac <span aria-hidden="true">↗</span></a></div></div>
+</section>
+<section id="wybor" class="bh-new bh-packs">
+<div class="bh-wrap pk-grid">
+<div class="pk-heading"><p class="bh-kicker">Wybór linergistki i gabinetu</p>
+<h2>Blisko domu <em>czy z&nbsp;daleka?</em></h2>
+<p>Przy pierwszej wizycie zapytaj też o następną. Jeśli przyjeżdżasz z innego miasta lub z zagranicy, plan powrotu może być równie ważny jak sam projekt makijażu.</p></div>
+<div class="pk-photos"><div><img loading="lazy" src="/images/raport-pmu-2027/konsultacja.webp" alt="Rozmowa z klientką w gabinecie"><span>Jak zaplanować kolejne wizyty?</span></div></div>
+<div class="pk-list">
+<details open>
+<summary><strong>Co sprawdzić w galerii?</strong><span></span><i></i></summary>
+<div class="pk-inner"><p>Poproś o zdjęcia tej samej osoby tuż po pigmentacji i po wygojeniu. Zobacz, jak układa się początek brwi, jaki odcień mają usta i jak wygląda kreska przy otwartym oku.</p><a class="bh-link" href="/galeria/">Zobacz galerię prac ↗</a></div></details>
+<details>
+<summary><strong>O co zapytać przed odświeżeniem?</strong><span></span><i></i></summary>
+<div class="pk-inner"><p>Zapytaj, czy dotychczasowy kształt wciąż pasuje do Twoich rysów i czy warto już odnowić kolor. Dobra konsultacja daje też przestrzeń na decyzję, żeby jeszcze poczekać.</p><a class="bh-link" href="/poradnik/brwi-permanentne-po-latach/">Przeczytaj o brwiach po latach ↗</a></div></details>
+<details>
+<summary><strong>Jak zaplanować dojazd z innego miasta?</strong><span></span><i></i></summary>
+<div class="pk-inner"><p>Ustal, ile spotkań może być potrzebnych i czy pierwszą rozmowę można odbyć przed podróżą. Przy 100 km w jedną stronę dwie wizyty to łącznie 400 km drogi.</p><a class="bh-link" href="/poradnik/makijaz-permanentny-slask/">Jak wybrać gabinet na Śląsku ↗</a></div></details>
+<details>
+<summary><strong>Jak połączyć wizytę z pobytem w Polsce?</strong><span></span><i></i></summary>
+<div class="pk-inner"><p>Przed rezerwacją podróży podaj daty przyjazdu i wyjazdu. Dopytaj o termin oceny efektu oraz o kontakt po powrocie za granicę. Kolejną wizytę warto uwzględnić już przy planowaniu pobytu.</p><a class="bh-link" href="/kontakt/">Omów terminy z gabinetem ↗</a></div></details>
+</div></div>
+</section>
+<section class="outlook bh-new" id="trend">
+<div class="bh-wrap match">
+<div class="words"><p class="bh-kicker">2027 · Scenariusz na podstawie dwóch lat</p>
+<h2>Co może się <em>zmienić?</em></h2>
+<p>Odświeżenia i usuwanie pigmentu odpowiadały łącznie za 51,7% wpisów w 2025 roku oraz 51,8% w 2026 roku. Udział samego usuwania pigmentu wzrósł z 17,3% do 20,1%.</p>
+<p>Jeśli udziały poszczególnych grup zmienią się w tym samym kierunku, ale o połowę mniej niż rok wcześniej, odświeżenia utrzymają prowadzenie, a usuwanie pigmentu wyprzedzi pigmentację brwi.</p>
+<a href="#metodologia" class="bh-link">Sprawdź założenia <span>↓</span></a></div>
+<div class="model">
+<h3>Udział w liczbie wpisów</h3>
+<table><thead>
+<tr><th scope="col">Grupa zabiegów</th><th scope="col">2026<br><span>Dane</span></th><th scope="col">2027<br><span>Scenariusz</span></th></tr></thead><tbody>
+<tr><th scope="row">Odświeżenia</th><td>31,7%</td><td>30,4%</td></tr>
+<tr><th scope="row">Usuwanie pigmentu</th><td>20,1%</td><td>21,6%</td></tr>
+<tr><th scope="row">Pigmentacja brwi</th><td>20,7%</td><td>18,5%</td></tr>
+<tr><th scope="row">Korekty</th><td>13,8%</td><td>16,2%</td></tr>
+<tr><th scope="row">Kreski permanentne</th><td>7,5%</td><td>7,2%</td></tr>
+<tr><th scope="row">Pigmentacja ust</th><td>6,1%</td><td>6,2%</td></tr></tbody></table>
+<small>To symulacja dla jednego pracownika. Dwa roczne zestawienia nie wystarczą, by przewidzieć sytuację na całym Śląsku.</small></div>
+</div>
+</section>
+<section class="bh-new notes" id="metodologia">
+<div class="bh-wrap match">
+<div class="words"><p class="bh-kicker">Metodologia · dane wstępne</p>
+<h2>Skąd pochodzą <em>liczby?</em></h2><p>Analizujemy 987 pozycji zabiegowych z dwóch anonimowych zestawień rezerwacji jednego pracownika. Każdy wpis przypisaliśmy do jednej grupy.</p><p>Nie znamy liczby unikalnych klientek, ich miejscowości ani odsetka powrotów do tej samej linergistki. Wskazówki dotyczące dojazdów mają charakter praktyczny.</p><small class="source">Opracowanie redakcji PermanentnyBielsko.com · <time datetime="2026-12-30">30 grudnia 2026 r.</time></small></div>
+<div class="methods">
+<h3>Zakres danych</h3>
+<table><thead>
+<tr><th scope="col">Pozycje</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead><tbody>
+<tr><th scope="row">Podsumowanie źródłowe</th><td>420</td><td>618</td></tr>
+<tr><th scope="row">Suma widocznych wierszy</th><td>419</td><td>617</td></tr>
+<tr><th scope="row">Pominięte konsultacje</th><td>3</td><td>45</td></tr>
+<tr><th scope="row">Pominięty dodatek Lip Light</th><td>0</td><td>1</td></tr>
+<tr><th scope="row">Wpisy w analizie</th><td>416</td><td>571</td></tr>
+</tbody></table><small>W obu latach podsumowanie jest o jedną pozycję wyższe od sumy wierszy. Użyliśmy wyłącznie widocznych wierszy. Do potwierdzenia pozostają dokładne daty i status realizacji rezerwacji.</small>
+<details>
+<summary>Jak wyliczono scenariusz na 2027 rok?<i></i></summary><p>Do udziału każdej grupy z 2026 roku dodaliśmy połowę różnicy jej udziałów w latach 2026 i 2025, wyrażonej w punktach procentowych. Połowa to przyjęte założenie. Obliczenia wykonaliśmy przed zaokrągleniem. Udziały podajemy z dokładnością do 0,1 punktu procentowego.</p></details></div>
+</div>
+</section>
+<footer class="finish">
+<div class="bh-wrap"><div><p class="bh-kicker">Makijaż permanentny · Bielsko-Biała</p>
+<h2>Porozmawiajmy o Twoim makijażu.</h2></div>
+<div class="bottom-actions"><a href="https://booksy.com/pl-pl/104871_boguslawa-herda-permanentny-make-up_salon-kosmetyczny_12680_bielsko-biala" class="bh-button" target="_blank" rel="noopener noreferrer">Umów w Booksy ↗</a><a class="bh-button bh-glass" href="/">Strona główna →</a></div></div>
+<div class="report-privacy"><a href="/rodo-polityka-prywatnosci-regulamin/">Polityka prywatności</a><button type="button" data-cookie-reopen>Ustawienia prywatności</button></div>
+</footer>
+</div></div></main>
+<dialog id="wyszukaj" aria-labelledby="search-title"><form method="dialog"><button aria-label="Zamknij wyszukiwarkę">×</button></form>
+<h2 id="search-title">Szukaj w raporcie</h2><input placeholder="Wpisz np. brwi, powroty, 2027" type="search" aria-label="Szukana fraza" id="phrase">
+<div id="hits" aria-live="polite"></div></dialog>
+<script is:inline>
+(() => {
+const qs=(s,n=document)=>n.querySelector(s), all=(s,n=document)=>Array.from(n.querySelectorAll(s));
+const slides=[["Linergistka", "na lata", "143 odświeżenia w 2025 r. i 181 w 2026 r.", "Jak wybrać osobę, do której chcesz wracać?", "#wyniki", "Porównaj lata", "#wybor", "Jak wybrać?"], ["Brwi", "permanentne", "Cieniowanie prowadziło w obu latach.", "W 2026 roku to 81 ze 118 wpisów o brwiach.", "#pigmentacja-brwi", "Zobacz techniki", "/makijaz-permanentny-brwi/", "Poznaj zabieg"], ["Pigmentacja", "ust", "Liczba wpisów wzrosła z 25 do 35.", "Udział w obu latach wynosił około 6%.", "#pigmentacja-ust", "Zobacz wyniki", "/makijaz-permanentny-ust/", "Poznaj zabieg"], ["Kreski", "permanentne", "Najczęściej wybierano zagęszczenie linii rzęs.", "W 2026 roku to 30 z 43 wpisów o kreskach.", "#pigmentacja-oczu", "Zobacz wyniki", "/makijaz-permanentny-oczu/", "Poznaj zabieg"]], btn=qs('.site-header__menu-button'), menu=qs('#mobile-navigation'), desktop=qs('.services-dropdown');
+function resize(){if(innerWidth>1180)openMenu(false)}
+function openMenu(open){menu.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Zamknij menu':'Otwórz menu')}
+btn.onclick=()=>openMenu(menu.hidden);menu.addEventListener('click',()=>openMenu(false));
+document.addEventListener('click',e=>{if(!desktop.contains(e.target))desktop.open=false;if(!e.target.closest('header'))openMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){openMenu(false);desktop.open=false}});
+resize();addEventListener('resize',resize);document.fonts.ready.then(resize);
+function change(n){
+ const [a,b,c,d,href,title,href2,title2]=slides[n];
+ all('.frame-image').forEach((el,i)=>el.classList.toggle('current',i===n));
+ all('[data-slide]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)));
+ ['h1 span','h1 em','.frame-lead span:first-child','.frame-lead span:last-child'].forEach((x,i)=>qs(x).textContent=[a,b,c,d][i]);
+ all('.frame-actions a').forEach((el,i)=>{const u=i?href2:href;el.setAttribute('href',u);qs('span',el).textContent=i?title2:title;const ext=u.indexOf('https:')===0;el.target=ext?'_blank':'_self';el.rel='noopener noreferrer';qs('span:last-child',el).textContent=ext?'↗':(i?'→':'↓')});
+}
+all('[data-slide]').forEach((el,i)=>{el.onclick=e=>{e.preventDefault();change(i)};el.onkeydown=e=>{if(e.key===' '){e.preventDefault();change(i)}}});
+const search=qs('#wyszukaj'), input=qs('#phrase'), hits=qs('#hits');
+const index=[['wyniki','Porównanie 2025 i 2026','statystyki wyniki raport'],['odswiezenie','Odświeżenia i powroty','powracalność lojalność Booksy film'],['odswiezenia','Odświeżenia do 2 lat i po innym salonie','odswieżenie po innym salonie'],['pigmentacja-brwi','Brwi permanentne','cieniowanie włoski włoskowa cień'],['pigmentacja-ust','Usta permanentne','pigmentacja ust'],['pigmentacja-oczu','Kreski permanentne','oczy oczu zagęszczająca kreska dekoracyjna'],['korekty','Korekty po zabiegu','korekta'],['usuwanie','Usuwanie pigmentu','laser remover'],['wybor','Linergistka na lata','wybór gabinetu z zagranicy dojazd przyjazd polska odległość'],['trend','Scenariusz na 2027 rok','trend prognoza raport'],['metodologia','Metodologia i zakres danych','założenia liczba wizyt']];
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l')}
+function fill(){hits.replaceChildren();let v=norm(input.value.trim());index.filter(x=>norm(x.join(' ')).includes(v)).forEach(x=>{const a=document.createElement('a');a.textContent=x[1];a.href='#'+x[0];hits.appendChild(a)});if(!hits.childNodes.length)hits.textContent='Brak wyników. Spróbuj innego hasła.'}
+qs('.site-search-trigger').onclick=()=>{openMenu(false);input.value='';fill();search.showModal();input.focus()};
+input.addEventListener('input',fill);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]:not([data-slide])');if(!a)return;let el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;e.preventDefault();if(search.open)search.close();if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({block:'start'});try{history.replaceState(null,'','#'+el.id)}catch{}});
+let previous=[];addEventListener('beforeprint',()=>{previous=all('main .bh-showcase details:not([open])');previous.forEach(t=>t.open=true)});addEventListener('afterprint',()=>previous.forEach(t=>t.open=false));
+function showDetailFromHash(){
+ const target = document.getElementById(location.hash.slice(1));
+ if(target?.matches('details.rankrow')) target.open = true;
+}
+showDetailFromHash();
+window.addEventListener('hashchange', showDetailFromHash);
+})();
+</script>
+</Layout>
