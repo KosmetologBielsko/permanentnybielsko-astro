@@ -478,9 +478,6 @@ body:has(.pmu-report) #bh-site .home-frames {--bar:var(--studio-h,50px)}
 #bh-site .home-frames .frame-content .frame-lead {font-weight:435}
 #bh-site .report-sr {position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #bh-site .notes .source {margin-top:20px; font-size:.9rem}
-#bh-site .finish .report-privacy {width:min(calc(100% - var(--gutter)*2),var(--measure));margin:32px auto 0;border-top:1px solid #ffffff50;display:flex;gap:8px 26px;flex-wrap:wrap;padding-top:16px;font-size:.86rem}
-#bh-site .report-privacy button {background:none;border:none;color:white;font:inherit;cursor:pointer;padding:0}
-#bh-site .report-privacy a,#bh-site .report-privacy button {min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
 #bh-site .site-header {z-index:110}
 #bh-site button {font-family:inherit}
 #bh-site .bh-showcase .home-frames .bh-kicker {font-weight:750;text-transform:uppercase}

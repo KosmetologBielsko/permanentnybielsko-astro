@@ -428,6 +428,11 @@ locations.push(base+czechEntry.href);
 if (!fs.existsSync(join(root,report2027.href,'index.html')) || locations.includes(base+report2027.href)) {
  throw new Error('Missing or duplicate PMU report');
 }
+// Apply the same Polish heading and label rules as the home page to the shared footer.
+const reportFile = report2027.href+'index.html';
+const reportDoc = parse(read(join(root,reportFile)));
+translate(byClass(reportDoc,'bph-footer'),localizer('pl',report2027.href));
+save(reportFile,serialize(reportDoc));
 locations.push(base+report2027.href);
 for (const [path, section, label] of [
  ['/', 'pmu-slask', 'Raport PMU 2027. Jak wybrać linergistkę na lata?'],

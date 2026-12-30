@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
 import { siteConfig } from '../config/site';
 import '../styles/pmu-report-2027.css';
 const canonicalPath = '/raport-makijaz-permanentny-2027/';
@@ -191,13 +192,13 @@ const report = {
 <summary>Jak wyliczono scenariusz na 2027 rok?<i></i></summary><p>Do udziału każdej grupy z 2026 roku dodaliśmy połowę różnicy jej udziałów w latach 2026 i 2025, wyrażonej w punktach procentowych. Połowa to przyjęte założenie. Obliczenia wykonaliśmy przed zaokrągleniem. Udziały podajemy z dokładnością do 0,1 punktu procentowego.</p></details></div>
 </div>
 </section>
-<footer class="finish">
+<section class="finish">
 <div class="bh-wrap"><div><p class="bh-kicker">Makijaż permanentny · Bielsko-Biała</p>
 <h2>Porozmawiajmy o Twoim makijażu.</h2></div>
 <div class="bottom-actions"><a href="https://booksy.com/pl-pl/104871_boguslawa-herda-permanentny-make-up_salon-kosmetyczny_12680_bielsko-biala" class="bh-button" target="_blank" rel="noopener noreferrer">Umów w Booksy ↗</a><a class="bh-button bh-glass" href="/">Strona główna →</a></div></div>
-<div class="report-privacy"><a href="/rodo-polityka-prywatnosci-regulamin/">Polityka prywatności</a><button type="button" data-cookie-reopen>Ustawienia prywatności</button></div>
-</footer>
+</section>
 </div></div></main>
+<Footer />
 <dialog id="wyszukaj" aria-labelledby="search-title"><form method="dialog"><button aria-label="Zamknij wyszukiwarkę">×</button></form>
 <h2 id="search-title">Szukaj w raporcie</h2><input placeholder="Wpisz np. brwi, powroty, 2027" type="search" aria-label="Szukana fraza" id="phrase">
 <div id="hits" aria-live="polite"></div></dialog>
