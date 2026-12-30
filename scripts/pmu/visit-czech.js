@@ -5,6 +5,13 @@
   const fmt=m=>[m>=60?Math.floor(m/60)+' h':'',m%60?m%60+' min':''].filter(Boolean).join(' ');
   const requested=new URLSearchParams(location.search).get('odkud');
   if(Object.hasOwn(towns,requested))origin.value=requested;
+  // Keep the clean #dojazd target. Use only a same-site service path as a
+  // starting example. Prefilling the dropdown is not a measured user choice.
+  if(location.hash==='#dojazd' && document.referrer.startsWith(location.origin+'/cs/')){
+   const from=new URL(document.referrer).pathname;
+   const example=['cien','usta','rzesy'].find(key=>srv[key].url===from);
+   if(example)service.value=example;
+  }
   function refresh(){
    const [name,from,km,m,desc]=towns[origin.value],v=srv[service.value];
    q('#trasa-tytul').textContent=from+' do salonu';

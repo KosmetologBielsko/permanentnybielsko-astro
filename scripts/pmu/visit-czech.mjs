@@ -43,6 +43,36 @@ export function addCzechTravel(main,{first,byClass,get,tag,after,insert,append})
  append(credits,'<small>Česko · <a data-analytics-cta="cs_tesin_plan" href="'+path+'#dojazd">Orientační časy jízdy mezi městy podle Rome2Rio</a></small>');
 }
 
+// A single link in the page content, never in the shared navigation.
+const visitLinks = new Map([
+ ['/cennik-makijaz-permanentny/', ['pmu-price-catalog-note','Přijedete z Česka?', 'Ceny v Kč a cesta z Českého Těšína']],
+ ['/galeria/', ['pmu-gallery-decision','Za permanentním make-upem do Polska', 'Naplánovat cestu z Českého Těšína']],
+ ['/makijaz-permanentny-brwi/', ['visit-link','Přijedete na obočí z Česka?', 'Cena pigmentace v Kč a cesta do salonu']],
+ ['/makijaz-permanentny-ust/', ['visit-link','Plánujete pigmentaci rtů v Polsku?', 'Cesta z Českého Těšína a cena v Kč']],
+ ['/makijaz-permanentny-oczu/', ['visit-link','Na oční linky z Česka', 'Jak dlouho potrvá návštěva včetně cesty?']],
+]);
+
+export function addCzechVisitLink(main,page,{byClass,tree,get,set,before,after,replace,append}){
+ const entry=visitLinks.get(page);
+ if(!entry)return false;
+ const [marker,intro,cta]=entry;
+ const anchor=byClass(main,marker);
+ if(!anchor)throw Error('Missing local travel link position in '+page);
+ const block=parseFragment(`<aside class="cz-route" aria-label="Cesta z Česka">
+  <div class="cz-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>${esc(intro)}</span></div>
+  <a class="cz-go" data-analytics-cta="cs_tesin_plan" href="${path}#dojazd"><span>${esc(cta)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+ </aside>`).childNodes[0];
+ if(marker==='visit-link'){
+  const guide=[...tree(anchor)].find(n=>n.tagName==='a'&&get(n,'href')==='/cs/poradnik/makijaz-permanentny-slask/');
+  if(!guide)throw Error('Missing Czech guide link in '+page);
+  set(guide,'class','cz-more');
+  append(block,guide);
+  replace(anchor,block);
+ }else if(marker==='pmu-price-catalog-note') after(anchor,block);
+ else before(anchor,block);
+ return true;
+}
+
 export function czechPage(home,assets,{base,tree,get,set,cls,children,first,tag,byClass,flat,inner,append,before,after,replace}){
  const doc=parse(home),head=tag(doc,'head'),main=tag(doc,'main');
  const byId=id=>first(main,n=>get(n,'id')===id);

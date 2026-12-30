@@ -278,3 +278,42 @@ test('All Czech visit options share the service catalogue and use real local ima
   for (const collection of cfg.sets) for (const image of collection.images) checkUrl(czPath,image);
   for (const node of nodes.filter(n=>n.tagName==='img'&&has(n,'src'))) checkUrl(czPath,attr(node,'src'));
 });
+
+test('Czech contextual visit links are crawlable, tracked, correctly placed and outside the menu', options, () => {
+  const sources=[
+    ['cennik-makijaz-permanentny','pmu-price-catalog-note','Ceny v Kč a cesta z Českého Těšína'],
+    ['galeria','pmu-gallery-decision','Naplánovat cestu z Českého Těšína'],
+    ['makijaz-permanentny-brwi','pmu-landing-booking','Cena pigmentace v Kč a cesta do salonu'],
+    ['makijaz-permanentny-ust','pmu-landing-booking','Cesta z Českého Těšína a cena v Kč'],
+    ['makijaz-permanentny-oczu','pmu-landing-booking','Jak dlouho potrvá návštěva včetně cesty?'],
+  ];
+  for (const [slug,location,title] of sources) {
+    const source='/cs/'+slug+'/';
+    const nodes=page(source);
+    const targets=tags(nodes,'a').filter(n=>attr(n,'href')?.startsWith(czPath));
+    assert.equal(targets.length,1,source);
+    const [link]=targets;
+    assert.equal(attr(link,'href'),czPath+'#dojazd');
+    assert.equal(text(link),title);
+    assert.equal(attr(link,'data-analytics-cta'),'cs_tesin_plan');
+    assert.doesNotMatch(attr(link,'rel')||'',/nofollow/);
+    checkUrl(source,attr(link,'href'));
+    const block=link.parentNode;
+    assert.equal(attr(block,'class'),'cz-route');
+    const siblings=block.parentNode.childNodes.filter(n=>n.tagName);
+    const neighbor=siblings[siblings.indexOf(block)+(location==='pmu-price-catalog-note'?-1:1)];
+    assert.ok(attr(neighbor,'class').split(' ').includes(location));
+    if(location==='pmu-landing-booking'){
+      assert.ok(links([...walk(block)]).includes('/cs/poradnik/makijaz-permanentny-slask/'));
+    }
+    const styles=tags(nodes,'link').filter(n=>attr(n,'href')?.includes('visit-czech-links.'));
+    assert.equal(styles.length,1);
+    checkUrl(source,attr(styles[0],'href'));
+    for (const n of nodes.filter(n=>['header','nav','footer','dialog'].includes(n.tagName))){
+      assert.ok(![...walk(n)].includes(link));
+    }
+    for (const prefix of ['/','/en/']){
+      assert.ok(!links(page(prefix+slug+'/')).some(href=>href.startsWith(czPath)));
+    }
+  }
+});

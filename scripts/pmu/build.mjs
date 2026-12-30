@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {cities,cityPage,cityLinks,pathFor} from './visit-city.mjs';
-import {czechEntry,czechPage,addCzechTravel} from './visit-czech.mjs';
+import {czechEntry,czechPage,addCzechTravel,addCzechVisitLink} from './visit-czech.mjs';
 import {makeViews} from './views/views.mjs';
 import {booksy,locales,wording,booking,regional,routes} from './travel.mjs';
 import {guides} from './region.mjs';
@@ -216,6 +216,7 @@ function guideAsset(file) {
  return path;
 }
 const visitCSS=guideAsset('visit-options.css');
+const czLinkCSS=guideAsset('visit-czech-links.css');
 const pigmentJS=guideAsset('previous-pigment.js');
 save('/images/pmu/boguslawa-herda-doswiadczenie.webp',fs.readFileSync(join(lib,'../../src/assets/pmu-12/boguslawa-herda-doswiadczenie.webp')));
 // Final page content includes translated links and the page-specific views.
@@ -380,6 +381,9 @@ function render(path,lang,a){
    get,set,has,cls,children,tree,first,tag,byClass,flat,inner,append,before,after,replace});
  if(lang==='cs' && (path==='/'||path==='/kontakt/')){
   addCzechTravel(main,{first,byClass,get,tag,after,insert,append});
+ }
+ if(lang==='cs' && addCzechVisitLink(main,path,{byClass,tree,get,set,before,after,replace,append})){
+  append(head,`<link rel="stylesheet" href="${czLinkCSS}">`);
  }
  linkDirections(main);
  save(addr(path,lang)+'index.html',serialize(doc));

@@ -147,7 +147,9 @@ test('Regional interactions stay consent-gated, private and session-linked after
       const bad = normalizeCollectedEvent({...ctas[0],eventProperties:{cta_id}});
       assert.equal(bad.ok,false);
     }
-    for (const source of ['/cs/', '/cs/kontakt/']) {
+    const linksToCzechPlan = ['/cs/', '/cs/kontakt/', '/cs/galeria/', '/cs/cennik-makijaz-permanentny/',
+      '/cs/makijaz-permanentny-brwi/', '/cs/makijaz-permanentny-ust/', '/cs/makijaz-permanentny-oczu/'];
+    for (const source of linksToCzechPlan) {
       go(source);
       for (const suffix of ['', '#dojazd', '?odkud=karvina#dojazd']) {
         const link = new MockElement('/cs/permanentni-make-up-cesky-tesin/' + suffix, '[data-analytics-cta]');
